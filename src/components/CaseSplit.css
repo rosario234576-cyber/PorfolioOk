@@ -1,0 +1,579 @@
+/* Proyecto contado en una sección (CaseSplit.jsx). --accent = color de la marca */
+.case {
+  position: relative;
+  padding-top: clamp(2.2rem, 5svh, 3.2rem);
+  margin-bottom: clamp(4rem, 10svh, 7rem);
+  border-top: 1px solid rgba(244, 243, 247, 0.12);
+  scroll-margin-top: 5rem;
+}
+
+/* Línea de color de la marca sobre el borde */
+.case::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 4.5rem;
+  height: 3px;
+  background: var(--accent, #eb5b30);
+}
+
+/* ---- Barra: número, nombre, ficha ---- */
+.case__bar {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 1rem;
+  margin-bottom: clamp(1.8rem, 4svh, 2.6rem);
+}
+
+.case__num {
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 243, 247, 0.5);
+}
+
+.case__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #eb5b30;
+}
+
+.case__name {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.case__tagline {
+  margin: 0.7rem 0 0;
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  color: rgba(244, 243, 247, 0.8);
+}
+
+.case__facts {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  margin: 0;
+  padding-top: 0.5rem;
+}
+
+.case__facts div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.case__facts dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 247, 0.45);
+}
+
+.case__facts dd {
+  margin: 0;
+  max-width: 14rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---- Resultados destacados (Campañas) ---- */
+.case__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1px;
+  margin: 0 0 clamp(1.8rem, 4svh, 2.6rem);
+  padding: 0;
+  list-style: none;
+  border: 1px solid rgba(244, 243, 247, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(244, 243, 247, 0.12);
+}
+
+.case__metrics li {
+  display: grid;
+  gap: 0.35rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem);
+  background: #0f0d14;
+}
+
+.case__metrics strong {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.case__metrics span {
+  font-size: 0.82rem;
+  color: rgba(244, 243, 247, 0.6);
+}
+
+/* ---- Dos columnas: historia fija + piezas ---- */
+.case__split {
+  display: grid;
+  grid-template-columns: minmax(15rem, 21rem) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.case__story {
+  position: sticky;
+  /* lo calcula CaseSplit.jsx según el alto de la columna y de la pantalla */
+  top: var(--story-top, 6.5rem);
+  display: grid;
+  gap: 1.8rem;
+}
+
+.case__block {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.case__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 247, 0.55);
+}
+
+.case__label span {
+  color: rgba(244, 243, 247, 0.4);
+  letter-spacing: 0.08em;
+}
+
+.case__label--body {
+  margin: 0 0 1rem;
+}
+
+.case__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(244, 243, 247, 0.82);
+}
+
+/* Los resultados van siempre en una sola fila: cada uno toma el ancho de su
+   texto y el tamaño del valor se ajusta al ancho de la columna (cqi) */
+.case__results {
+  container-type: inline-size;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case__results li {
+  flex: 1 1 auto;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(244, 243, 247, 0.14);
+}
+
+.case__results strong {
+  font-size: min(1.85rem, 7cqi);
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.case__results span {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: rgba(244, 243, 247, 0.6);
+}
+
+/* La bajada de cada resultado siempre arranca con mayúscula */
+.case__results span::first-letter {
+  text-transform: uppercase;
+}
+
+.case__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case__chips li {
+  padding: 0.35em 0.85em;
+  border: 1px solid rgba(244, 243, 247, 0.18);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(244, 243, 247, 0.75);
+}
+
+/* Campo sin completar (solo en local) */
+.case__todo {
+  padding: 0.9rem 1rem;
+  border: 1px dashed rgba(235, 91, 48, 0.55);
+  border-radius: 12px;
+}
+
+.case__todo p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(235, 91, 48, 0.85);
+}
+
+/* ---- Columna derecha ---- */
+.case__body {
+  display: grid;
+  gap: clamp(2.4rem, 6svh, 3.6rem);
+  min-width: 0;
+}
+
+.case__body > * {
+  min-width: 0;
+}
+
+/* Galería en mosaico (respeta la proporción de cada pieza) */
+.case-gallery {
+  columns: 3 180px;
+  column-gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-gallery li {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+.case-gallery button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 247, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #16141c;
+  cursor: zoom-in;
+}
+
+.case-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .case-gallery button:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.case-gallery button:focus-visible,
+.case-more:focus-visible {
+  outline: 2px solid #eb5b30;
+  outline-offset: 3px;
+}
+
+/* Grilla pareja: todas las piezas con la misma proporción (--ratio, la más
+   común de la marca), así no quedan huecos al final de las columnas.
+   La pieza completa se ve en el visor. */
+.case-gallery--grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  columns: auto;
+}
+
+.case-gallery--grid li {
+  margin: 0;
+}
+
+.case-gallery--grid img {
+  aspect-ratio: var(--ratio, 4 / 5);
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Archivo para imprenta (troqueles): bloque aparte, de a dos y apaisados */
+.case-print {
+  margin-top: clamp(1rem, 3svh, 2rem);
+}
+
+.case-gallery--print {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.case-gallery--print img {
+  object-fit: contain;
+  background: #fff;
+}
+
+/* Botón "Ver las N piezas" (abre el visor) */
+.case-more {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: -1.2rem;
+  padding: 0.7em 1.3em;
+  border: 1px solid rgba(244, 243, 247, 0.22);
+  border-radius: 999px;
+  background: none;
+  color: #f4f3f7;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+
+.case-more:hover {
+  border-color: #eb5b30;
+  background: #eb5b30;
+  color: #fff;
+}
+
+/* Lámina principal (Branding) */
+.case-hero {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 247, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--hero-bg, #16141c);
+  cursor: zoom-in;
+}
+
+.case-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+/* ---- Índice de marcas compacto (cabecera de cada página) ---- */
+@media (min-width: 901px) {
+  .project-page .brand-index {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    column-gap: 2rem;
+    border-top: 0;
+  }
+
+  .project-page .brand-index a {
+    grid-template-columns: 2.2rem 1fr auto;
+    padding: 0.85rem 0;
+  }
+
+  .project-page .brand-index__name {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .project-page .brand-index__sector {
+    font-size: 0.75rem;
+  }
+}
+
+/* Botón "Leer más": solo en celular */
+.case__more-text {
+  display: none;
+}
+
+/* ---- Celular / tablet: una columna ---- */
+@media (max-width: 900px) {
+  /* Número, nombre y ficha (rol, año) en una sola línea; si el rol es largo
+     y no entra, la ficha baja a la línea siguiente en vez de pisar el nombre */
+  .case__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .case__num {
+    flex: 0 0 2rem;
+    padding-top: 0;
+  }
+
+  .case__title {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+
+  .case__facts {
+    margin-left: auto;
+    gap: 0.9rem;
+    padding-top: 0;
+    text-align: right;
+  }
+
+  .case__facts dt {
+    font-size: 0.62rem;
+  }
+
+  .case__facts dd {
+    max-width: 8.5rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .case__split {
+    grid-template-columns: 1fr;
+  }
+
+  .case__story {
+    position: static;
+    gap: 1.3rem;
+  }
+
+  .case__text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* Texto recortado con fundido; "Leer más" lo abre */
+  .case__story:not(.is-open) {
+    max-height: 11rem;
+    overflow: hidden;
+  }
+
+  .case__story.is-long:not(.is-open) {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
+  .case__more-text {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: -0.4rem;
+    padding: 0.5em 1em;
+    border: 1px solid rgba(244, 243, 247, 0.2);
+    border-radius: 999px;
+    background: none;
+    color: #f4f3f7;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .case__more-text span {
+    color: var(--accent, #eb5b30);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .case-gallery {
+    columns: 2 140px;
+    column-gap: 10px;
+  }
+
+  .case-gallery li {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-gallery img {
+    transition: none;
+  }
+}
+
+/* ---- Branding dentro del caso ---- */
+/* El caso ya trae borde y separación: anula los de .brand-case */
+.case.brand-case {
+  padding-top: clamp(2.2rem, 5svh, 3.2rem);
+  margin-bottom: clamp(4rem, 10svh, 7rem);
+}
+
+.case__body > .brand-case__block,
+.case__body > .brand-case__system {
+  margin: 0;
+}
+
+/* Paleta y tipografía, una debajo de la otra en la columna */
+.case__body > .brand-case__system {
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5svh, 3rem);
+}
+
+/* El manual se desliza dentro de la columna (no a lo ancho de la ventana) */
+.case__body .brand-manual {
+  margin: 0;
+  padding: 0 0 1rem;
+  scroll-padding-inline: 0;
+}
+
+.case__body .brand-manual li {
+  flex-basis: min(85%, 460px);
+}
+
+/* Símbolos: lista compacta en la columna fija */
+.case-symbols {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-symbols li {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--accent, #eb5b30);
+}
+
+.case-symbols strong {
+  font-size: 0.9rem;
+}
+
+.case-symbols span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(244, 243, 247, 0.62);
+}
+
+/* Videos dentro del caso */
+.case__body .video-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 42vw), 1fr));
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .case-gallery--grid {
+    gap: 6px;
+  }
+}

@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { VIDEO_BRANDS, VIDEO_COUNT, VIDEO_HERO } from '../projects/videos.js'
 import { brandColor } from '../projects/brandColors.js'
-import CaseDeck from './CaseDeck.jsx'
-import { KICKERS, slugify } from './ProjectPage.jsx'
+import CaseSplit from './CaseSplit.jsx'
+import { storyFor } from '../projects/stories.js'
+import { factsFor, slugify } from './ProjectPage.jsx'
 import './ProjectPage.css'
 import './BrandingPage.css'
 import './VideoPage.css'
@@ -35,11 +36,20 @@ function useAutoplayInView(ref) {
   }, [ref])
 }
 
-function Phone({ src, onOpen, label, className = '', style }) {
+// hidden: copia repetida del loop (fuera del orden de tabulación y de lectores de pantalla)
+function Phone({ src, onOpen, label, className = '', style, hidden = false }) {
   const ref = useRef(null)
   useAutoplayInView(ref)
   return (
-    <button type="button" className={`vphone ${className}`} style={style} onClick={onOpen} aria-label={`Ver con sonido: ${label}`}>
+    <button
+      type="button"
+      className={`vphone ${className}`}
+      style={style}
+      onClick={onOpen}
+      aria-label={`Ver con sonido: ${label}`}
+      aria-hidden={hidden || undefined}
+      tabIndex={hidden ? -1 : undefined}
+    >
       <span className="vphone__screen">
         {/* poster: primer cuadro (mismo nombre .jpg), así nunca se ve en negro mientras carga */}
         <video ref={ref} src={src} poster={src.replace(/\.mp4$/, '.jpg')} muted loop playsInline preload="none" />
@@ -70,7 +80,7 @@ function VideoViewer({ item, onClose, onNav }) {
 
   return (
     <div className="viewer vviewer" role="dialog" aria-modal="true" aria-label={item.label} onClick={onClose}>
-      <video key={item.src} className="vviewer__video" src={item.src} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
+      <video key={item.src} className={`vviewer__video${item.wide ? ' vviewer__video--wide' : ''}`} src={item.src} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
       <p className="viewer__caption" onClick={(e) => e.stopPropagation()}>
         {item.label}
       </p>
@@ -109,7 +119,9 @@ export default function VideoPage({ category }) {
   const [open, setOpen] = useState(-1)
 
   // Todos los videos en orden, para recorrerlos en el visor
-  const all = VIDEO_BRANDS.flatMap((b) => b.videos.map((src, i) => ({ src, label: `${b.name} · ${i + 1} / ${b.videos.length}` })))
+  const all = VIDEO_BRANDS.flatMap((b) =>
+    b.videos.map((src, i) => ({ src, wide: !!b.wide, label: `${b.name} · ${i + 1} / ${b.videos.length}` }))
+  )
   const openSrc = (src) => setOpen(all.findIndex((v) => v.src === src))
 
   // Aparición al entrar en pantalla + abanico que se abre y se mueve con el scroll
@@ -133,23 +145,7 @@ export default function VideoPage({ category }) {
     }
     const fan = fanRef.current
     requestAnimationFrame(() => fan.classList.add('is-open'))
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const r = fan.getBoundingClientRect()
-      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight))
-      fan.style.setProperty('--scroll', p.toFixed(3))
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      io?.disconnect()
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-    }
+    return () => io?.disconnect()
   }, [])
 
   const nav = (d) => setOpen((i) => (i + d + all.length) % all.length)
@@ -192,6 +188,9 @@ export default function VideoPage({ category }) {
         </ul>
 
         {/* Índice de marcas (igual que en Branding) */}
+        <p className="brand-index__hint" aria-hidden="true">
+          Deslizá para ver más marcas <span>→</span>
+        </p>
         <ol className="brand-index">
           {VIDEO_BRANDS.map((b, i) => (
             <li key={b.name}>
@@ -207,60 +206,66 @@ export default function VideoPage({ category }) {
         </ol>
       </header>
 
-      {/* Abanico de celulares */}
+      {/* Celulares en loop lento: 4 copias y se corre la mitad, así nunca queda un hueco */}
       <div ref={fanRef} className="video-fan">
-        {VIDEO_HERO.map((src, i) => (
-          <Phone
-            key={src}
-            src={src}
-            label={all.find((v) => v.src === src)?.label || 'Video'}
-            onOpen={() => openSrc(src)}
-            className="video-fan__phone"
-            style={{ '--k': i - (VIDEO_HERO.length - 1) / 2 }}
-          />
-        ))}
+        <div className="video-fan__track">
+          {[0, 1, 2, 3].flatMap((c) =>
+            VIDEO_HERO.map((src, i) => (
+              <Phone
+                key={`${c}-${src}`}
+                src={src}
+                label={all.find((v) => v.src === src)?.label || 'Video'}
+                onOpen={() => openSrc(src)}
+                className="video-fan__phone"
+                style={{ '--r': `${[-5, 3, -2, 4, -3, 2][i % 6]}deg`, '--y': `${[10, -6, 14, -2, 8, -8][i % 6]}px` }}
+                hidden={c > 0}
+              />
+            ))
+          )}
+        </div>
       </div>
 
       {/* Cinta de formatos */}
       <div className="video-tape" aria-hidden="true">
         <div className="video-tape__track">
-          {[0, 1].map((c) => (
+          {[0, 1, 2, 3].map((c) => (
             <span key={c}>Reels ✦ Ads verticales ✦ Contenido social ✦ Motion ✦ Subtítulos ✦ Gaming ✦ Producto ✦ Marca ✦&nbsp;</span>
           ))}
         </div>
       </div>
 
-      {/* Por marca: misma apertura que Branding y el resto de Proyectos */}
-      {VIDEO_BRANDS.map((b, bi) => (
-        <article
-          key={b.name}
-          id={slugify(b.name)}
-          className="brand-case video-group"
-          style={{ '--accent': brandColor(b.name) }}
-          aria-labelledby={`${slugify(b.name)}-name`}
-        >
-          <CaseDeck
+      {/* Por marca: historia fija a la izquierda y videos a la derecha */}
+      {VIDEO_BRANDS.map((b, bi) => {
+        const story = storyFor('video', b.name)
+        return (
+          <CaseSplit
+            key={b.name}
+            id={slugify(b.name)}
             index={bi}
-            id={`${slugify(b.name)}-name`}
             name={b.name}
-            category={category.title}
-            kicker={KICKERS.video}
-            meta={`${b.country} · ${b.videos.length} ${b.videos.length === 1 ? 'video' : 'videos'}`}
-            hero={{ src: b.videos[0].replace(/\.mp4$/, '.jpg'), blur: true }}
-            onOpenHero={() => openSrc(b.videos[0])}
-          />
-          <h3 className="brand-case__label" data-reveal>
-            Videos <span>{b.videos.length}</span>
-          </h3>
-          <ul className="video-grid">
-            {b.videos.map((src, i) => (
-              <li key={src} data-reveal style={{ '--d': `${i * 80}ms` }}>
-                <Phone src={src} label={`${b.name} · ${i + 1}`} onOpen={() => openSrc(src)} />
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
+            accent={brandColor(b.name)}
+            className="video-group"
+            facts={[
+              { label: 'País', value: b.country },
+              ...factsFor(story),
+            ]}
+            story={story}
+          >
+            <ul className={`video-grid${b.wide ? ' video-grid--wide' : ''}`}>
+              {b.videos.map((src, i) => (
+                <li key={src} data-reveal style={{ '--d': `${i * 80}ms` }}>
+                  <Phone
+                    src={src}
+                    label={`${b.name} · ${i + 1}`}
+                    onOpen={() => openSrc(src)}
+                    className={b.wide ? 'vphone--wide' : ''}
+                  />
+                </li>
+              ))}
+            </ul>
+          </CaseSplit>
+        )
+      })}
 
       {open >= 0 && <VideoViewer item={all[open]} onClose={() => setOpen(-1)} onNav={nav} />}
     </section>

@@ -1,18 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { brandColor } from '../projects/brandColors.js'
-import CaseDeck from './CaseDeck.jsx'
+import CaseSplit from './CaseSplit.jsx'
+import { storyFor } from '../projects/stories.js'
+import { PACKAGING_CASES } from '../projects/packaging.js'
+import PackagingCase from './PackagingCase.jsx'
 import './ProjectPage.css'
 import './BrandingPage.css'
 
-// Título grande de la divisoria de cada marca, según la categoría
-export const KICKERS = {
-  'redes-sociales': ['Redes', 'sociales'],
-  fotografia: ['Fotografía', 'de producto'],
-  'packaging-carteleria': ['Packaging', 'de producto'],
-  web: ['Diseño', 'web'],
-  video: ['Edición', 'de video'],
+// Piezas que se ven en cada caso: hasta 3 filas de 3, siempre filas completas
+// (con 7 piezas se ven 6). El resto se recorre con el visor.
+const COLS = 3
+const shownCount = (n) => (n < COLS ? n : Math.min(COLS * 3, n - (n % COLS)))
+
+// Proporción más común de las piezas de una marca (mediana de ancho / alto).
+// La grilla usa esa proporción para todas, así las columnas terminan parejas.
+const ratioOf = (items) => {
+  const r = items.map((it) => it.w / it.h).sort((a, b) => a - b)
+  return r[Math.floor(r.length / 2)] || 0.8
 }
+
+// Ficha de la barra del caso: rol y año
+export const factsFor = (story) => [
+  { label: 'Rol', value: story.role },
+  { label: 'Año', value: story.year },
+]
 
 // "Tu Plan Futuro · Impresos" → "tu-plan-futuro-impresos" (anclas del índice)
 export const slugify = (s) =>
@@ -26,21 +38,28 @@ export const slugify = (s) =>
 /*
   Página de una categoría de Proyectos (/proyectos/<slug>/).
   Arriba: título, bajada y acceso a las otras categorías.
-  Abajo: los trabajos agrupados por marca en una grilla tipo mosaico; al tocar una
-  pieza se abre en grande (visor con flechas y Esc). Web muestra cada sitio en
-  escritorio y celular.
+  Abajo: un caso por marca (CaseSplit): la historia fija a la izquierda y las
+  piezas a la derecha; al tocar una pieza se abre en grande (visor con flechas
+  y Esc). Web muestra cada sitio en escritorio y celular.
 */
 export default function ProjectPage({ category }) {
   const rootRef = useRef(null)
 
-  // Todas las piezas en orden, para recorrerlas con el visor
+  // Todas las piezas en el orden en que se ven (mockups y después archivos
+  // para imprenta), para recorrerlas con el visor
   const flat = useMemo(
     () =>
       category.slug === 'web'
         ? []
-        : category.groups.flatMap((g) => g.items.map((it) => ({ ...it, brand: g.brand }))),
+        : category.groups.flatMap((g) =>
+            [...g.items.filter((it) => !it.print), ...g.items.filter((it) => it.print)].map((it) => ({
+              ...it,
+              brand: g.brand,
+            }))
+          ),
     [category]
   )
+  const indexOf = (src) => flat.findIndex((f) => f.src === src)
   const [open, setOpen] = useState(-1)
 
   // Las piezas aparecen suave al entrar en pantalla
@@ -64,8 +83,6 @@ export default function ProjectPage({ category }) {
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [category])
-
-  let index = -1
 
   return (
     <section ref={rootRef} className="project-page" aria-labelledby="project-title">
@@ -101,6 +118,9 @@ export default function ProjectPage({ category }) {
         </ul>
 
         {/* Índice de marcas (igual que en Branding) */}
+        <p className="brand-index__hint" aria-hidden="true">
+          Deslizá para ver más marcas <span>→</span>
+        </p>
         <ol className="brand-index">
           {category.groups.map((g, i) => (
             <li key={g.brand}>
@@ -117,108 +137,124 @@ export default function ProjectPage({ category }) {
       </header>
 
       {category.slug === 'web' ? (
-        <div className="project-page__sites">
-          {category.groups.map((site, si) => (
-            <article
-              key={site.brand}
-              id={slugify(site.brand)}
-              className="brand-case site-case"
-              style={{ '--accent': brandColor(site.brand) }}
-              aria-labelledby={`${slugify(site.brand)}-name`}
-            >
-              {/* Apertura igual a Branding: divisoria + sitio a pantalla completa */}
-              <CaseDeck
-                index={si}
-                id={`${slugify(site.brand)}-name`}
-                name={site.brand}
-                category={category.title}
-                kicker={KICKERS[category.slug]}
-                meta="Escritorio y celular"
-                hero={{ src: site.desktop.src, bg: '#111', cover: true }}
-                onOpenHero={() => {}}
-              />
-              <h3 className="brand-case__label">El sitio</h3>
-              <div className="site-card__devices" data-reveal>
-                {/* Escritorio: la captura completa baja sola al pasar el mouse */}
-                <div className="site-card__browser">
-                  <span className="site-card__bar" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <div className="site-card__viewport">
-                    <img
-                      src={site.desktop.src}
-                      alt={`Sitio web de ${site.brand} en escritorio`}
-                      width={site.desktop.w}
-                      height={site.desktop.h}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ '--scroll': `${Math.max(0, 1 - 1 / (site.desktop.h / site.desktop.w / 0.625))}` }}
-                    />
-                  </div>
-                </div>
-                {/* Celular */}
-                <div className="site-card__phone">
-                  <div className="site-card__phone-screen">
-                    <img
-                      src={site.mobile.src}
-                      alt={`Sitio web de ${site.brand} en celular`}
-                      width={site.mobile.w}
-                      height={site.mobile.h}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ '--scroll': `${Math.max(0, 1 - 1 / (site.mobile.h / site.mobile.w / 2.05))}` }}
-                    />
-                  </div>
+        category.groups.map((site, si) => (
+          <CaseSplit
+            key={site.brand}
+            id={slugify(site.brand)}
+            index={si}
+            name={site.brand}
+            accent={brandColor(site.brand)}
+            className="site-case"
+            facts={factsFor(storyFor(category.slug, site.brand))}
+            story={storyFor(category.slug, site.brand)}
+            chips={storyFor(category.slug, site.brand).tools}
+          >
+            <div className="site-card__devices" data-reveal>
+              {/* Escritorio: la captura completa baja sola al pasar el mouse */}
+              <div className="site-card__browser">
+                <span className="site-card__bar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <div className="site-card__viewport">
+                  <img
+                    src={site.desktop.src}
+                    alt={`Sitio web de ${site.brand} en escritorio`}
+                    width={site.desktop.w}
+                    height={site.desktop.h}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ '--scroll': `${Math.max(0, 1 - 1 / (site.desktop.h / site.desktop.w / 0.625))}` }}
+                  />
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
+              {/* Celular */}
+              <div className="site-card__phone">
+                <div className="site-card__phone-screen">
+                  <img
+                    src={site.mobile.src}
+                    alt={`Sitio web de ${site.brand} en celular`}
+                    width={site.mobile.w}
+                    height={site.mobile.h}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ '--scroll': `${Math.max(0, 1 - 1 / (site.mobile.h / site.mobile.w / 2.05))}` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </CaseSplit>
+        ))
       ) : (
-        category.groups.map((g, gi) => (
-          <article
-            key={g.brand}
-            id={slugify(g.brand)}
-            className="brand-case project-page__group"
-            style={{ '--accent': brandColor(g.brand) }}
-            aria-labelledby={`${slugify(g.brand)}-name`}
-          >
-            {/* Apertura igual a Branding: divisoria + pieza destacada */}
-            <CaseDeck
+        category.groups.map((g, gi) => {
+          // Casos de Packaging con opciones, cambios y sistema (src/projects/packaging.js)
+          if (category.slug === 'packaging-carteleria' && PACKAGING_CASES[g.brand]) {
+            return <PackagingCase key={g.brand} group={g} data={PACKAGING_CASES[g.brand]} index={gi} />
+          }
+          const story = storyFor(category.slug, g.brand)
+          // Archivos para imprenta (troqueles, "print": true en obras.json) van en
+          // un bloque aparte, como los bloques de Branding
+          const pieces = g.items.filter((it) => !it.print)
+          const prints = g.items.filter((it) => it.print)
+          const shown = pieces.slice(0, shownCount(pieces.length))
+          return (
+            <CaseSplit
+              key={g.brand}
+              id={slugify(g.brand)}
               index={gi}
-              id={`${slugify(g.brand)}-name`}
               name={g.brand}
-              category={category.title}
-              kicker={KICKERS[category.slug]}
-              meta={`${g.items.length} ${g.items.length === 1 ? 'pieza' : 'piezas'}`}
-              hero={{ src: g.items[0].full || g.items[0].src, blur: true }}
-              onOpenHero={() => setOpen(flat.findIndex((f) => f.src === g.items[0].src))}
-            />
-            <h3 className="brand-case__label" data-reveal>
-              Piezas <span>{g.items.length}</span>
-            </h3>
-            <ul className="project-page__grid">
-              {g.items.map((it) => {
-                index += 1
-                const i = index
-                return (
+              accent={brandColor(g.brand)}
+              eyebrow={story.eyebrow}
+              facts={factsFor(story)}
+              story={story}
+            >
+              {prints.length > 0 && (
+                <h3 className="brand-case__label">
+                  Mockups <span>{pieces.length}</span>
+                </h3>
+              )}
+              <ul className="case-gallery case-gallery--grid" style={{ '--ratio': ratioOf(pieces) }}>
+                {shown.map((it, j) => (
                   <li key={it.src} data-reveal>
                     <button
                       type="button"
-                      className="project-page__piece"
-                      onClick={() => setOpen(i)}
-                      aria-label={`Ver en grande: ${g.brand}, pieza ${i + 1}`}
+                      onClick={() => setOpen(indexOf(it.src))}
+                      aria-label={`Ver en grande: ${g.brand}, pieza ${j + 1}`}
                     >
                       <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
                     </button>
                   </li>
-                )
-              })}
-            </ul>
-          </article>
-        ))
+                ))}
+              </ul>
+              {pieces.length > shown.length && (
+                <button type="button" className="case-more" onClick={() => setOpen(indexOf(pieces[shown.length].src))}>
+                  Ver las {pieces.length} piezas <span aria-hidden="true">→</span>
+                </button>
+              )}
+              {prints.length > 0 && (
+                <div className="case-print">
+                  <h3 className="brand-case__label">
+                    Archivo para imprenta <span>Troquel</span>
+                  </h3>
+                  <ul className="case-gallery case-gallery--grid case-gallery--print" style={{ '--ratio': ratioOf(prints) }}>
+                    {prints.map((it, j) => (
+                      <li key={it.src} data-reveal>
+                        <button
+                          type="button"
+                          onClick={() => setOpen(indexOf(it.src))}
+                          aria-label={`Ver en grande: ${g.brand}, archivo para imprenta ${j + 1}`}
+                        >
+                          <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CaseSplit>
+          )
+        })
       )}
 
       {open >= 0 && <Viewer items={flat} index={open} onChange={setOpen} onClose={() => setOpen(-1)} />}

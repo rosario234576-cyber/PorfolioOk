@@ -109,47 +109,54 @@
   }
 }
 
-/* ---- Abanico de arriba ---- */
+/* ---- Celulares de arriba: loop lento, juntos, cada uno con su inclinación ---- */
 .video-fan {
-  --scroll: 0;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: clamp(340px, 46vw, 560px);
-  margin: 0 0 clamp(3rem, 8svh, 5rem);
-}
-
-.video-fan__phone {
-  position: absolute;
-  bottom: 0;
-  width: clamp(130px, 15vw, 210px);
-  transform-origin: 50% 120%;
-  /* cerrado: todos juntos al centro */
-  transform: translateX(0) rotate(0deg) scale(0.9);
+  margin: 0 calc(50% - 50vw) clamp(3rem, 8svh, 5rem);
+  padding: 28px 0 36px;
+  overflow: hidden;
   opacity: 0;
-  transition:
-    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 600ms ease;
-  transition-delay: calc((2 - (var(--k) * var(--k))) * 60ms + 200ms);
-  z-index: calc(10 - var(--k) * var(--k));
+  transition: opacity 900ms ease 200ms;
 }
 
-/* abierto: se reparten en arco; con el scroll se abren un poco más y suben distinto */
-.video-fan.is-open .video-fan__phone {
+.video-fan.is-open {
   opacity: 1;
-  transform: translateX(calc(var(--k) * clamp(120px, 13vw, 190px) * (1 - var(--scroll) * 0.15)))
-    translateY(calc(var(--k) * var(--k) * 14px + var(--scroll) * var(--k) * 30px)) rotate(calc(var(--k) * 7deg));
 }
 
-.video-fan.is-open .video-fan__phone:hover {
-  transform: translateX(calc(var(--k) * clamp(120px, 13vw, 190px))) translateY(-14px) rotate(calc(var(--k) * 4deg)) scale(1.04);
-  z-index: 20;
+.video-fan__track {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: max-content;
+  padding-right: clamp(14px, 1.6vw, 24px); /* mismo hueco al empalmar las copias */
+  animation: vfan 90s linear infinite;
+}
+
+/* frena al pasar el mouse para poder elegir uno */
+.video-fan:hover .video-fan__track {
+  animation-play-state: paused;
+}
+
+@keyframes vfan {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.video-page .video-fan__phone {
+  flex: none;
+  width: clamp(130px, 14vw, 200px);
+  transform: translateY(var(--y)) rotate(var(--r));
+}
+
+@media (hover: hover) {
+  .video-fan .video-fan__phone:hover {
+    transform: translateY(calc(var(--y) - 10px)) rotate(0deg) scale(1.04);
+  }
 }
 
 /* ---- Cinta de formatos ---- */
 .video-tape {
-  margin: 0 calc(50% - 50vw) clamp(3rem, 8svh, 5rem);
+  /* más ancha que la pantalla: al rotarla no se ven las puntas */
+  margin: 0 calc(50% - 50vw - 60px) clamp(3rem, 8svh, 5rem);
   padding: 0.9rem 0;
   overflow: hidden;
   background: #eb5b30;
@@ -193,6 +200,19 @@
   color: rgba(244, 243, 247, 0.55);
 }
 
+/* En video la historia es corta: va en una fila arriba de los videos
+   (desafío · qué hice · resultados), así no queda una columna con huecos */
+.video-group .case__split {
+  grid-template-columns: 1fr;
+  gap: clamp(1.6rem, 4svh, 2.4rem);
+}
+
+.video-group .case__story {
+  position: static;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+}
+
 .video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(190px, 42vw), 1fr));
@@ -214,28 +234,73 @@
   background: #000;
 }
 
+/* Video horizontal (16:9): marco ancho, se ve completo sin recorte */
+.vphone--wide .vphone__screen {
+  aspect-ratio: 16 / 9;
+}
+
+.case__body .video-grid.video-grid--wide {
+  /* misma altura aprox. que los celulares de las otras marcas */
+  grid-template-columns: minmax(0, 520px);
+}
+
+.vviewer__video--wide {
+  max-width: min(92vw, 1280px);
+}
+
+@media (max-width: 900px) {
+  /* textos cortos: se ven enteros, sin recorte ni "Leer más" */
+  .video-group .case__story,
+  .video-group .case__story:not(.is-open) {
+    grid-template-columns: 1fr;
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Videos en una fila que se desliza hacia la derecha (se asoma el siguiente) */
+  .case__body .video-grid,
+  .case__body .video-grid.video-grid--wide {
+    display: flex;
+    gap: 10px;
+    margin: 0 -1rem;
+    padding: 4px 1rem 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .case__body .video-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case__body .video-grid > li {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+  }
+
+  .case__body .video-grid--wide > li {
+    flex-basis: 100%;
+  }
+}
+
 @media (max-width: 600px) {
-  .video-fan {
-    height: 300px;
-  }
-
-  .video-fan__phone {
+  .video-page .video-fan__phone {
     width: 120px;
-  }
-
-  .video-fan.is-open .video-fan__phone {
-    transform: translateX(calc(var(--k) * 70px)) translateY(calc(var(--k) * var(--k) * 10px)) rotate(calc(var(--k) * 8deg));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .video-page__rec span,
   .video-page__title span,
-  .video-tape__track {
+  .video-tape__track,
+  .video-fan__track {
     animation: none;
   }
 
-  .video-fan__phone {
+  .video-fan {
     transition: none;
   }
 }

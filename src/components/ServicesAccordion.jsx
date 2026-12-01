@@ -14,7 +14,7 @@ const O = '/media/obras'
 // Página de proyectos a la que lleva cada recuadro (Gestión de redes todavía
 // no tiene página propia: va a Redes sociales)
 const page = (slug) => CATEGORIES.find((c) => c.slug === slug)?.href || '/#servicios'
-const SERVICES = [
+export const SERVICES = [
   {
     name: 'Branding',
     href: page('branding'),

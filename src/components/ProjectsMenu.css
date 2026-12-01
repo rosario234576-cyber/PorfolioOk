@@ -4,8 +4,8 @@
   top: 5.2rem;
   left: 50%;
   z-index: 60;
-  width: min(100% - 2rem, 30rem);
-  padding: 1rem;
+  width: min(100% - 2rem, 22rem);
+  padding: 0.75rem;
   border-radius: 22px;
   background: rgba(20, 18, 26, 0.96);
   box-shadow:
@@ -35,7 +35,7 @@
 }
 
 .projects-menu__label {
-  margin: 0.2rem 0.5rem 0.8rem;
+  margin: 0.2rem 0.7rem 0.5rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -45,7 +45,7 @@
 
 .projects-menu__list {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,11 +66,11 @@
 
 .projects-menu__item {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.5rem;
-  border-radius: 14px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
   color: inherit;
   text-decoration: none;
   transition: background-color 200ms ease;
@@ -83,29 +83,14 @@
   outline: none;
 }
 
-.projects-menu__thumb {
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #24212c;
-}
-
-.projects-menu__thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
 .projects-menu__text {
-  display: grid;
-  gap: 0.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
 }
 
 .projects-menu__title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   font-variation-settings: 'opsz' 96;
   letter-spacing: -0.01em;

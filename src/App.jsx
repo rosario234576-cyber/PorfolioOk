@@ -3,6 +3,7 @@ import GooeyNav from './components/GooeyNav.jsx'
 import SpecularButton from './components/SpecularButton.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
+import AboutMore from './components/AboutMore.jsx'
 import ServicesAccordion from './components/ServicesAccordion.jsx'
 import Connect from './components/Connect.jsx'
 import Footer from './components/Footer.jsx'
@@ -12,6 +13,7 @@ import BusinessCard from './components/BusinessCard.jsx'
 import ProjectPage from './components/ProjectPage.jsx'
 import BrandingPage from './components/BrandingPage.jsx'
 import VideoPage from './components/VideoPage.jsx'
+import CampaignPage from './components/CampaignPage.jsx'
 import ProjectsMenu from './components/ProjectsMenu.jsx'
 import MobileMenu from './components/MobileMenu.jsx'
 import { categoryFromPath } from './projects/categories.js'
@@ -81,7 +83,7 @@ export default function App({ path = '/' }) {
 
   return (
     <>
-      <header className="site-nav">
+      <header className={`site-nav${category ? ' site-nav--page' : ''}`}>
         <a className="site-nav__logo" href="/#inicio" aria-label="Inkk Studio — Inicio">
           <img className="site-nav__logo-light" src="/media/images/inkkstudio-logo-nav.png" alt="Inkk Studio" />
           {/* Versión con letras negras para fondo claro */}
@@ -117,6 +119,8 @@ export default function App({ path = '/' }) {
       <main className="page">
         {category?.slug === 'branding' ? (
           <BrandingPage category={category} />
+        ) : category?.slug === 'campanas' ? (
+          <CampaignPage category={category} />
         ) : category?.slug === 'video' ? (
           <VideoPage category={category} />
         ) : category ? (
@@ -126,6 +130,7 @@ export default function App({ path = '/' }) {
             <Hero />
             <ScrollStatement />
             <About />
+            <AboutMore />
             <ServicesAccordion />
             <Reviews />
             <BusinessCard />

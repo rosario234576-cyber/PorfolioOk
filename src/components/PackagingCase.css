@@ -1,0 +1,468 @@
+/* Caso de Packaging (PackagingCase.jsx). Reusa las clases de Branding
+   (brand-case__block, brand-process, brand-palette, brand-fonts, brand-apps)
+   y suma lo propio: cambios cara por cara, troquel y tonos. */
+
+/* Caja elegida: más alta que una lámina común, con su etiqueta */
+.pack-hero {
+  position: relative;
+}
+
+.pack-hero img {
+  max-height: 40rem;
+}
+
+.pack-hero__tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  background: #0e1216;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Opciones: las tres en fila; la elegida un poco más grande (brand-process) */
+.pack-case .brand-process__img img {
+  padding: 0;
+  object-fit: cover;
+}
+
+.pack-case .brand-process__step small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(244, 243, 247, 0.45);
+}
+
+/* Comparadores con la proporción de cada imagen (el de Branding es 16:9) */
+.pack-case .brand-compare {
+  max-width: 30rem;
+}
+
+.pack-case .brand-compare .before-after {
+  aspect-ratio: 3 / 4;
+}
+
+.pack-print__compare .before-after {
+  aspect-ratio: 800 / 648;
+  border-radius: 0;
+}
+
+/* ---- Por qué los cambios ---- */
+.pack-changes {
+  display: grid;
+  gap: clamp(1.6rem, 4svh, 2.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.pack-change__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pack-change figure {
+  position: relative;
+  margin: 0;
+}
+
+.pack-change button,
+.pack-mockups button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 247, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #16141c;
+  cursor: zoom-in;
+}
+
+.pack-change img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.pack-change figcaption {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: #f4f3f7;
+  color: #111;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* "Después" con el color de la marca */
+.pack-change .is-after figcaption {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pack-change__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pack-change__title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.pack-change__text ul,
+.pack-print__notes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-change__text li,
+.pack-print__notes li {
+  position: relative;
+  padding-left: 1.3rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(244, 243, 247, 0.78);
+}
+
+.pack-change__text li::before,
+.pack-print__notes li::before {
+  content: '';
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---- Archivo para imprenta ---- */
+.pack-print {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.pack-print__compare {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* ---- Piezas impresas (etiqueta, dorso, tapa...) ---- */
+.pack-parts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-parts li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.pack-parts button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 6%;
+  border: 1px solid rgba(244, 243, 247, 0.08);
+  border-radius: 12px;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.pack-parts img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.pack-parts .pack-change__eyebrow {
+  margin: 0;
+}
+
+.pack-parts__note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(244, 243, 247, 0.72);
+}
+
+/* Sin tipografías cargadas: la paleta ocupa todo el ancho */
+.pack-system--solo {
+  grid-template-columns: 1fr;
+}
+
+.pack-system--solo .pack-palette {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* ---- Paleta de 6 colores ---- */
+.pack-case .pack-palette {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pack-case .pack-palette .brand-palette__chip {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---- Recursos en variantes de tono ---- */
+.pack-tones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-tones li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.pack-tones__card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 1.1rem 0.8rem;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.45rem;
+  padding: 16% 14%;
+  border: 1px solid rgba(244, 243, 247, 0.1);
+  border-radius: 12px;
+  background: var(--bg);
+  align-content: center;
+}
+
+/* Cada recurso es la silueta del PNG pintada con el color de la variante */
+.pack-tones__res {
+  width: 100%;
+  aspect-ratio: var(--ratio, 1);
+  background: var(--fg);
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+
+/* Logo con bajada: protagonista, a lo ancho */
+.pack-tones__res:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.pack-tones__res.is-icon {
+  width: 55%;
+}
+
+.pack-tones__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pack-tones__hex {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 243, 247, 0.55);
+}
+
+.pack-mockups img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Celular / tablet ---- */
+@media (max-width: 900px) {
+  .pack-change {
+    grid-template-columns: 1fr;
+  }
+
+  .pack-tones,
+  .pack-parts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pack-system--solo .pack-palette {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pack-case .brand-process {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .pack-case .pack-palette {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pack-hero__tag {
+    top: 0.6rem;
+    left: 0.6rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* ---- Celular: más compacto ----
+   Cambios, piezas, mockups y recursos pasan a tiras que se deslizan de costado
+   (se asoma la tarjeta siguiente); opciones y paleta más chicas. */
+@media (max-width: 760px) {
+  .pack-case .brand-case__block,
+  .pack-case .brand-case__system {
+    margin: 2.4rem 0;
+  }
+
+  .pack-case .brand-case__system {
+    gap: 2.4rem;
+  }
+
+  .pack-hero img {
+    max-height: 24rem;
+  }
+
+  /* Opciones: comparador más bajo y las tres propuestas en una fila */
+  .pack-case .brand-compare {
+    max-width: 17rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .pack-case .brand-process {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .pack-case .brand-process__final {
+    grid-column: auto;
+  }
+
+  .pack-case .brand-process__step {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .pack-case .brand-process__step small {
+    display: none;
+  }
+
+  /* Tiras deslizables */
+  .pack-case .pack-changes,
+  .pack-case .pack-parts,
+  .pack-case .pack-mockups,
+  .pack-case .pack-tones {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 0.6rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pack-case .pack-changes::-webkit-scrollbar,
+  .pack-case .pack-parts::-webkit-scrollbar,
+  .pack-case .pack-mockups::-webkit-scrollbar,
+  .pack-case .pack-tones::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pack-case .pack-changes > li,
+  .pack-case .pack-parts > li,
+  .pack-case .pack-mockups > li,
+  .pack-case .pack-tones > li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .pack-case .pack-changes > li {
+    width: 86%;
+    gap: 0.9rem;
+  }
+
+  .pack-case .pack-parts > li {
+    width: 44%;
+  }
+
+  .pack-case .pack-mockups > li {
+    width: 42%;
+  }
+
+  .pack-case .pack-tones > li {
+    width: 44%;
+  }
+
+  .pack-change__title {
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .pack-change__text li,
+  .pack-print__notes li,
+  .pack-parts__note {
+    font-size: 0.84rem;
+  }
+
+  /* Paleta en 3 columnas con muestras bajas */
+  .pack-case .pack-palette,
+  .pack-system--solo .pack-palette {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .pack-case .pack-palette .brand-palette__chip {
+    aspect-ratio: 2 / 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .pack-case .brand-palette__name {
+    font-size: 0.75rem;
+  }
+
+  .pack-case .brand-palette__hex {
+    font-size: 0.7rem;
+  }
+
+  .pack-case .brand-fonts li {
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .pack-case .brand-fonts__aa {
+    font-size: 2rem;
+  }
+}

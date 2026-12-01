@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { NETWORKS } from './Connect.jsx'
+import { SERVICES } from './ServicesAccordion.jsx'
 import './MobileMenu.css'
 
 /*
@@ -13,12 +14,13 @@ import './MobileMenu.css'
 const LINKS = [
   { label: 'Inicio', href: '/#inicio' },
   { label: 'Sobre mí', href: '/#sobre-mi' },
-  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Servicios', href: '/#servicios', sub: SERVICES },
   { label: 'Reseñas', href: '/#resenas' },
 ]
 
 export default function MobileMenu({ current }) {
   const [open, setOpen] = useState(false)
+  const [subOpen, setSubOpen] = useState(null)
   const panelRef = useRef(null)
 
   useEffect(() => {
@@ -36,7 +38,10 @@ export default function MobileMenu({ current }) {
     }
   }, [open])
 
-  const close = () => setOpen(false)
+  const close = () => {
+    setOpen(false)
+    setSubOpen(null)
+  }
 
   return (
     <>
@@ -60,12 +65,51 @@ export default function MobileMenu({ current }) {
         inert={!open}
       >
         <nav className="mnav__links" aria-label="Menú">
-          {LINKS.map((l, i) => (
-            <a key={l.label} href={l.href} onClick={close} style={{ '--i': i }}>
-              <span className="mnav__num">{String(i + 1).padStart(2, '0')}</span>
-              {l.label}
-            </a>
-          ))}
+          {LINKS.map((l, i) => {
+            const num = <span className="mnav__num">{String(i + 1).padStart(2, '0')}</span>
+            if (!l.sub) {
+              return (
+                <a key={l.label} className="mnav__link" href={l.href} onClick={close} style={{ '--i': i }}>
+                  {num}
+                  {l.label}
+                </a>
+              )
+            }
+            // Con submenú (Servicios): el título despliega la lista
+            const isOpen = subOpen === l.label
+            const subId = `mnav-sub-${i}`
+            return (
+              <div key={l.label} className={`mnav__group${isOpen ? ' is-open' : ''}`} style={{ '--i': i }}>
+                <button
+                  type="button"
+                  className="mnav__link"
+                  aria-expanded={isOpen}
+                  aria-controls={subId}
+                  onClick={() => setSubOpen(isOpen ? null : l.label)}
+                >
+                  {num}
+                  {l.label}
+                  <span className="mnav__chev" aria-hidden="true" />
+                </button>
+                <div id={subId} className="mnav__sub" inert={!isOpen}>
+                  <ul>
+                    {l.sub.map((s) => (
+                      <li key={s.name}>
+                        <a href={s.href} onClick={close}>
+                          {s.name}
+                        </a>
+                      </li>
+                    ))}
+                    <li>
+                      <a className="mnav__sub-all" href={l.href} onClick={close}>
+                        Ver todos los servicios <span aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            )
+          })}
         </nav>
 
         <div className="mnav__projects" style={{ '--i': LINKS.length }}>

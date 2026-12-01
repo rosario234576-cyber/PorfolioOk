@@ -120,6 +120,20 @@ body {
   .site-nav__logo img {
     height: 38px;
   }
+
+  /* Páginas de proyectos: franja oscura detrás de logo y menú, así el
+     contenido que sube no se pisa con ellos */
+  .site-nav--page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5.5rem;
+    z-index: -1;
+    background: linear-gradient(#0b0a10 55%, rgba(11, 10, 16, 0));
+    pointer-events: none;
+  }
 }
 
 .page {
@@ -135,10 +149,22 @@ body {
 }
 
 /* Nada se sale de costado (cintas y stickers): sin scroll horizontal.
-   clip (no hidden) para no romper los elementos sticky */
-html,
+   clip (no hidden) para no romper los elementos sticky. En html va primero
+   hidden como respaldo para los navegadores que no entienden clip (Safari
+   viejo): en html no rompe sticky porque pasa al viewport */
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 body {
   overflow-x: clip;
+}
+
+/* Las tiras que se deslizan de costado no arrastran la página con el gesto */
+html,
+body {
+  overscroll-behavior-x: none;
 }
 
 /* Texto solo para lectores de pantalla y buscadores (no se ve) */

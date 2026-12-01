@@ -3,14 +3,16 @@ import { CATEGORIES } from '../projects/categories.js'
 import { BRANDS } from '../projects/branding.js'
 import { Viewer } from './ProjectPage.jsx'
 import BeforeAfter from './BeforeAfter.jsx'
-import CaseDeck from './CaseDeck.jsx'
+import CaseSplit from './CaseSplit.jsx'
+import { storyFor } from '../projects/stories.js'
 import StickerBoard from './StickerBoard.jsx'
 import './ProjectPage.css'
 import './BrandingPage.css'
 
 /*
-  Página de Branding (/proyectos/branding/). A diferencia de las otras
-  categorías, cada marca se cuenta como un caso: concepto, símbolos, paleta,
+  Página de Branding (/proyectos/branding/). Cada marca es un caso (CaseSplit):
+  a la izquierda, fijos, desafío, concepto, resultados y símbolos; a la derecha
+  la lámina, paleta,
   tipografía, proceso (del boceto a la marca), versiones del logo, páginas del
   manual y aplicaciones. Las imágenes se abren en grande con el visor.
   Los datos están en src/projects/branding.js.
@@ -74,6 +76,9 @@ export default function BrandingPage({ category }) {
         </ul>
 
         {/* Índice de casos */}
+        <p className="brand-index__hint" aria-hidden="true">
+          Deslizá para ver más marcas <span>→</span>
+        </p>
         <ol className="brand-index">
           {BRANDS.map((b, i) => (
             <li key={b.slug}>
@@ -119,53 +124,53 @@ function BrandCase({ brand: b, index, onOpen }) {
   }, [b])
   const open = (src) => onOpen({ items: gallery, index: Math.max(0, gallery.findIndex((g) => g.full === src)) })
 
-  return (
-    <article id={b.slug} className="brand-case" style={{ '--accent': b.accent }} aria-labelledby={`${b.slug}-name`}>
-      {/* Apertura tipo presentación: divisoria, marca y ficha, apiladas al scrollear */}
-      <CaseDeck
-        index={index}
-        id={`${b.slug}-name`}
-        name={b.name}
-        category="Branding"
-        kicker={['Identidad', 'visual']}
-        meta={b.year}
-        hero={b.hero}
-        onOpenHero={() => open(b.cover)}
-        info={{
-          tagline: b.tagline,
-          facts: [
-            { label: 'Proyecto', value: 'Identidad visual' },
-            { label: 'Cliente', value: b.name },
-            { label: 'Rubro', value: b.sector },
-            { label: 'Año', value: b.year },
-          ],
-          chips: b.deliverables,
-        }}
-      />
+  const story = storyFor('branding', b.name)
 
+  return (
+    <CaseSplit
+      id={b.slug}
+      index={index}
+      name={b.name}
+      accent={b.accent}
+      eyebrow="Identidad visual"
+      tagline={b.tagline}
+      className="brand-case"
+      facts={[
+        { label: 'Rubro', value: b.sector },
+        { label: 'Rol', value: story.role },
+        { label: 'Año', value: story.year || b.year },
+      ]}
+      // El concepto del manual cuenta "qué hice" mientras no haya un texto propio
+      story={{ ...story, approach: story.approach || b.concept }}
+      chips={b.deliverables}
+      extra={
+        <div className="case__block">
+          <h3 className="case__label">Símbolos</h3>
+          <ul className="case-symbols">
+            {b.symbols.map((s) => (
+              <li key={s.title}>
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      }
+    >
       {/* Stickers animados en los bordes (`stickers: true` en branding.js) */}
       {b.stickers && <StickerBoard />}
 
-      {/* Concepto y símbolos */}
-      <div className="brand-case__concept">
-        <div data-reveal>
-          <h3 className="brand-case__label">Concepto</h3>
-          {b.concept.map((p) => (
-            <p key={p} className="brand-case__text">
-              {p}
-            </p>
-          ))}
-        </div>
-        <ul className="brand-case__symbols">
-          {b.symbols.map((s, j) => (
-            <li key={s.title} data-reveal style={{ '--d': `${j * 80}ms` }}>
-              <span className="brand-case__symbol-num">{pad(j + 1)}</span>
-              <strong>{s.title}</strong>
-              <span>{s.text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Lámina de la marca */}
+      <button
+        type="button"
+        className="case-hero"
+        style={{ '--hero-bg': b.hero.bg }}
+        onClick={() => open(b.cover)}
+        aria-label={`Ver en grande: ${b.name}`}
+        data-reveal
+      >
+        <img src={b.hero.src} alt={`${b.name}: marca`} loading="lazy" decoding="async" />
+      </button>
 
       {/* Proceso: del boceto a la marca final */}
       {b.process && (
@@ -299,7 +304,6 @@ function BrandCase({ brand: b, index, onOpen }) {
           ))}
         </ul>
       </div>
-
-    </article>
+    </CaseSplit>
   )
 }

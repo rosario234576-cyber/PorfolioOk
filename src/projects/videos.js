@@ -12,7 +12,8 @@ export const VIDEO_BRANDS = [
   { name: 'Electronic Games', country: 'Ecuador', videos: list('electronic-games', 3) },
   { name: 'Tu Plan Futuro', country: 'Chile', videos: list('tu-plan-futuro', 6) },
   { name: 'Distribuidora', country: 'Ecuador', videos: list('distribuidora', 2) },
-  { name: 'Newsline Report', country: 'Argentina', videos: list('newsline-report', 1) },
+  // wide: videos horizontales (16:9), se muestran completos en un marco ancho
+  { name: 'Newsline Report', country: 'Argentina', videos: list('newsline-report', 1), wide: true },
   {
     name: 'Otros proyectos',
     country: 'Chile · Argentina',

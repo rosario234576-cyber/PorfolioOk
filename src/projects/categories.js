@@ -1,6 +1,7 @@
 import OBRAS from './obras.json'
 import { BRANDS } from './branding.js'
 import { VIDEO_COUNT } from './videos.js'
+import { PUBLISHED_CAMPAIGNS } from './campaigns.js'
 
 /*
   Páginas de Proyectos: una por categoría. Cada una agrupa los trabajos por marca.
@@ -8,6 +9,9 @@ import { VIDEO_COUNT } from './videos.js'
   public/media/Trabajos); obras.json guarda rutas y tamaños.
   Para cambiar textos, editar esta lista.
 */
+// Campañas oculta por ahora: poner en true para volver a mostrarla en menús y Proyectos
+const SHOW_CAMPAIGNS = false
+
 export const CATEGORIES = [
   {
     // Branding no usa obras.json: cada marca es un caso (src/projects/branding.js)
@@ -21,6 +25,12 @@ export const CATEGORIES = [
     lead: 'Posteos, carruseles y piezas para Instagram y LinkedIn, pensados para que cada marca se reconozca en el feed.',
   },
   {
+    // Campañas con resultados (src/projects/campaigns.js). Solo aparece si hay alguna publicada
+    slug: 'campanas',
+    title: 'Campañas',
+    lead: 'Campañas completas contadas con sus números: el objetivo, lo que hice y los resultados que dejó.',
+  },
+  {
     // Video tampoco usa obras.json: los reels están en src/projects/videos.js
     slug: 'video',
     title: 'Edición de video',
@@ -29,7 +39,7 @@ export const CATEGORIES = [
   {
     slug: 'fotografia',
     title: 'Fotografía',
-    lead: 'Fotografía de producto con edición propia: luz, encuadre y color al servicio de lo que se vende.',
+    lead: 'Fotografía de producto y de moda con edición propia: luz, encuadre y color al servicio de lo que se vende.',
   },
   {
     // La URL sigue siendo /packaging-carteleria/ (no romper links). Cartelería e impresos no se muestran
@@ -42,7 +52,11 @@ export const CATEGORIES = [
     title: 'Web',
     lead: 'Sitios pensados para cada marca, en escritorio y en celular.',
   },
-].map((c) => {
+].filter((c) => c.slug !== 'campanas' || (SHOW_CAMPAIGNS && PUBLISHED_CAMPAIGNS.length)).map((c) => {
+  if (c.slug === 'campanas') {
+    const cover = PUBLISHED_CAMPAIGNS[0].pieces[0]?.src
+    return { ...c, href: '/proyectos/campanas/', groups: [], count: PUBLISHED_CAMPAIGNS.length, cover }
+  }
   if (c.slug === 'branding') {
     return { ...c, href: `/proyectos/${c.slug}/`, groups: [], count: BRANDS.length, cover: BRANDS[0].logos[0].src }
   }

@@ -44,13 +44,10 @@ export default function ProjectsMenu({ open, onClose, current }) {
               aria-current={c.slug === current ? 'page' : undefined}
               onClick={onClose}
             >
-              <span className="projects-menu__thumb">
-                {c.cover && <img src={c.cover} alt="" width="120" height="120" loading="lazy" decoding="async" />}
-              </span>
               <span className="projects-menu__text">
                 <span className="projects-menu__title">{c.title}</span>
                 <span className="projects-menu__count">
-                  {c.slug === 'web' ? `${c.count} sitios` : c.slug === 'branding' ? `${c.count} marcas` : c.slug === 'video' ? `${c.count} videos` : `${c.count} piezas`}
+                  {c.slug === 'web' ? `${c.count} sitios` : c.slug === 'branding' ? `${c.count} marcas` : c.slug === 'video' ? `${c.count} videos` : `${c.count} ${c.count === 1 ? 'pieza' : 'piezas'}`}
                 </span>
               </span>
               <span className="projects-menu__go" aria-hidden="true">

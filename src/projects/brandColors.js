@@ -12,6 +12,7 @@ const COLORS = {
   'Newsline Report': '#2b2b2f',
   'Palanca Store': '#c9a227',
   'Pirámide DTF': '#6d3fd1',
+  'Pirámide Idea': '#6d3fd1', // misma empresa que Pirámide DTF: mismo color
   'Vitae Charm': '#b07a9a',
   'Zona del Verde': '#4f8a3c',
   'Zona DTF': '#e0631d',
@@ -23,6 +24,11 @@ const COLORS = {
   Distribuidora: '#1f7a5c',
   'Nutrition Global': '#3b9a4f',
   'Inkk Studio': '#eb5b30',
+  Omnitech: '#1d4f9c',
+  'Brüna': '#e48fae',
+  Dielec: '#2e3192',
+  'The Best': '#e5197e',
+  ZUR: '#705b91',
 }
 
 export const brandColor = (name = '') => {
