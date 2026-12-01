@@ -91,9 +91,7 @@ export default function CaseSplit({
                 ))}
               </ul>
             </div>
-          ) : (
-            !metrics && DEV && <Todo title="Resultados" file={todoFile} />
-          )}
+          ) : null}
 
           {extra}
 
