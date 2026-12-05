@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
+import { startSmoothScroll } from './smoothScroll.js'
 
 const container = document.getElementById('root')
 const app = (
@@ -17,3 +18,6 @@ if (container.firstElementChild) {
 } else {
   createRoot(container).render(app)
 }
+
+// Scroll suave de bajada con la rueda
+startSmoothScroll()

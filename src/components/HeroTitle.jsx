@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 // Bricolage Grotesque variable (peso + tamaño óptico): ExtraBold en tamaño display
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import './HeroTitle.css'
+import { burstConfetti, preloadConfetti } from './catConfetti.js'
 
 const LINES = ['Portfolio', 'Creativo']
 
@@ -167,6 +168,16 @@ export default function HeroTitle({ start = false, onDone, animate = true }) {
   const cursorRef = useRef(null)
   const fxRef = useRef(null)
   const playedRef = useRef(false)
+
+  // Confites desde el centro del gatito; el gato hace un saltito al tocarlo
+  const onCatClick = (e) => {
+    const btn = e.currentTarget
+    const r = btn.querySelector('.hero-title__cat').getBoundingClientRect()
+    burstConfetti(r.left + r.width / 2, r.top + r.height / 2)
+    btn.classList.remove('is-tapped')
+    void btn.offsetWidth
+    btn.classList.add('is-tapped')
+  }
 
   // Marca el estado inicial: con JS, el título espera oculto a que arranque la secuencia
   useEffect(() => {
@@ -364,13 +375,36 @@ export default function HeroTitle({ start = false, onDone, animate = true }) {
           {/* La última O sigue siendo texto (se lee "Creativo"); encima va la carita del gato */}
           <span className="hero-title__o">
             {LINES[1].slice(-1)}
-            <img
-              className="hero-title__cat"
-              src="/media/Recursos/favicon-gato.png"
-              alt=""
-              aria-hidden="true"
-              draggable="false"
-            />
+            {/* El gatito es un botón: al tocarlo tira confites de gatitos e íconos.
+                Abajo, en arco, dice "Tocálo para ver" */}
+            <button
+              type="button"
+              className="hero-title__cat-btn"
+              aria-label="Tocá el gatito: tira confites de gatitos"
+              onPointerEnter={preloadConfetti}
+              onFocus={preloadConfetti}
+              onClick={onCatClick}
+            >
+              <svg className="hero-title__cat-ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  {/* arco de abajo a la derecha: de abajo del gatito hasta su costado,
+                      sin pisar la V */}
+                  <path id="hero-cat-ring" d="M63.2 175.5A84 84 0 0 0 181.1 78.3" />
+                </defs>
+                <text>
+                  <textPath href="#hero-cat-ring" textLength="138" lengthAdjust="spacing">
+                    Tocálo para ver ✦
+                  </textPath>
+                </text>
+              </svg>
+              <img
+                className="hero-title__cat"
+                src="/media/Recursos/favicon-gato.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+            </button>
           </span>
         </span>
       </h1>
