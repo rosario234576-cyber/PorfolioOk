@@ -23,6 +23,25 @@
     <!-- Marca que hay JS: el título del hero espera oculto su animación de entrada -->
     <script>document.documentElement.classList.add('js')</script>
 
+    <!--
+      Las animaciones corren siempre, aunque el sistema pida movimiento reducido
+      (en Windows, "Efectos de animación" apagado). Antes que cargue cualquier
+      componente, matchMedia contesta que esa preferencia no está activa.
+    -->
+    <script>
+      (function () {
+        var mm = window.matchMedia
+        if (!mm) return
+        window.matchMedia = function (q) {
+          q = String(q)
+          // "reduce" nunca coincide; "no-preference" siempre
+          if (q.indexOf('prefers-reduced-motion: reduce') !== -1) q = 'not all'
+          else if (q.indexOf('prefers-reduced-motion') !== -1) q = 'all'
+          return mm.call(window, q)
+        }
+      })()
+    </script>
+
     <!-- Open Graph / redes -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
