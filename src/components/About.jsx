@@ -5,7 +5,7 @@ import './About.css'
 
 const TITLE = 'Hola, soy Rosario.'
 const TEXT =
-  'Soy **diseñadora gráfica** de **Buenos Aires.** Hace **más de 3 años** trabajo con marcas de **Argentina y Chile** en **identidad, redes, impresos, packaging y video.**'
+  'Soy **diseñadora gráfica** de **Buenos Aires.** Hace **más de 3 años** trabajo con marcas de **Argentina, Chile, México y Ecuador** en **identidad, redes, impresos, packaging y video.**'
 
 // Programas que uso (íconos en public/media/Programas iconos)
 const ICONS = '/media/Programas iconos'

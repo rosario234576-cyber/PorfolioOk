@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
+import HandCircle from './HandCircle.jsx'
 import './ServicesAccordion.css'
 
 /*
-  Servicios en grilla de recuadros (3 x 2). Cada recuadro muestra un trabajo;
+  Servicios en grilla de recuadros (4 x 2): uno por cada categoría de Proyectos
+  más Gestión de redes, y al final el cuadradito a todos los proyectos. Cada recuadro muestra un trabajo;
   al pasar el mouse empieza a pasar en loop por los proyectos de ese servicio.
   En celular (sin mouse) pasan solos mientras el recuadro está en pantalla.
 
@@ -66,6 +68,18 @@ export const SERVICES = [
     ],
   },
   {
+    name: 'Fotografía',
+    href: page('fotografia'),
+    includes: ['Producto', 'Moda', 'Edición', 'Retoque'],
+    images: [
+      `${O}/fotografia/arvel-custom/03.webp`,
+      `${O}/fotografia/maximus-gaming/03.webp`,
+      `${O}/fotografia/arvel-custom/04.webp`,
+      `${O}/fotografia/maximus-gaming/04.webp`,
+      `${O}/fotografia/arvel-custom/05.webp`,
+    ],
+  },
+  {
     name: 'Packaging',
     href: page('packaging-carteleria'),
     includes: ['Etiquetas', 'Cajas', 'Stickers', 'Mockups'],
@@ -74,6 +88,20 @@ export const SERVICES = [
       `${O}/packaging-carteleria/limoncello-casero/01.webp`,
       `${O}/packaging-carteleria/bmh-despertador-amanecer/01.webp`,
       `${O}/packaging-carteleria/bmh-despertador-amanecer/02.webp`,
+    ],
+  },
+  {
+    name: 'Web',
+    href: page('web'),
+    includes: ['Diseño', 'Desarrollo', 'Responsive', 'Dominio'],
+    // Capturas de página completa (muy altas): se muestran desde arriba
+    top: true,
+    images: [
+      `${O}/web/irazztech-full.webp`,
+      `${O}/web/zur-full.webp`,
+      `${O}/web/tuplanfuturo-full.webp`,
+      `${O}/web/nutritionglobal-full.webp`,
+      `${O}/web/inkkstudio-2-full.webp`,
     ],
   },
 ]
@@ -94,7 +122,7 @@ function MoreTile() {
     }
   }
   return (
-    <li>
+    <li className="svc-cell">
       <a className="svc-more" href={CATEGORIES[0]?.href || '/#servicios'} onClick={onClick}>
         <span className="svc-more__box" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="34" height="34">
@@ -109,15 +137,13 @@ function MoreTile() {
 
 const pad = (n) => String(n).padStart(2, '0')
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 // Cada cuánto cambia de proyecto: con el mouse encima / solo en celular
 const HOVER_MS = 650
 const AUTO_MS = 1600
 
 function ServiceCard({ service, index, armed }) {
-  const { name, includes, images, href } = service
+  const { name, includes, images, href, top } = service
   const [idx, setIdx] = useState(0)
   const [hover, setHover] = useState(false)
   const [autoInView, setAutoInView] = useState(false)
@@ -160,7 +186,7 @@ function ServiceCard({ service, index, armed }) {
       onBlur={() => setHover(false)}
       aria-label={`${name}: ${includes.join(', ')}. Ver proyectos`}
     >
-      <span className="svc-card__media" aria-hidden="true">
+      <span className={`svc-card__media${top ? ' is-top' : ''}`} aria-hidden="true">
         {images.map((src, i) =>
           // Solo la primera carga de entrada; el resto cuando la grilla se acerca
           i === 0 || armed ? (
@@ -221,38 +247,18 @@ export default function ServicesAccordion() {
     return () => io.disconnect()
   }, [])
 
-  /*
-    Entrada fusionada con Sobre mí: mientras la sección sube, un círculo blanco
-    crece desde el centro de la pantalla hasta cubrirla. Al completarse se quita
-    el recorte y la sección queda blanca entera.
-  */
+  // Logo negro mientras está sobre la sección blanca
   useEffect(() => {
     const section = sectionRef.current
     const root = document.documentElement
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
     let raf = 0
     let light = false
     const update = () => {
       raf = 0
       const rect = section.getBoundingClientRect()
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      // La sección empieza `fuse` px antes (se superpone con Sobre mí): se cuenta desde su parte real
-      const fuse = -parseFloat(getComputedStyle(section).marginTop) || 0
-      const top = rect.top + fuse
-      // Empieza cuando la sección asoma por el 85% de la pantalla y termina al llegar arriba
-      const p = easeInOut(clamp01((vh * 0.85 - top) / (vh * 0.85)))
-      const cy = vh / 2 - rect.top // centro de la pantalla en coordenadas de la sección
-      const r = p * (Math.hypot(vw, vh) / 2 + 40)
-      section.style.clipPath = p >= 1 ? 'none' : `circle(${r.toFixed(1)}px at 50% ${cy.toFixed(1)}px)`
-      // Logo negro solo si quedó sobre lo blanco
       const logo = document.querySelector('.site-nav__logo')?.getBoundingClientRect()
-      const lx = logo ? logo.left + logo.width / 2 : 60
       const ly = logo ? logo.top + logo.height / 2 : 40
-      const overSection = ly > rect.top && ly < rect.bottom
-      const inCircle = p >= 1 || Math.hypot(lx - vw / 2, ly - vh / 2) < r - 20
-      const onLight = overSection && inCircle
+      const onLight = ly > rect.top && ly < rect.bottom
       if (onLight !== light) {
         light = onLight
         root.classList.toggle('nav-on-light', light)
@@ -274,11 +280,12 @@ export default function ServicesAccordion() {
 
   return (
     <section ref={sectionRef} id="servicios" className="services-acc" aria-labelledby="servicios-title">
-      {/* Sin título visible: la grilla va sola, centrada en la sección.
-          El h2 queda solo para lectores de pantalla y buscadores. */}
-      <h2 id="servicios-title" className="visually-hidden">
-        Servicios: proyectos realizados
-      </h2>
+      <header className="services-acc__head">
+        <h2 id="servicios-title" className="services-acc__title">
+          Proyectos <span className="services-acc__amp">&amp;</span>{' '}
+          <HandCircle>marcas</HandCircle>
+        </h2>
+      </header>
 
       <ul ref={gridRef} className="svc-grid">
         {SERVICES.map((s, i) => (

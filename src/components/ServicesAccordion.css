@@ -1,5 +1,4 @@
-/* Servicios en acordeón: fondo blanco que entra con un círculo creciente
-   (ServicesAccordion.jsx) y se funde con "Sobre mí" */
+/* Servicios: fondo blanco con grilla, título centrado y recuadros (ServicesAccordion.jsx) */
 .services-acc {
   position: relative;
   padding: clamp(3rem, 8svh, 5rem) 1rem;
@@ -13,22 +12,21 @@
   font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
-/* Con JS arranca recortada (el círculo la va revelando); sin JS se ve normal.
-   --fuse: la sección empieza antes y se superpone con el final de "Sobre mí",
-   así la curva del círculo sube por encima en vez de cortarse recta. */
-.js .services-acc {
-  --fuse: 6svh;
-  margin-top: calc(-1 * var(--fuse));
-  padding-top: calc(var(--fuse) + clamp(3rem, 8svh, 5rem));
-  clip-path: circle(0 at 50% 50%);
-  will-change: clip-path;
-}
-
 .services-acc__head {
   max-width: 72rem;
   margin: 0 auto clamp(1.5rem, 4svh, 2.5rem);
   /* título centrado sobre la grilla */
   text-align: center;
+}
+
+.services-acc__amp {
+  color: #eb5b30;
+}
+
+/* "marcas" va dentro de HandCircle (círculo escrito a mano) */
+.services-acc__head .hand-circle {
+  /* aire para que el círculo no pise el & */
+  margin-left: 0.3em;
 }
 
 .services-acc__eyebrow {
@@ -49,12 +47,12 @@
   letter-spacing: -0.03em;
 }
 
-/* Grilla de recuadros: 3 x 2 en escritorio, 2 columnas en tablet, 1 en celular */
+/* Grilla de recuadros: 4 x 2 en escritorio, 2 columnas en tablet, fila deslizable en celular */
 .svc-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -122,6 +120,11 @@
   transition:
     opacity 300ms ease,
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Capturas web de página completa: se ve el arriba del sitio */
+.svc-card__media.is-top img {
+  object-position: top;
 }
 
 .svc-card__media img.is-current {
@@ -245,7 +248,7 @@
     transform 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--i, 0) * 60ms);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .svc-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -281,11 +284,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .services-acc {
-    margin-top: 0;
-    padding-top: clamp(3rem, 8svh, 5rem);
-    clip-path: none;
-  }
 
   .svc-card,
   .svc-card__media img,
