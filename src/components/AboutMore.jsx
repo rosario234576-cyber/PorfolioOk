@@ -19,11 +19,18 @@ const STATS_SENTENCE = [
 ]
 
 // Experiencia (sale del CV), en orden cronológico: el camino arranca en la
-// facultad (al lado de la frase de datos) y baja hasta hoy. `year` = año en que empecé
+// facultad (al lado de la frase de datos) y baja hasta hoy. `year` = año en que empecé.
+// `cat`: gatito que acompaña ese trabajo en el hueco del costado (ver CATS)
 const START = {
   year: '2021',
   title: 'Empecé a estudiar Diseño Gráfico',
   text: 'Licenciatura en Diseño Gráfico en la UAI. En 2024 me recibí de técnica y sigo con la licenciatura.',
+}
+
+// Gatitos de los huecos del zigzag: parado con la compu y el fachero que señala
+const CATS = {
+  compu: { src: '/media/images/gato-compu.webp', w: 447, h: 508 },
+  fachero: { src: '/media/images/gato-fachero.webp', w: 600, h: 438 },
 }
 
 const STEPS = [
@@ -37,6 +44,7 @@ const STEPS = [
   {
     year: '2023',
     brand: 'Tu Plan Futuro',
+    cat: 'compu',
     role: 'Branding, web y redes',
     place: 'Santiago, Chile · 2023 – hoy',
     text: 'Rediseñé la marca (colores y tipografías) y la web en Shopify: el tráfico subió un 30% en el primer mes.',
@@ -58,6 +66,7 @@ const STEPS = [
   {
     year: '2026',
     brand: 'Todotrabajo.ar',
+    cat: 'fachero',
     role: 'Diseñadora gráfica',
     place: 'Buenos Aires · 2026 – hoy',
     text: 'Armé un sistema de plantillas para redes que permite sacar más de 40 piezas por día sin perder la línea visual.',
@@ -269,6 +278,11 @@ export default function AboutMore() {
                 {s.brand} <span>{s.role}</span>
               </h4>
               <p>{s.text}</p>
+              {s.cat && (
+                <span className={`about-more__cat is-${s.cat}`} aria-hidden="true">
+                  <img src={CATS[s.cat].src} alt="" width={CATS[s.cat].w} height={CATS[s.cat].h} loading="lazy" decoding="async" />
+                </span>
+              )}
             </li>
           ))}
         </ol>

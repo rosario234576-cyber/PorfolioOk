@@ -90,6 +90,8 @@
 
 .about-more__steps {
   position: relative;
+  /* cqw = ancho de la lista: sirve para centrar los gatitos en los huecos */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -123,6 +125,63 @@
 .about-more__node.is-lit {
   opacity: 1;
   translate: 0 0;
+}
+
+/* Gatitos en el hueco del costado: aparecen cuando el camino llega a su
+   trabajo y después quedan animados en loop. Los dos tienen el mismo borde
+   blanco de sticker (viene dibujado en las imágenes) */
+.about-more__cat {
+  position: absolute;
+  top: calc(50% - clamp(3rem, 9svh, 5.5rem) / 2);
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 400ms ease 200ms,
+    scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms;
+}
+
+.about-more__cat img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-more__node.is-lit .about-more__cat {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Parado con la compu, centrado en el hueco entre la línea de la izquierda
+   (4% de la lista) y el punto de este trabajo; en alto, entre los dos tramos
+   horizontales */
+.about-more__cat.is-compu {
+  left: calc((30rem - 92cqw) / 2);
+  width: clamp(6.5rem, 9vw, 8.5rem);
+  transform-origin: 50% 100%;
+}
+
+.about-more__node.is-lit .about-more__cat.is-compu {
+  animation: cat-idle 2.6s ease-in-out 800ms infinite;
+}
+
+/* Fachero, centrado en el espacio libre a la derecha del último trabajo */
+.about-more__cat.is-fachero {
+  left: calc((30rem + 92cqw) / 2);
+  width: clamp(7.5rem, 10vw, 9.5rem);
+}
+
+
+/* respira: se estira y se achica apenas, como si tecleara */
+@keyframes cat-idle {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.02, 0.97) rotate(-1.5deg);
+  }
 }
 
 /* Punto del camino: gris hasta que el trazo llega, después naranja con un pulso */
@@ -239,6 +298,11 @@
     padding-left: 2.2rem;
     padding-bottom: 3rem;
   }
+
+  /* sin huecos al costado: los gatitos no van */
+  .about-more__cat {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -247,5 +311,9 @@
     opacity: 1;
     translate: none;
     transition: none;
+  }
+
+  .about-more__node.is-lit .about-more__cat {
+    animation: none;
   }
 }
