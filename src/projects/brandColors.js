@@ -8,6 +8,7 @@ const COLORS = {
   IrazzTech: '#E10600',
   Irazztech: '#E10600',
   'Electronic Games': '#d4141c',
+  'Todotrabajo.ar': '#1e8fe0',
   Invesmar: '#24456b',
   'Newsline Report': '#2b2b2f',
   'Palanca Store': '#c9a227',

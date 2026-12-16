@@ -139,22 +139,33 @@ export default function AboutMore() {
     let pts = []
     let cum = [0] // largo acumulado del camino hasta cada punto
     let total = 0
+    let parts = [] // tramos del naranja: { el, start, length }
     let raf = 0
 
     const build = () => {
       const box = wrap.getBoundingClientRect()
       svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`)
       // Por cada punto: su centro y dónde termina el texto de ese bloque
+      // Posición dentro de la lista sin contar el corrimiento de entrada
+      // (translate): offsetLeft/offsetTop no lo incluyen
+      const offset = (el) => {
+        let x = 0
+        let y = 0
+        for (let n = el; n && n !== wrap; n = n.offsetParent) {
+          x += n.offsetLeft
+          y += n.offsetTop
+        }
+        return { x, y }
+      }
       pts = [...wrap.querySelectorAll('.about-more__dot')].map((d) => {
-        const r = d.getBoundingClientRect()
+        const o = offset(d)
         // El inicio comparte fila con la frase de datos: el camino cruza recién debajo de las dos
         const node = d.parentElement.closest('.about-more__intro') || d.parentElement
-        const nr = node.getBoundingClientRect()
         const pb = parseFloat(getComputedStyle(node).paddingBottom) || 0
         return {
-          x: r.left + r.width / 2 - box.left,
-          y: r.top + r.height / 2 - box.top,
-          end: nr.bottom - pb - box.top,
+          x: o.x + d.offsetWidth / 2,
+          y: o.y + d.offsetHeight / 2,
+          end: offset(node).y + node.offsetHeight - pb,
         }
       })
       /*
@@ -164,7 +175,30 @@ export default function AboutMore() {
         hasta el punto siguiente. Así nunca pasa por encima de las letras.
       */
       const R = 22 // radio de las esquinas
+      /*
+        Celular: los trabajos alternan de costado. Debajo de cada texto la
+        línea dobla hacia su borde y se sale de la pantalla; reaparece por el
+        borde contrario y baja al punto del trabajo siguiente.
+      */
+      const mobile = window.matchMedia?.('(max-width: 860px)').matches
+      const vw = document.documentElement.clientWidth
+      const outL = -box.left - 24 // afuera de la pantalla, a la izquierda
+      const outR = vw - box.left + 24 // afuera, a la derecha
+      const wrapSeg = (a, b) => {
+        const y1 = Math.max(a.y, a.end + 6)
+        const y2 = Math.max(y1, b.y - 30)
+        const hy = (y1 + y2) / 2
+        const r = Math.max(8, Math.min(46, (y2 - y1) / 2))
+        const aLeft = a.x < box.width / 2
+        const exit = aLeft ? outL : outR
+        const enter = aLeft ? outR : outL
+        return (
+          `L${a.x} ${hy - r}Q${a.x} ${hy} ${a.x + (aLeft ? -r : r)} ${hy}L${exit} ${hy}` +
+          `M${enter} ${hy}L${b.x + (aLeft ? r : -r)} ${hy}Q${b.x} ${hy} ${b.x} ${hy + r}L${b.x} ${b.y}`
+        )
+      }
       const seg = (a, b) => {
+        if (mobile && Math.abs(b.x - a.x) > box.width / 3) return wrapSeg(a, b)
         const y1 = Math.max(a.y, a.end + 14)
         const y2 = Math.max(y1, b.y - 34)
         const hy = (y1 + y2) / 2 // altura del tramo horizontal
@@ -184,16 +218,31 @@ export default function AboutMore() {
         cum.push(track.getTotalLength())
       }
       track.setAttribute('d', d)
-      draw.setAttribute('d', d)
       total = cum[cum.length - 1] || 1
-      draw.style.strokeDasharray = total
+      /*
+        En celular el camino tiene cortes (sale de la pantalla y vuelve a
+        entrar). El trazo se reinicia en cada corte, así que el naranja va
+        en un path por tramo, cada uno con su largo y dónde empieza.
+      */
+      draw.replaceChildren()
+      parts = []
+      let start = 0
+      for (const sub of d.split('M').filter(Boolean)) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        el.setAttribute('d', `M${sub}`)
+        draw.appendChild(el)
+        const length = el.getTotalLength() || 0.01
+        el.style.strokeDasharray = length
+        parts.push({ el, start, length })
+        start += length
+      }
       update()
     }
 
     const update = () => {
       raf = 0
       if (reduce) {
-        draw.style.strokeDashoffset = 0
+        parts.forEach((p) => (p.el.style.strokeDashoffset = 0))
         setLit(pts.length - 1)
         return
       }
@@ -211,7 +260,10 @@ export default function AboutMore() {
         const t = (head - pts[on].y) / (pts[on + 1].y - pts[on].y)
         len = cum[on] + Math.min(1, Math.max(0, t)) * (cum[on + 1] - cum[on])
       }
-      draw.style.strokeDashoffset = (total - len).toFixed(1)
+      parts.forEach((p) => {
+        const done = Math.min(p.length, Math.max(0, len - p.start))
+        p.el.style.strokeDashoffset = (p.length - done).toFixed(1)
+      })
       setLit(on)
     }
 
@@ -235,7 +287,7 @@ export default function AboutMore() {
       <div ref={stepsRef} className="about-more__how">
         <svg ref={svgRef} className="about-more__svg" aria-hidden="true" preserveAspectRatio="none">
           <path className="about-more__track" />
-          <path className="about-more__draw" />
+          <g className="about-more__draw" />
         </svg>
 
         <div className="about-more__intro">

@@ -296,7 +296,31 @@
 
   .about-more__node {
     padding-left: 2.2rem;
-    padding-bottom: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  /* Los trabajos alternan de costado (el primero a la derecha, porque el
+     inicio va a la izquierda): la línea sale por un borde de la pantalla y
+     entra por el otro (camino en AboutMore.jsx) */
+  .about-more__step.is-left {
+    padding-left: 0;
+    padding-right: 2.2rem;
+    text-align: right;
+    translate: 28px 0;
+  }
+
+  .about-more__step.is-left .about-more__dot {
+    left: auto;
+    right: 0;
+  }
+
+  /* cada trabajo entra desde su costado, como si lo trajera la línea */
+  .about-more__step.is-right {
+    translate: -28px 0;
+  }
+
+  .about-more__step.is-lit {
+    translate: 0 0;
   }
 
   /* sin huecos al costado: los gatitos no van */

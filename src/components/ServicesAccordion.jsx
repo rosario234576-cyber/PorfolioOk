@@ -4,7 +4,7 @@ import HandCircle from './HandCircle.jsx'
 import './ServicesAccordion.css'
 
 /*
-  Servicios en grilla de recuadros (4 x 2): uno por cada categoría de Proyectos
+  Servicios en grilla de recuadros (3 x 3): uno por cada categoría de Proyectos
   más Gestión de redes, y al final el cuadradito a todos los proyectos. Cada recuadro muestra un trabajo;
   al pasar el mouse empieza a pasar en loop por los proyectos de ese servicio.
   En celular (sin mouse) pasan solos mientras el recuadro está en pantalla.
@@ -88,6 +88,19 @@ export const SERVICES = [
       `${O}/packaging-carteleria/limoncello-casero/01.webp`,
       `${O}/packaging-carteleria/bmh-despertador-amanecer/01.webp`,
       `${O}/packaging-carteleria/bmh-despertador-amanecer/02.webp`,
+    ],
+  },
+  {
+    name: 'Piezas con IA',
+    href: page('ia'),
+    includes: ['Imágenes con IA', 'Video con IA', 'Dirección de arte', 'Diseño'],
+    images: [
+      `${O}/ia/invesmar/01.webp`,
+      `${O}/ia/tu-plan-futuro/01.webp`,
+      `${O}/ia/invesmar/02.webp`,
+      `${O}/ia/invesmar/03.webp`,
+      `${O}/ia/tu-plan-futuro/03.webp`,
+      `${O}/ia/invesmar/06.webp`,
     ],
   },
   {
@@ -245,6 +258,75 @@ export default function ServicesAccordion() {
     )
     io.observe(el)
     return () => io.disconnect()
+  }, [])
+
+  // Fila deslizable (celular): con el dedo scrollea sola; con el mouse
+  // (vistas de celular en la compu) se arrastra. Si hubo arrastre, el clic
+  // no abre el link.
+  useEffect(() => {
+    const el = gridRef.current
+    let drag = null
+    let moved = false
+
+    const onDown = (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      if (el.scrollWidth <= el.clientWidth + 2) return
+      drag = { x: e.clientX, left: el.scrollLeft }
+      moved = false
+    }
+    const onMove = (e) => {
+      if (!drag) return
+      const dx = e.clientX - drag.x
+      if (!moved && Math.abs(dx) < 6) return
+      if (!moved) {
+        moved = true
+        el.classList.add('is-dragging')
+        el.setPointerCapture?.(e.pointerId)
+      }
+      el.scrollLeft = drag.left - dx
+    }
+    const onUp = () => {
+      if (!drag) return
+      drag = null
+      if (!moved) return
+      // Al soltar vuelve el imán: queda alineada a la tarjeta más cercana
+      const left = el.scrollLeft
+      el.classList.remove('is-dragging')
+      el.scrollLeft = left
+      const cards = [...el.children]
+      const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0
+      const target = cards.reduce(
+        (best, c) => {
+          const d = Math.abs(c.offsetLeft - pad - left)
+          return d < best.d ? { d, x: c.offsetLeft - pad } : best
+        },
+        { d: Infinity, x: left }
+      )
+      el.scrollTo({ left: target.x, behavior: 'smooth' })
+    }
+    const onClick = (e) => {
+      if (moved) {
+        e.preventDefault()
+        e.stopPropagation()
+        moved = false
+      }
+    }
+    const noNativeDrag = (e) => e.preventDefault()
+
+    el.addEventListener('pointerdown', onDown)
+    el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointerup', onUp)
+    el.addEventListener('pointercancel', onUp)
+    el.addEventListener('click', onClick, true)
+    el.addEventListener('dragstart', noNativeDrag)
+    return () => {
+      el.removeEventListener('pointerdown', onDown)
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerup', onUp)
+      el.removeEventListener('pointercancel', onUp)
+      el.removeEventListener('click', onClick, true)
+      el.removeEventListener('dragstart', noNativeDrag)
+    }
   }, [])
 
   // Logo negro mientras está sobre la sección blanca

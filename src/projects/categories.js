@@ -48,6 +48,12 @@ export const CATEGORIES = [
     lead: 'Cajas, etiquetas y envases: diseño que sale de la pantalla y se toca.',
   },
   {
+    // Piezas con imágenes y video generados con IA (obras.json → "ia"; videos en "videos" de cada marca)
+    slug: 'ia',
+    title: 'Piezas con IA',
+    lead: 'Imágenes y video generados con IA (Gemini, ChatGPT y Claude), con dirección de arte y diseño propios: la IA hace la foto, el diseño hace la pieza.',
+  },
+  {
     slug: 'web',
     title: 'Web',
     lead: 'Sitios pensados para cada marca, en escritorio y en celular.',

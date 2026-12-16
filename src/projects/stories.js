@@ -12,7 +12,7 @@
     challenge  Desafío: qué necesitaba la marca o qué no funcionaba (1-3 frases)
     approach   Qué hice: decisiones, proceso, herramientas (1-3 frases)
     results    Resultados con números reales: [{ value: '+120%', label: 'alcance en 3 meses' }]
-    tools      Programas usados (solo Web, se ven como etiquetas): ['WordPress', 'Divi']
+    tools      Programas usados (Web y Piezas con IA, se ven como etiquetas): ['WordPress', 'Divi']
 
   Mientras se trabaja en local (npm run dev), los campos vacíos se ven como un
   recuadro punteado "Completar" para saber qué falta. En la web publicada no aparecen.
@@ -82,6 +82,20 @@ export const STORIES = {
     results: [
       { value: '2,5 años', label: 'Con la marca' },
       { value: '5 formatos', label: 'Redes, catálogos y flyers' },
+    ],
+  },
+  'redes-sociales/Todotrabajo.ar': {
+    year: '2026 – hoy',
+    role: 'Diseñadora gráfica',
+    challenge:
+      'Un portal de empleo que publica decenas de ofertas laborales por día en nueve ciudades de Argentina y necesitaba que cada una salga rápido sin perder la línea visual.',
+    approach: [
+      'Un sistema de plantillas por ciudad: placa con la empresa, el puesto, la zona y el contacto, siempre en el mismo orden para que se lea de un vistazo.',
+      'Las piezas se generan en tanda desde Photoshop con un script, así cada día salen todas las ofertas con el mismo diseño.',
+    ],
+    results: [
+      { value: '+40 piezas', label: 'Por día' },
+      { value: '9 ciudades', label: 'Una plantilla por ciudad' },
     ],
   },
   'redes-sociales/Invesmar': {
@@ -422,6 +436,31 @@ export const STORIES = {
     ],
     tools: ['Shopify', 'Claude', 'ChatGPT'],
   },
+  // ---- Piezas con IA ----
+  'ia/Invesmar': {
+    eyebrow: 'Imágenes y video con IA',
+    year: '2026',
+    role: 'Dirección de arte y diseño',
+    challenge:
+      'Una campaña de fin de año con un post por tema (crédito, pie, IVA, asesoría) que necesitaba fotos a medida para cada mensaje, sin producir una sesión de fotos para cada una.',
+    approach: [
+      'Un prompt por pieza: escena, luz, lente y encuadre pensados para el mensaje, con personas ficticias, sin texto en la imagen y con espacio libre para los títulos.',
+      'Después, el diseño: un sistema azul y dorado con la misma tipografía en todas las piezas, para que el feed se lea como una sola campaña.',
+    ],
+    results: [
+      { value: '12 posts', label: 'Con fotos generadas' },
+      { value: '1 video', label: 'Para historias' },
+    ],
+    tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
+  },
+  'ia/Tu Plan Futuro': {
+    ...empty(),
+    eyebrow: 'Piezas con IA',
+    year: '2026',
+    role: 'Diseñadora gráfica',
+    tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
+  },
+
   'web/Tu Plan Futuro': {
     ...empty(),
     role: 'Diseño web',

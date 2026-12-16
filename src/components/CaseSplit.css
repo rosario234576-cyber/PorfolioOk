@@ -577,3 +577,27 @@
     gap: 6px;
   }
 }
+
+/* ---- Videos verticales (Piezas con IA) ---- */
+.case-videos__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 clamp(2rem, 5svh, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+/* Formato historia (9:16), como una pantalla de celular */
+.case-videos__video {
+  display: block;
+  width: min(260px, 62vw);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 18px;
+  background: #16141c;
+  box-shadow:
+    0 0 0 1px rgba(244, 243, 247, 0.1),
+    0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}

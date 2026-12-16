@@ -208,7 +208,26 @@ export default function ProjectPage({ category }) {
               eyebrow={story.eyebrow}
               facts={factsFor(story)}
               story={story}
+              chips={category.slug === 'ia' ? story.tools : undefined}
             >
+              {/* Videos verticales (Piezas con IA): se reproducen solos y sin sonido */}
+              {g.videos?.length > 0 && (
+                <div className="case-videos">
+                  <h3 className="brand-case__label">
+                    Video <span>{g.videos.length}</span>
+                  </h3>
+                  <ul className="case-videos__list">
+                    {g.videos.map((v) => (
+                      <li key={v.src} data-reveal>
+                        <AutoVideo video={v} label={`Video de ${g.brand}`} />
+                      </li>
+                    ))}
+                  </ul>
+                  <h3 className="brand-case__label">
+                    Posts <span>{pieces.length}</span>
+                  </h3>
+                </div>
+              )}
               {prints.length > 0 && (
                 <h3 className="brand-case__label">
                   Mockups <span>{pieces.length}</span>
@@ -259,6 +278,36 @@ export default function ProjectPage({ category }) {
 
       {open >= 0 && <Viewer items={flat} index={open} onChange={setOpen} onClose={() => setOpen(-1)} />}
     </section>
+  )
+}
+
+// Video vertical que se reproduce solo mientras se ve (sin sonido, en loop)
+function AutoVideo({ video, label }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.play().catch(() => {})
+      else el.pause()
+    }, { threshold: 0.3 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video
+      ref={ref}
+      className="case-videos__video"
+      src={video.src}
+      poster={video.poster}
+      width={video.w}
+      height={video.h}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={label}
+    />
   )
 }
 

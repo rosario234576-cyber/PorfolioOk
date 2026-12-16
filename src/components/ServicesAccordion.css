@@ -47,12 +47,13 @@
   letter-spacing: -0.03em;
 }
 
-/* Grilla de recuadros: 4 x 2 en escritorio, 2 columnas en tablet, fila deslizable en celular */
+/* Grilla de recuadros: 3 x 3 en escritorio (8 servicios + Ver todos), 2 columnas
+   en tablet, fila deslizable en celular */
 .svc-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  max-width: 80rem;
+  max-width: 62rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -252,6 +253,11 @@
   .svc-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* 2 columnas: Ver todos queda solo en la última fila y la ocupa entera */
+  .svc-grid > li:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Celular: los recuadros en una fila que se desliza con el dedo (se asoma el
@@ -271,6 +277,13 @@
 
   .svc-grid::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Arrastre con mouse: sin imán mientras se arrastra (vuelve al soltar) */
+  .svc-grid.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
   }
 
   .svc-grid > li {
