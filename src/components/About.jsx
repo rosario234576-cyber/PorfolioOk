@@ -9,14 +9,35 @@ const TEXT =
 
 // Programas que uso (íconos en public/media/Programas iconos)
 const ICONS = '/media/Programas iconos'
-const TOOLS = [
-  { name: 'Photoshop', src: `${ICONS}/Iconos1-27.png` },
-  { name: 'Illustrator', src: `${ICONS}/Iconos1-28.png` },
-  { name: 'InDesign', src: `${ICONS}/Iconos1-29.png` },
-  { name: 'After Effects', src: `${ICONS}/after-effects.svg` },
-  { name: 'Canva', src: `${ICONS}/Iconos1-33.png` },
-  { name: 'CapCut', src: `${ICONS}/Iconos1-32.png` },
-  { name: 'Meta Ads', src: `${ICONS}/Iconos1-31.png` },
+const TOOL_GROUPS = [
+  {
+    label: 'Diseño',
+    tools: [
+      { name: 'Photoshop', src: `${ICONS}/Iconos1-27.png` },
+      { name: 'Illustrator', src: `${ICONS}/Iconos1-28.png` },
+      { name: 'InDesign', src: `${ICONS}/Iconos1-29.png` },
+      { name: 'After Effects', src: `${ICONS}/after-effects.svg` },
+      { name: 'Canva', src: `${ICONS}/Iconos1-33.png` },
+      { name: 'CapCut', src: `${ICONS}/Iconos1-32.png` },
+      { name: 'Meta Ads', src: `${ICONS}/Iconos1-31.png` },
+    ],
+  },
+  {
+    label: 'IA',
+    tools: [
+      { name: 'ChatGPT', src: `${ICONS}/chatgpt.svg` },
+      { name: 'Gemini', src: `${ICONS}/gemini.svg` },
+      { name: 'Claude Code', src: `${ICONS}/claude.svg` },
+    ],
+  },
+  {
+    label: 'Organización',
+    tools: [
+      { name: 'Notion', src: `${ICONS}/notion.svg` },
+      { name: 'Asana', src: `${ICONS}/asana.svg` },
+      { name: 'Trello', src: `${ICONS}/trello.svg` },
+    ],
+  },
 ]
 // Giro de cada sticker (grados), alternado para que no queden en fila rígida
 const TILT = [-7, 5, -3, 6, -5, 3, -6]
@@ -93,20 +114,34 @@ export default function About() {
               {/* Herramientas: stickers que se pegan de a uno; al pasar el mouse muestran su nombre */}
               <div className="about__tools">
                 <p className="about__tools-label">Herramientas</p>
-                <ul className="about__tools-list">
-                  {TOOLS.map((tool, i) => (
-                    <li
-                      key={tool.name}
-                      className="about__tool"
-                      style={{ '--tilt': `${TILT[i % TILT.length]}deg`, '--i': i }}
-                    >
-                      <img src={tool.src} alt={tool.name} width="56" height="56" loading="lazy" decoding="async" />
-                      <span className="about__tool-name" aria-hidden="true">
-                        {tool.name}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="about__tools-groups">
+                  {TOOL_GROUPS.map((group, g) => {
+                    // índice global para que la cascada siga de un grupo al otro
+                    const start = TOOL_GROUPS.slice(0, g).reduce((n, x) => n + x.tools.length, 0)
+                    return (
+                      <div key={group.label} className="about__tools-group">
+                        <p className="about__tools-sub">{group.label}</p>
+                        <ul className="about__tools-list">
+                          {group.tools.map((tool, j) => {
+                            const i = start + j
+                            return (
+                              <li
+                                key={tool.name}
+                                className="about__tool"
+                                style={{ '--tilt': `${TILT[i % TILT.length]}deg`, '--i': i }}
+                              >
+                                <img src={tool.src} alt={tool.name} width="56" height="56" loading="lazy" decoding="async" />
+                                <span className="about__tool-name" aria-hidden="true">
+                                  {tool.name}
+                                </span>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
             </div>
 

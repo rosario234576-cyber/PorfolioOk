@@ -83,6 +83,20 @@
   color: rgba(244, 243, 247, 0.5);
 }
 
+.about__tools-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 1.8rem;
+}
+
+.about__tools-sub {
+  margin: 0 0 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(244, 243, 247, 0.4);
+}
+
 .about__tools-list {
   display: flex;
   flex-wrap: wrap;
