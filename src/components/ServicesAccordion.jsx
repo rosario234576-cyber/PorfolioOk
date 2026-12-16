@@ -91,7 +91,7 @@ export const SERVICES = [
     ],
   },
   {
-    name: 'Piezas con IA',
+    name: 'Piezas y videos con IA',
     href: page('ia'),
     includes: ['Imágenes con IA', 'Video con IA', 'Dirección de arte', 'Diseño'],
     images: [
@@ -262,22 +262,31 @@ export default function ServicesAccordion() {
 
   // Fila deslizable (celular): con el dedo scrollea sola; con el mouse
   // (vistas de celular en la compu) se arrastra. Si hubo arrastre, el clic
-  // no abre el link.
+  // no abre el link. Con el dedo queda de respaldo: si el navegador no
+  // desliza la fila, la mueve este código (si la desliza, el navegador manda
+  // pointercancel y acá no se hace nada).
   useEffect(() => {
     const el = gridRef.current
     let drag = null
     let moved = false
 
     const onDown = (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      if (e.pointerType === 'mouse' && e.button !== 0) return
       if (el.scrollWidth <= el.clientWidth + 2) return
-      drag = { x: e.clientX, left: el.scrollLeft }
+      drag = { x: e.clientX, y: e.clientY, left: el.scrollLeft }
       moved = false
     }
     const onMove = (e) => {
       if (!drag) return
       const dx = e.clientX - drag.x
-      if (!moved && Math.abs(dx) < 6) return
+      if (!moved) {
+        if (Math.abs(dx) < 8) return
+        // Gesto más vertical que horizontal: es scroll de la página, no de la fila
+        if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) {
+          drag = null
+          return
+        }
+      }
       if (!moved) {
         moved = true
         el.classList.add('is-dragging')
@@ -315,15 +324,22 @@ export default function ServicesAccordion() {
 
     el.addEventListener('pointerdown', onDown)
     el.addEventListener('pointermove', onMove)
+    // El navegador tomó el gesto (scroll nativo): sin imán ni arrastre propio
+    const onCancel = () => {
+      drag = null
+      moved = false
+      el.classList.remove('is-dragging')
+    }
+
     el.addEventListener('pointerup', onUp)
-    el.addEventListener('pointercancel', onUp)
+    el.addEventListener('pointercancel', onCancel)
     el.addEventListener('click', onClick, true)
     el.addEventListener('dragstart', noNativeDrag)
     return () => {
       el.removeEventListener('pointerdown', onDown)
       el.removeEventListener('pointermove', onMove)
       el.removeEventListener('pointerup', onUp)
-      el.removeEventListener('pointercancel', onUp)
+      el.removeEventListener('pointercancel', onCancel)
       el.removeEventListener('click', onClick, true)
       el.removeEventListener('dragstart', noNativeDrag)
     }
@@ -369,7 +385,8 @@ export default function ServicesAccordion() {
         </h2>
       </header>
 
-      <ul ref={gridRef} className="svc-grid">
+      {/* data-lenis-prevent-touch: el scroll suave no toca los gestos táctiles de la fila */}
+      <ul ref={gridRef} className="svc-grid" data-lenis-prevent-touch>
         {SERVICES.map((s, i) => (
           <ServiceCard key={s.name} service={s} index={i} armed={armed} />
         ))}

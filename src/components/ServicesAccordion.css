@@ -273,6 +273,9 @@
     scroll-padding-inline: 1rem;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
+    /* el dedo puede mover la fila de costado y la página hacia abajo */
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
   }
 
   .svc-grid::-webkit-scrollbar {

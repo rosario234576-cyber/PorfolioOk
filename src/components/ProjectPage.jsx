@@ -5,6 +5,7 @@ import CaseSplit from './CaseSplit.jsx'
 import { storyFor } from '../projects/stories.js'
 import { PACKAGING_CASES } from '../projects/packaging.js'
 import PackagingCase from './PackagingCase.jsx'
+import { ADS_ANALYZER } from '../projects/adsAnalyzer.js'
 import './ProjectPage.css'
 import './BrandingPage.css'
 
@@ -52,7 +53,7 @@ export default function ProjectPage({ category }) {
       category.slug === 'web'
         ? []
         : category.groups.flatMap((g) =>
-            [...g.items.filter((it) => !it.print), ...g.items.filter((it) => it.print)].map((it) => ({
+            [...g.items.filter((it) => !it.print), ...g.items.filter((it) => it.print), ...(g.stories || [])].map((it) => ({
               ...it,
               brand: g.brand,
             }))
@@ -210,7 +211,7 @@ export default function ProjectPage({ category }) {
               story={story}
               chips={category.slug === 'ia' ? story.tools : undefined}
             >
-              {/* Videos verticales (Piezas con IA): se reproducen solos y sin sonido */}
+              {/* Videos verticales (Piezas y videos con IA): se reproducen solos y sin sonido */}
               {g.videos?.length > 0 && (
                 <div className="case-videos">
                   <h3 className="brand-case__label">
@@ -223,10 +224,12 @@ export default function ProjectPage({ category }) {
                       </li>
                     ))}
                   </ul>
-                  <h3 className="brand-case__label">
-                    Posts <span>{pieces.length}</span>
-                  </h3>
                 </div>
+              )}
+              {(g.videos?.length > 0 || g.stories?.length > 0) && (
+                <h3 className="brand-case__label">
+                  Posts <span>{pieces.length}</span>
+                </h3>
               )}
               {prints.length > 0 && (
                 <h3 className="brand-case__label">
@@ -250,6 +253,32 @@ export default function ProjectPage({ category }) {
                 <button type="button" className="case-more" onClick={() => setOpen(indexOf(pieces[shown.length].src))}>
                   Ver las {pieces.length} piezas <span aria-hidden="true">→</span>
                 </button>
+              )}
+              {/* Historias (9:16): dos filas y el resto en el visor */}
+              {g.stories?.length > 0 && (
+                <div className="case-stories">
+                  <h3 className="brand-case__label">
+                    Historias <span>{g.stories.length}</span>
+                  </h3>
+                  <ul className="case-gallery case-gallery--grid" style={{ '--ratio': ratioOf(g.stories) }}>
+                    {g.stories.slice(0, 6).map((it, j) => (
+                      <li key={it.src} data-reveal>
+                        <button
+                          type="button"
+                          onClick={() => setOpen(indexOf(it.src))}
+                          aria-label={`Ver en grande: ${g.brand}, historia ${j + 1}`}
+                        >
+                          <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {g.stories.length > 6 && (
+                    <button type="button" className="case-more" onClick={() => setOpen(indexOf(g.stories[6].src))}>
+                      Ver las {g.stories.length} historias <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
               )}
               {prints.length > 0 && (
                 <div className="case-print">
@@ -276,8 +305,76 @@ export default function ProjectPage({ category }) {
         })
       )}
 
+      {/* Plataforma web propia: el analizador de campañas (va después de los sitios) */}
+      {category.slug === 'web' && <AdsAnalyzerCase index={category.groups.length} />}
+
       {open >= 0 && <Viewer items={flat} index={open} onChange={setOpen} onClose={() => setOpen(-1)} />}
     </section>
+  )
+}
+
+// Analizador de campañas Ads (Invesmar): lista de secciones que se abren al
+// tocarlas, cada una con su captura y qué hace
+function AdsAnalyzerCase({ index }) {
+  const a = ADS_ANALYZER
+  const [open, setOpen] = useState(0)
+  return (
+    <CaseSplit
+      id={slugify(a.name)}
+      index={index}
+      name={a.name}
+      accent={brandColor('Invesmar')}
+      eyebrow={a.eyebrow}
+      facts={a.facts}
+      story={a.story}
+      chips={a.tools}
+      className="ads-case"
+    >
+      <h3 className="brand-case__label">
+        Secciones <span>{a.sections.length}</span>
+      </h3>
+      <ul className="ads-sections">
+        {a.sections.map((s, i) => {
+          const isOpen = open === i
+          return (
+            <li key={s.slug} className={isOpen ? 'is-open' : undefined}>
+              <button
+                type="button"
+                className="ads-sections__head"
+                aria-expanded={isOpen}
+                aria-controls={`ads-${s.slug}`}
+                onClick={() => setOpen(isOpen ? -1 : i)}
+              >
+                <span className="ads-sections__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="ads-sections__title">{s.title}</span>
+                <span className="ads-sections__icon" aria-hidden="true" />
+              </button>
+              <div id={`ads-${s.slug}`} className="ads-sections__body" hidden={!isOpen}>
+                <p>{s.text}</p>
+                {s.shot && (
+                  <img
+                    src={s.shot.src}
+                    alt={`Plataforma Ads, sección ${s.title}`}
+                    width={s.shot.w}
+                    height={s.shot.h}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <h3 className="brand-case__label">
+        Para que la IA no invente <span>{a.guards.length}</span>
+      </h3>
+      <ul className="ads-guards">
+        {a.guards.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </CaseSplit>
   )
 }
 

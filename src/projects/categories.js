@@ -50,7 +50,7 @@ export const CATEGORIES = [
   {
     // Piezas con imágenes y video generados con IA (obras.json → "ia"; videos en "videos" de cada marca)
     slug: 'ia',
-    title: 'Piezas con IA',
+    title: 'Piezas y videos con IA',
     lead: 'Imágenes y video generados con IA (Gemini, ChatGPT y Claude), con dirección de arte y diseño propios: la IA hace la foto, el diseño hace la pieza.',
   },
   {

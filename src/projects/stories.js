@@ -12,7 +12,7 @@
     challenge  Desafío: qué necesitaba la marca o qué no funcionaba (1-3 frases)
     approach   Qué hice: decisiones, proceso, herramientas (1-3 frases)
     results    Resultados con números reales: [{ value: '+120%', label: 'alcance en 3 meses' }]
-    tools      Programas usados (Web y Piezas con IA, se ven como etiquetas): ['WordPress', 'Divi']
+    tools      Programas usados (Web y Piezas y videos con IA, se ven como etiquetas): ['WordPress', 'Divi']
 
   Mientras se trabaja en local (npm run dev), los campos vacíos se ven como un
   recuadro punteado "Completar" para saber qué falta. En la web publicada no aparecen.
@@ -436,7 +436,7 @@ export const STORIES = {
     ],
     tools: ['Shopify', 'Claude', 'ChatGPT'],
   },
-  // ---- Piezas con IA ----
+  // ---- Piezas y videos con IA ----
   'ia/Invesmar': {
     eyebrow: 'Imágenes y video con IA',
     year: '2026',
@@ -448,16 +448,33 @@ export const STORIES = {
       'Después, el diseño: un sistema azul y dorado con la misma tipografía en todas las piezas, para que el feed se lea como una sola campaña.',
     ],
     results: [
-      { value: '12 posts', label: 'Con fotos generadas' },
-      { value: '1 video', label: 'Para historias' },
+      { value: '14 posts', label: 'Con fotos generadas' },
+      { value: '10 historias', label: 'Y 1 video' },
     ],
     tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
   },
   'ia/Tu Plan Futuro': {
     ...empty(),
-    eyebrow: 'Piezas con IA',
+    eyebrow: 'Piezas y videos con IA',
     year: '2026',
     role: 'Diseñadora gráfica',
+    tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
+  },
+
+  'ia/Inkk Studio': {
+    eyebrow: 'Mis redes',
+    year: '2026',
+    role: 'Dirección de arte, diseño y contenido',
+    challenge:
+      'Mostrar en mis propias redes cómo trabajo: que cada post enseñe algo útil a una marca y que el feed se reconozca como Inkk Studio antes de leer el nombre.',
+    approach: [
+      'Un sistema propio de naranja, papel y notas a mano, con guías, casos reales de clientes y antes y después.',
+      'La IA me ayuda a investigar, ordenar ideas y escribir los textos; la dirección de arte y el diseño de cada pieza son míos.',
+    ],
+    results: [
+      { value: '15 posts', label: 'Guías, casos y antes y después' },
+      { value: '1 sistema', label: 'Para Instagram y LinkedIn' },
+    ],
     tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
   },
 
