@@ -12,6 +12,12 @@
   animation: intro-thud 220ms ease-out 950ms;
 }
 
+/* Hasta que las imágenes están listas, todo espera en su primer cuadro */
+.intro--wait,
+.intro--wait * {
+  animation-play-state: paused !important;
+}
+
 @keyframes intro-thud {
   0%, 100% { translate: 0 0; }
   30% { translate: 0 2px; }
@@ -91,7 +97,6 @@
   height: auto;
   opacity: 0;
   transform: scale(2.6) rotate(-14deg);
-  filter: blur(5px);
   animation: intro-stamp 520ms cubic-bezier(0.55, 0, 0.9, 0.4) 640ms forwards;
 }
 
@@ -103,24 +108,21 @@
   0% {
     opacity: 0;
     transform: scale(2.6) rotate(-14deg);
-    filter: blur(5px);
   }
   60% {
     /* golpe: aplasta un poco */
     opacity: 1;
     transform: scale(0.9, 0.86) rotate(2deg);
-    filter: blur(0);
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
   100% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
-    filter: blur(0);
   }
 }
 
 /* ---------- Salida: queda el gatito y se infla en naranja sólido ----------
-   (la máscara con la forma del gato la anima Intro.jsx) */
+   (Intro.jsx calcula la posición y la escala inicial/final) */
 /* después del tembleque se apaga el wordmark y queda el gatito */
 .intro--leaving .intro__line {
   animation: intro-fade-out 120ms ease-out 560ms forwards;
@@ -148,9 +150,39 @@
 .intro__fill {
   display: none;
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  /* tamaño base fijo (BASE en Intro.jsx); crece solo con transform */
+  width: 1080px;
+  height: 1080px;
   background: #eb5b30;
+  -webkit-mask: url('/media/icons/inkkstudio-cat-silueta.png') center / 100% 100% no-repeat;
+  mask: url('/media/icons/inkkstudio-cat-silueta.png') center / 100% 100% no-repeat;
+  /* crece desde el centro de la cara del gato (AX, AY en Intro.jsx) */
+  transform-origin: 49% 50%;
+  transform: scale(var(--k0, 0.1));
   pointer-events: none;
+}
+
+.intro--expand .intro__fill {
+  display: block;
+  animation: intro-grow 1050ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes intro-grow {
+  from {
+    transform: scale(var(--k0));
+  }
+  to {
+    transform: scale(var(--k1));
+  }
+}
+
+/* el gato dibujado se apaga enseguida y queda el sólido creciendo */
+.intro--expand .intro__cat {
+  opacity: 1;
+  transform: none;
+  animation: intro-fade-out 90ms linear forwards;
 }
 
 .intro__content {

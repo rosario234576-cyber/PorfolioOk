@@ -9,36 +9,56 @@ const CAT_MASK = '/media/icons/inkkstudio-cat-silueta.png'
 const HOLD = 1650
 // El logo completo tiembla, se apaga el wordmark y el gatito crece (coincide con Intro.css)
 const FADE = 620
-// El gatito crece en color sólido hasta cubrir toda la pantalla
+// El gatito crece en color sólido hasta cubrir toda la pantalla (coincide con Intro.css)
 const EXPAND = 1050
+// Después de llenar la pantalla, el color se funde y aparece la portada
+const REVEAL = 450
 
 // Punto del PNG del gato desde donde crece (centro de la cara, en fracción de la imagen)
 const AX = 0.49
 const AY = 0.5
-// Después de llenar la pantalla, el color se funde y aparece la portada
-const REVEAL = 450
+// Tamaño base (px) del gatito sólido: se agranda con transform (lo resuelve la GPU)
+const BASE = 1080
+// Si las imágenes tardan, la apertura arranca igual
+const READY_MAX = 900
 
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-
-const setMask = (el, { s, x, y }) => {
-  const st = el.style
-  st.webkitMaskImage = st.maskImage = `url(${CAT_MASK})`
-  st.webkitMaskSize = st.maskSize = `${s}px ${s}px`
-  st.webkitMaskPosition = st.maskPosition = `${x}px ${y}px`
-  st.webkitMaskRepeat = st.maskRepeat = 'no-repeat'
-}
-
+/*
+  Rendimiento (Chrome, Safari, Firefox, Opera, Edge): todo lo que se mueve usa
+  solo transform y opacity, que el navegador compone en la GPU sin redibujar.
+  Nada de filtros animados ni máscaras que cambian de tamaño cuadro a cuadro.
+*/
 export default function Intro({ onDone, onLeave }) {
+  const [ready, setReady] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const rootRef = useRef(null)
   const fillRef = useRef(null)
   const catRef = useRef(null)
 
+  // Bloquea el scroll y espera a que las imágenes estén decodificadas:
+  // así la animación arranca entera y sin saltos
   useEffect(() => {
     document.body.style.overflow = 'hidden'
-    new Image().src = CAT_MASK // precarga la silueta
+    let done = false
+    const go = () => {
+      if (done) return
+      done = true
+      setReady(true)
+    }
+    const imgs = [...rootRef.current.querySelectorAll('img')]
+    const mask = new Image()
+    mask.src = CAT_MASK
+    imgs.push(mask)
+    Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : null))).then(go)
+    const t = setTimeout(go, READY_MAX)
+    return () => {
+      clearTimeout(t)
+      document.body.style.overflow = ''
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return
     const timers = []
-    let raf = 0
     let left = false
 
     // El gatito se infla en color sólido hasta llenar la pantalla
@@ -48,30 +68,25 @@ export default function Intro({ onDone, onLeave }) {
       const cat = catRef.current
       if (!root || !fill || !cat) return onDone?.()
       const r = cat.getBoundingClientRect()
-      const s0 = r.width
       const ax = r.left + AX * r.width
       const ay = r.top + AY * r.height
       // tamaño final: la cara del gato tiene que tapar hasta la esquina más lejana
       const far = Math.hypot(Math.max(ax, innerWidth - ax), Math.max(ay, innerHeight - ay))
-      const s1 = far * 4.4
-      fill.style.display = 'block'
-      // fija el gato en su estado final (sin la animación de entrada) para poder apagarlo
-      Object.assign(cat.style, { animation: 'none', transform: 'none', filter: 'none', opacity: '1' })
+      const st = fill.style
+      st.left = `${ax - AX * BASE}px`
+      st.top = `${ay - AY * BASE}px`
+      st.setProperty('--k0', String(r.width / BASE))
+      st.setProperty('--k1', String((far * 4.4) / BASE))
+      root.classList.add('intro--expand')
 
-      const start = performance.now()
-      const step = (now) => {
-        const p = Math.min(1, (now - start) / EXPAND)
-        const s = s0 + (s1 - s0) * easeInOut(p)
-        setMask(fill, { s, x: ax - AX * s, y: ay - AY * s })
-        // el gato dibujado se apaga enseguida y queda el sólido creciendo
-        cat.style.opacity = String(Math.max(0, 1 - p / 0.08))
-        if (p < 1) return (raf = requestAnimationFrame(step))
-        // pantalla llena: se funde y deja ver la portada
-        onLeave?.()
-        root.classList.add('intro--reveal')
-        timers.push(setTimeout(() => onDone?.(), REVEAL))
-      }
-      raf = requestAnimationFrame(step)
+      timers.push(
+        setTimeout(() => {
+          // pantalla llena: se funde y deja ver la portada
+          onLeave?.()
+          root.classList.add('intro--reveal')
+          timers.push(setTimeout(() => onDone?.(), REVEAL))
+        }, EXPAND)
+      )
     }
 
     const leave = () => {
@@ -88,42 +103,41 @@ export default function Intro({ onDone, onLeave }) {
     window.addEventListener('keydown', leave, { once: true })
 
     return () => {
-      cancelAnimationFrame(raf)
       timers.forEach(clearTimeout)
       window.removeEventListener('pointerdown', leave)
       window.removeEventListener('keydown', leave)
-      document.body.style.overflow = ''
     }
-  }, [onDone, onLeave])
+  }, [ready, onDone, onLeave])
 
   return (
-    <>
-      <div ref={rootRef} className={`intro${leaving ? ' intro--leaving' : ''}`} role="presentation">
-        {/* Gatito de color sólido que crece hasta llenar la pantalla */}
-        <div ref={fillRef} className="intro__fill" aria-hidden="true" />
+    <div
+      ref={rootRef}
+      className={`intro${ready ? '' : ' intro--wait'}${leaving ? ' intro--leaving' : ''}`}
+      role="presentation"
+    >
+      {/* Gatito de color sólido que crece hasta llenar la pantalla */}
+      <div ref={fillRef} className="intro__fill" aria-hidden="true" />
 
-        <div className="intro__content">
-          <div className="intro__stamp">
-            <div className="intro__logo">
-              {/* Base invisible que da el tamaño; INKK y STUDIO suben por separado */}
-              <img
-                className="intro__word intro__word--base"
-                src="/media/images/inkkstudio-wordmark-white.png"
-                alt="Inkkstudio"
-                draggable="false"
-              />
-              <span className="intro__line intro__line--top" aria-hidden="true">
-                <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
-              </span>
-              <span className="intro__line intro__line--bottom" aria-hidden="true">
-                <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
-              </span>
-              <img ref={catRef} className="intro__cat" src={CAT_SRC} alt="" draggable="false" />
-            </div>
+      <div className="intro__content">
+        <div className="intro__stamp">
+          <div className="intro__logo">
+            {/* Base invisible que da el tamaño; INKK y STUDIO suben por separado */}
+            <img
+              className="intro__word intro__word--base"
+              src="/media/images/inkkstudio-wordmark-white.png"
+              alt="Inkkstudio"
+              draggable="false"
+            />
+            <span className="intro__line intro__line--top" aria-hidden="true">
+              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
+            </span>
+            <span className="intro__line intro__line--bottom" aria-hidden="true">
+              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
+            </span>
+            <img ref={catRef} className="intro__cat" src={CAT_SRC} alt="" draggable="false" />
           </div>
         </div>
       </div>
-
-    </>
+    </div>
   )
 }

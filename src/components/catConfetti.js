@@ -4,21 +4,32 @@
   Va en una capa fija sobre toda la página que se borra al terminar.
 */
 const DIR = '/media/confeti'
+// Gatitos de la marca + programas que uso (diseño, video, IA y organización)
 export const CONFETTI = [
-  'gato-cara',
-  'gato-compu',
-  'gato-fachero',
-  'gatoastro',
-  'gatoposando1',
-  'gatoposando2',
-  'photoshop',
-  'illustrator',
-  'indesign',
-  'instagram',
-  'meta',
-  'capcut',
-  'canva',
-].map((n) => `${DIR}/${n}.webp`)
+  'gato-cara.webp',
+  'photoshop.webp',
+  'gato-compu.webp',
+  'illustrator.webp',
+  'gato-fachero.webp',
+  'after-effects.svg',
+  'gatoastro.webp',
+  'indesign.webp',
+  'sello.webp',
+  'chatgpt.svg',
+  'gatoposando1.webp',
+  'canva.webp',
+  'gato-asterisco.webp',
+  'claude.svg',
+  'gatoposando2.webp',
+  'capcut.webp',
+  'gatoposando3.webp',
+  'gemini.svg',
+  'instagram.webp',
+  'notion.svg',
+  'meta.webp',
+  'asana.svg',
+  'trello.svg',
+].map((n) => `${DIR}/${n}`)
 
 let preloaded = false
 // Precarga las imágenes (al pasar el mouse o enfocar el gatito) para que el primer clic ya las tenga
@@ -33,7 +44,7 @@ export function preloadConfetti() {
 
 const rand = (a, b) => a + Math.random() * (b - a)
 
-export function burstConfetti(x, y, count = 42) {
+export function burstConfetti(x, y, count = 52) {
   preloadConfetti()
   const layer = document.createElement('div')
   layer.setAttribute('aria-hidden', 'true')
