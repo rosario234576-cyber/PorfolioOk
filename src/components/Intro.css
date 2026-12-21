@@ -4,12 +4,23 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--brand);
+  /* Fondo liso de tinta */
+  background: #0b0a10;
   user-select: none;
   overflow: hidden;
+  /* Al golpear el sello, la hoja tiembla apenas */
+  animation: intro-thud 220ms ease-out 950ms;
 }
 
+@keyframes intro-thud {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 0 2px; }
+  60% { translate: 0 -1px; }
+}
+
+/* ---------- Centro: logo ---------- */
 .intro__content {
+  position: relative;
   padding: 0 1rem;
 }
 
@@ -17,31 +28,61 @@
    Las posiciones del gato están en % del ancho/alto del wordmark. */
 .intro__logo {
   position: relative;
-  width: clamp(170px, 34vw, 320px);
+  width: clamp(110px, 18vw, 190px);
   /* el gato sobresale a la derecha: corremos el grupo para que quede centrado */
   transform: translate(-10%, 3%);
-}
-
-/* --- Wordmark: se revela de abajo hacia arriba --- */
-.intro__word-mask {
-  overflow: hidden;
 }
 
 .intro__word {
   display: block;
   width: 100%;
   height: auto;
-  transform: translateY(105%);
-  animation: intro-word-in 750ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
 }
 
-@keyframes intro-word-in {
+.intro__word--base {
+  visibility: hidden;
+}
+
+/* --- Entrada: INKK y STUDIO suben desde una ranura, cada uno a su tiempo --- */
+.intro__line {
+  position: absolute;
+  inset: 0;
+}
+
+.intro__line--top {
+  clip-path: inset(0 0 50% 0);
+}
+
+.intro__line--bottom {
+  clip-path: inset(50% 0 0 0);
+}
+
+/* cada copia muestra solo su renglón, así al subir no se asoma el otro */
+.intro__line--top .intro__word {
+  clip-path: inset(0 0 50% 0);
+}
+
+.intro__line--bottom .intro__word {
+  clip-path: inset(50% 0 0 0);
+}
+
+.intro__line .intro__word {
+  transform: translateY(52%);
+  animation: intro-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+}
+
+.intro__line--bottom .intro__word {
+  transform: translateY(54%);
+  animation-delay: 290ms;
+}
+
+@keyframes intro-rise {
   to {
     transform: translateY(0);
   }
 }
 
-/* --- Gato: aparece con un "pop" en su lugar junto a INKK --- */
+/* --- El gatito cae de golpe como un sello de tinta --- */
 .intro__cat {
   position: absolute;
   left: 61.5%;
@@ -49,62 +90,81 @@
   width: 71.1%;
   height: auto;
   opacity: 0;
-  transform: scale(0.3) rotate(-18deg);
-  transform-origin: 75% 50%;
-  animation: intro-cat-in 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 800ms forwards;
+  transform: scale(2.6) rotate(-14deg);
+  filter: blur(5px);
+  animation: intro-stamp 520ms cubic-bezier(0.55, 0, 0.9, 0.4) 640ms forwards;
 }
 
-@keyframes intro-cat-in {
-  to {
+.intro__stamp {
+  transform: rotate(-3deg);
+}
+
+@keyframes intro-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-14deg);
+    filter: blur(5px);
+  }
+  60% {
+    /* golpe: aplasta un poco */
+    opacity: 1;
+    transform: scale(0.9, 0.86) rotate(2deg);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  100% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
+    filter: blur(0);
   }
 }
 
-/* --- Salida: el contenido sube y la cortina se va hacia arriba --- */
-.intro--leaving {
-  animation: intro-curtain-out 800ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+/* ---------- Salida: queda el gatito y se infla en naranja sólido ----------
+   (la máscara con la forma del gato la anima Intro.jsx) */
+/* después del tembleque se apaga el wordmark y queda el gatito */
+.intro--leaving .intro__line {
+  animation: intro-fade-out 120ms ease-out 560ms forwards;
 }
 
-.intro--leaving .intro__content {
-  animation: intro-content-out 500ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+/* antes de crecer, el logo completo tiembla (se carga de energía) y termina derecho */
+.intro--leaving .intro__stamp {
+  animation: intro-shake 560ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-@keyframes intro-curtain-out {
-  to {
-    transform: translateY(-100%);
-  }
+@keyframes intro-shake {
+  0% { transform: scale(1) rotate(-3deg); }
+  10% { transform: scale(1.06) rotate(-8deg); }
+  20% { transform: scale(1.06) rotate(7deg); }
+  30% { transform: scale(1.08) rotate(-7deg); }
+  40% { transform: scale(1.08) rotate(6deg); }
+  50% { transform: scale(1.1) rotate(-6deg); }
+  60% { transform: scale(1.1) rotate(5deg); }
+  70% { transform: scale(1.12) rotate(-4deg); }
+  80% { transform: scale(1.12) rotate(3deg); }
+  90% { transform: scale(0.9, 0.86) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
-@keyframes intro-content-out {
+.intro__fill {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: #eb5b30;
+  pointer-events: none;
+}
+
+.intro__content {
+  z-index: 1;
+}
+
+/* pantalla llena de naranja: se funde y aparece la portada */
+.intro--reveal {
+  animation: intro-fade-out 450ms ease-out forwards;
+}
+
+@keyframes intro-fade-out {
   to {
     opacity: 0;
-    transform: translateY(-40px) scale(0.96);
   }
 }
 
-/* --- Movimiento reducido: solo fundidos --- */
-@media (prefers-reduced-motion: reduce) {
-  .intro__cat,
-  .intro__word {
-    transform: none;
-    animation: intro-fade-in 400ms ease-out forwards;
-  }
-
-  .intro--leaving {
-    animation: intro-fade-out 400ms ease-out forwards;
-  }
-
-  .intro--leaving .intro__content {
-    animation: none;
-  }
-
-  @keyframes intro-fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes intro-fade-out {
-    to { opacity: 0; }
-  }
-}

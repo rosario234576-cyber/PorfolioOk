@@ -16,6 +16,7 @@ import VideoPage from './components/VideoPage.jsx'
 import CampaignPage from './components/CampaignPage.jsx'
 import ProjectsMenu from './components/ProjectsMenu.jsx'
 import MobileMenu from './components/MobileMenu.jsx'
+import Intro from './components/Intro.jsx'
 import { categoryFromPath } from './projects/categories.js'
 
 /*
@@ -26,6 +27,12 @@ export default function App({ path = '/' }) {
   const category = categoryFromPath(path)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+  // Apertura con el logo: solo en la portada, se quita al terminar
+  const [introOn, setIntroOn] = useState(!category)
+  const endIntro = useCallback(() => setIntroOn(false), [])
+  // El título arranca cuando el gatito empieza a abrirse (se ve a través de él)
+  const [heroGo, setHeroGo] = useState(!!category)
+  const goHero = useCallback(() => setHeroGo(true), [])
 
   // Ítem activo del menú: en la portada sigue a la sección que está en pantalla
   // (Inicio / Sobre mí / Servicios); en las páginas de proyectos queda en Proyectos.
@@ -83,6 +90,7 @@ export default function App({ path = '/' }) {
 
   return (
     <>
+      {introOn && <Intro onDone={endIntro} onLeave={goHero} />}
       <header className={`site-nav${category ? ' site-nav--page' : ''}`}>
         <a className="site-nav__logo" href="/#inicio" aria-label="Inkk Studio — Inicio">
           <img className="site-nav__logo-light" src="/media/images/inkkstudio-logo-nav.png" alt="Inkk Studio" />
@@ -127,7 +135,7 @@ export default function App({ path = '/' }) {
           <ProjectPage key={category.slug} category={category} />
         ) : (
           <>
-            <Hero />
+            <Hero start={heroGo || !introOn} />
             <ScrollStatement />
             <About />
             <AboutMore />

@@ -6,7 +6,8 @@ import './Hero.css'
 // Portada sin intro: el título arma su animación de entrada al cargar la página.
 // La grilla de fondo (con estela naranja al pasar el mouse) es solo de la portada;
 // el resto de la página es oscuro liso.
-export default function Hero() {
+// start: el título arranca su entrada recién cuando termina la apertura
+export default function Hero({ start = true }) {
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
@@ -30,7 +31,7 @@ export default function Hero() {
           <span className="hero__tags">Diseño gráfico · Dirección de arte · Contenido digital</span>
         </p>
         {/* Entrada del título: cursor, marco punteado, guías y relleno (una vez al cargar) */}
-        <HeroTitle start />
+        <HeroTitle start={start} />
       </div>
 
       {/* Franja de marcas al pie de la portada */}

@@ -15,6 +15,9 @@ export function startSmoothScroll() {
     wheelMultiplier: 0.9,
     anchors: true,
     allowNestedScroll: true,
+    // Suave para todos: aunque Windows tenga apagados los efectos de animación
+    // (movimiento reducido), el scroll sigue suavizado
+    respectReducedMotion: false,
   })
 
   const raf = (time) => {
