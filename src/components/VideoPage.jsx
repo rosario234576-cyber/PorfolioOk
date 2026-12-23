@@ -37,7 +37,7 @@ function useAutoplayInView(ref) {
 }
 
 // hidden: copia repetida del loop (fuera del orden de tabulación y de lectores de pantalla)
-function Phone({ src, onOpen, label, className = '', style, hidden = false }) {
+export function Phone({ src, poster, onOpen, label, className = '', style, hidden = false }) {
   const ref = useRef(null)
   useAutoplayInView(ref)
   return (
@@ -52,7 +52,7 @@ function Phone({ src, onOpen, label, className = '', style, hidden = false }) {
     >
       <span className="vphone__screen">
         {/* poster: primer cuadro (mismo nombre .jpg), así nunca se ve en negro mientras carga */}
-        <video ref={ref} src={src} poster={src.replace(/\.mp4$/, '.jpg')} muted loop playsInline preload="none" />
+        <video ref={ref} src={src} poster={poster || src.replace(/\.mp4$/, '.jpg')} muted loop playsInline preload="none" />
         <span className="vphone__play" aria-hidden="true">
           ▶
         </span>
@@ -61,7 +61,7 @@ function Phone({ src, onOpen, label, className = '', style, hidden = false }) {
   )
 }
 
-function VideoViewer({ item, onClose, onNav }) {
+export function VideoViewer({ item, onClose, onNav }) {
   const closeRef = useRef(null)
   useEffect(() => {
     const onKey = (e) => {

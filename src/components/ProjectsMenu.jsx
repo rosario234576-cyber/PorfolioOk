@@ -47,7 +47,7 @@ export default function ProjectsMenu({ open, onClose, current }) {
               <span className="projects-menu__text">
                 <span className="projects-menu__title">{c.title}</span>
                 <span className="projects-menu__count">
-                  {c.slug === 'web' ? `${c.count} sitios` : c.slug === 'branding' ? `${c.count} marcas` : c.slug === 'video' ? `${c.count} videos` : `${c.count} ${c.count === 1 ? 'pieza' : 'piezas'}`}
+                  {c.slug === 'ia' ? `${c.videos + c.count} trabajos` : c.slug === 'web' ? `${c.count} sitios` : c.slug === 'branding' ? `${c.count} marcas` : c.slug === 'video' ? `${c.count} videos` : `${c.count} ${c.count === 1 ? 'pieza' : 'piezas'}`}
                 </span>
               </span>
               <span className="projects-menu__go" aria-hidden="true">

@@ -256,6 +256,11 @@
   animation: viewer-in 250ms ease;
 }
 
+/* Con el visor abierto se esconde el menú de arriba: tapaba el botón de cerrar */
+body:has(.viewer) .site-nav {
+  visibility: hidden;
+}
+
 @keyframes viewer-in {
   from {
     opacity: 0;

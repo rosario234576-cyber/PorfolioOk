@@ -1,0 +1,42 @@
+/* Página de Piezas y videos con IA (AiPage.jsx). Usa la base de ProjectPage, CaseSplit y VideoPage */
+.ai-page .ai-videos {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 16px;
+  margin-bottom: 0;
+}
+
+.ai-videos__title {
+  margin: 0.8rem 0.3rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ai-videos__title span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(244, 243, 247, 0.6);
+}
+
+.ai-page .ai-pieces {
+  --ratio: 4 / 5;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.ai-page .case-more {
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 1200px) {
+  .ai-page .ai-videos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ai-page .ai-pieces {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

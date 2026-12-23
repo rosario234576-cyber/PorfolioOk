@@ -1,6 +1,7 @@
 import OBRAS from './obras.json'
 import { BRANDS } from './branding.js'
 import { VIDEO_COUNT } from './videos.js'
+import { AI_VIDEOS } from './aiVideos.js'
 import { PUBLISHED_CAMPAIGNS } from './campaigns.js'
 
 /*
@@ -48,10 +49,10 @@ export const CATEGORIES = [
     lead: 'Cajas, etiquetas y envases: diseño que sale de la pantalla y se toca.',
   },
   {
-    // Piezas con imágenes y video generados con IA (obras.json → "ia"; videos en "videos" de cada marca)
+    // Piezas con imágenes y video generados con IA (piezas en obras.json → "ia"; videos en src/projects/aiVideos.js)
     slug: 'ia',
     title: 'Piezas y videos con IA',
-    lead: 'Imágenes y video generados con IA (Gemini, ChatGPT y Claude), con dirección de arte y diseño propios: la IA hace la foto, el diseño hace la pieza.',
+    lead: 'Piezas y videos hechos con ayuda de la IA (Gemini, ChatGPT, Claude y Higgsfield), con dirección de arte y diseño propios.',
   },
   {
     slug: 'web',
@@ -75,6 +76,11 @@ export const CATEGORIES = [
   if (c.slug === 'packaging-carteleria') data = data.filter((g) => !isGraphic(g))
   const groups = c.slug === 'web' ? data : data.filter((g) => g.items.length)
   const count = c.slug === 'web' ? groups.length : groups.reduce((n, g) => n + g.items.length, 0)
+  // IA: las historias también cuentan como piezas, y los videos se cuentan aparte
+  if (c.slug === 'ia') {
+    const pieces = count + groups.reduce((n, g) => n + (g.stories?.length || 0), 0)
+    return { ...c, href: '/proyectos/ia/', groups, count: pieces, videos: AI_VIDEOS.length, cover: groups[0]?.items[0]?.src }
+  }
   const cover = c.slug === 'web' ? groups[0]?.desktop.src : groups[0]?.items[0]?.src
   return { ...c, href: `/proyectos/${c.slug}/`, groups, count, cover }
 })

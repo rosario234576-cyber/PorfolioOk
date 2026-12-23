@@ -13,6 +13,7 @@ import BusinessCard from './components/BusinessCard.jsx'
 import ProjectPage from './components/ProjectPage.jsx'
 import BrandingPage from './components/BrandingPage.jsx'
 import VideoPage from './components/VideoPage.jsx'
+import AiPage from './components/AiPage.jsx'
 import CampaignPage from './components/CampaignPage.jsx'
 import ProjectsMenu from './components/ProjectsMenu.jsx'
 import MobileMenu from './components/MobileMenu.jsx'
@@ -131,6 +132,8 @@ export default function App({ path = '/' }) {
           <CampaignPage category={category} />
         ) : category?.slug === 'video' ? (
           <VideoPage category={category} />
+        ) : category?.slug === 'ia' ? (
+          <AiPage category={category} />
         ) : category ? (
           <ProjectPage key={category.slug} category={category} />
         ) : (
