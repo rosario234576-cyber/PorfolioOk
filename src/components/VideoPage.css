@@ -29,6 +29,7 @@
 /* Título: cada palabra sube al cargar */
 .video-page__title span {
   display: inline-block;
+  white-space: pre; /* conserva el espacio entre palabras */
   animation: vtitle-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i) * 120ms);
 }
