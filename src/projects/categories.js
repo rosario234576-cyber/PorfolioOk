@@ -53,8 +53,8 @@ export const CATEGORIES = [
     // Piezas con imágenes y video generados con IA (piezas en obras.json → "ia"; videos en src/projects/aiVideos.js)
     slug: 'ia',
     title: 'Piezas y videos con IA',
-    lead: 'Piezas y videos hechos con ayuda de la IA (Gemini, ChatGPT, Claude y Higgsfield), con dirección de arte y diseño propios.',
-    apps: ['Gemini', 'ChatGPT', 'Claude', 'Higgsfield'],
+    lead: 'Piezas y videos hechos con ayuda de la IA (Gemini, ChatGPT, Claude, Higgsfield y voz en off con ElevenLabs), con dirección de arte y diseño propios.',
+    apps: ['Gemini', 'ChatGPT', 'Claude', 'Higgsfield', 'ElevenLabs'],
   },
   {
     slug: 'web',

@@ -14,7 +14,10 @@ const LOGOS = {
   ChatGPT: 'chatgpt.svg',
   Claude: 'claude.svg',
   Higgsfield: 'higgsfield.png',
+  ElevenLabs: 'elevenlabs.svg',
 }
+// Para qué se usó, cuando hace falta aclararlo
+const USES = { ElevenLabs: 'Voz en off' }
 
 export default function AppList({ apps }) {
   if (!apps?.length) return null
@@ -24,6 +27,7 @@ export default function AppList({ apps }) {
         <li key={name}>
           <img src={`${ICONS}/${LOGOS[name]}`} alt="" width="28" height="28" />
           {name}
+          {USES[name] && <span>{USES[name]}</span>}
         </li>
       ))}
     </ul>
