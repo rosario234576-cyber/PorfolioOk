@@ -24,6 +24,7 @@ export const CATEGORIES = [
     slug: 'redes-sociales',
     title: 'Redes sociales',
     lead: 'Posteos, carruseles y piezas para Instagram y LinkedIn, pensados para que cada marca se reconozca en el feed.',
+    apps: ['Photoshop', 'Illustrator', 'Canva'],
   },
   {
     // Campañas con resultados (src/projects/campaigns.js). Solo aparece si hay alguna publicada
@@ -53,6 +54,7 @@ export const CATEGORIES = [
     slug: 'ia',
     title: 'Piezas y videos con IA',
     lead: 'Piezas y videos hechos con ayuda de la IA (Gemini, ChatGPT, Claude y Higgsfield), con dirección de arte y diseño propios.',
+    apps: ['Gemini', 'ChatGPT', 'Claude', 'Higgsfield'],
   },
   {
     slug: 'web',

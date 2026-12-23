@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { AI_VIDEOS } from '../projects/aiVideos.js'
+import AppList from './AppList.jsx'
 import { Viewer } from './ProjectPage.jsx'
 import { Phone, VideoViewer } from './VideoPage.jsx'
 import './ProjectPage.css'
@@ -15,13 +16,6 @@ import './AiPage.css'
   con sonido) y después todas las piezas, posts e historias mezclados.
   Videos: src/projects/aiVideos.js. Piezas: obras.json → "ia".
 */
-const ICONS = '/media/Programas iconos'
-const APPS = [
-  { name: 'Gemini', src: `${ICONS}/gemini.svg` },
-  { name: 'ChatGPT', src: `${ICONS}/chatgpt.svg` },
-  { name: 'Claude', src: `${ICONS}/claude.svg` },
-  { name: 'Higgsfield', src: `${ICONS}/higgsfield.png` },
-]
 const FIRST = 15 // piezas a la vista antes de "Ver las N": filas completas de a 5 y de a 3
 
 // Mezcla las listas repartiendo cada una a lo largo de todo el conjunto
@@ -78,14 +72,7 @@ export default function AiPage({ category }) {
         </h1>
         {/* La bajada completa (categories.js) queda para buscadores; acá las apps van con su logo */}
         <p className="project-page__lead">Piezas y videos hechos con ayuda de la IA, con dirección de arte y diseño propios.</p>
-        <ul className="ai-apps" aria-label="Aplicaciones de IA">
-          {APPS.map((a) => (
-            <li key={a.name}>
-              <img src={a.src} alt="" width="28" height="28" />
-              {a.name}
-            </li>
-          ))}
-        </ul>
+        <AppList apps={category.apps} />
         <p className="project-page__count">
           {videos.length} videos · {pieces.length} piezas
         </p>

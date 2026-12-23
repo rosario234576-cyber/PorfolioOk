@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { brandColor } from '../projects/brandColors.js'
+import AppList from './AppList.jsx'
 import CaseSplit from './CaseSplit.jsx'
 import { storyFor } from '../projects/stories.js'
 import { PACKAGING_CASES } from '../projects/packaging.js'
@@ -97,6 +98,7 @@ export default function ProjectPage({ category }) {
           {category.title}
         </h1>
         <p className="project-page__lead">{category.lead}</p>
+        <AppList apps={category.apps} />
         <p className="project-page__count">
           {category.slug === 'web'
             ? `${category.count} sitios`

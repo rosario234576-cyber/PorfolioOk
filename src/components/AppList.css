@@ -1,0 +1,26 @@
+/* Logo y nombre de cada app, debajo de la bajada (AppList.jsx) */
+.app-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.4rem;
+  margin: 1.1rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.app-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.app-list img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  /* El ícono negro de ChatGPT se perdía contra el fondo */
+  box-shadow: 0 0 0 1px rgba(244, 243, 247, 0.22);
+}
