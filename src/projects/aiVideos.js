@@ -34,6 +34,7 @@ export const AI_VIDEO_GROUPS = [
       video('simulador-hipotecario', 'Simulador hipotecario', 'Invesmar'),
       video('credito-hipotecario', 'Crédito hipotecario', 'Invesmar'),
       video('nuevos-proyectos', 'Vivir en la Quinta Región', 'Invesmar'),
+      video('puerto-montt', 'Últimas unidades en Puerto Montt', 'Invesmar'),
       { src: '/media/obras/ia/invesmar/video-01.mp4', poster: '/media/obras/ia/invesmar/video-01.webp', title: 'Invesmar', tag: 'Campaña' },
     ],
   },
