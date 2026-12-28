@@ -161,6 +161,13 @@ body {
   overflow-x: clip;
 }
 
+/* El recorte de html y body pasa a la ventana, y en celular la ventana igual se
+   puede correr con el dedo hasta lo que sobresale. Recortando también acá
+   adentro, la página nunca queda más ancha que la pantalla */
+#root {
+  overflow-x: clip;
+}
+
 /* Las tiras que se deslizan de costado no arrastran la página con el gesto */
 html,
 body {

@@ -1,8 +1,19 @@
 /* Página de Piezas y videos con IA (AiPage.jsx). Usa la base de ProjectPage, CaseSplit y VideoPage */
-.ai-page .ai-videos {
+.ai-videos {
+  display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 2rem 16px;
-  margin-bottom: 0;
+}
+
+/* Escritorio: los dos grupos siguen en una sola grilla, sin títulos */
+.ai-videos__group,
+.ai-videos__list {
+  display: contents;
+  list-style: none;
+}
+
+.ai-videos__brand {
+  display: none;
 }
 
 .ai-videos__title {
@@ -30,8 +41,52 @@
 }
 
 @media (max-width: 1200px) {
-  .ai-page .ai-videos {
+  .ai-videos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Tablet y celular: agencia e inmobiliaria por separado, cada una con su título */
+@media (max-width: 900px) {
+  .ai-videos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.8rem;
+  }
+
+  .ai-videos__group {
+    display: block;
+  }
+
+  .ai-videos__brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .ai-videos__brand span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #eb5b30;
+  }
+
+  .ai-videos__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem 12px;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-videos__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

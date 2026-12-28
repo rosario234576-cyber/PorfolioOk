@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
-import { AI_VIDEOS } from '../projects/aiVideos.js'
+import { AI_VIDEOS, AI_VIDEO_GROUPS } from '../projects/aiVideos.js'
 import AppList from './AppList.jsx'
 import { Viewer } from './ProjectPage.jsx'
 import { Phone, VideoViewer } from './VideoPage.jsx'
@@ -12,8 +12,9 @@ import './AiPage.css'
 
 /*
   Página de Piezas y videos con IA (/proyectos/ia/).
-  Dos grupos, sin dividir por marca: primero todos los videos (un clic los abre
-  con sonido) y después todas las piezas, posts e historias mezclados.
+  Primero todos los videos (un clic los abre con sonido) y después todas las
+  piezas, posts e historias mezclados. En celular los videos van en 2 columnas,
+  separados en agencia e inmobiliaria.
   Videos: src/projects/aiVideos.js. Piezas: obras.json → "ia".
 */
 const FIRST = 15 // piezas a la vista antes de "Ver las N": filas completas de a 5 y de a 3
@@ -102,17 +103,29 @@ export default function AiPage({ category }) {
           </div>
         </header>
         <div className="case__body">
-          <ul className="video-grid ai-videos">
-            {videos.map((v, i) => (
-              <li key={v.src} data-reveal style={{ '--d': `${(i % 6) * 60}ms` }}>
-                <Phone src={v.src} poster={v.poster} label={v.title} onOpen={() => setVideo(i)} />
-                <p className="ai-videos__title">
-                  {v.title}
-                  <span>{v.tag}</span>
-                </p>
-              </li>
+          <div className="ai-videos">
+            {AI_VIDEO_GROUPS.map((g) => (
+              <div key={g.id} className="ai-videos__group">
+                <h3 className="ai-videos__brand">
+                  {g.title} <span>{g.kind}</span>
+                </h3>
+                <ul className="ai-videos__list">
+                  {g.items.map((v) => {
+                    const i = AI_VIDEOS.indexOf(v)
+                    return (
+                      <li key={v.src} data-reveal style={{ '--d': `${(i % 6) * 60}ms` }}>
+                        <Phone src={v.src} poster={v.poster} label={v.title} onOpen={() => setVideo(i)} />
+                        <p className="ai-videos__title">
+                          {v.title}
+                          <span>{v.tag}</span>
+                        </p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </article>
 
