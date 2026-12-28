@@ -19,5 +19,7 @@ export const AI_VIDEOS = [
   video('desenfoque-movimiento', 'Desenfoque de movimiento', 'After Effects'),
   video('numeros-que-cuentan', 'Números que cuentan solos', 'After Effects'),
   video('simulador-hipotecario', 'Simulador hipotecario', 'Invesmar'),
+  video('credito-hipotecario', 'Crédito hipotecario', 'Invesmar'),
+  video('nuevos-proyectos', 'Vivir en la Quinta Región', 'Invesmar'),
   { src: '/media/obras/ia/invesmar/video-01.mp4', poster: '/media/obras/ia/invesmar/video-01.webp', title: 'Invesmar', tag: 'Campaña' },
 ]
