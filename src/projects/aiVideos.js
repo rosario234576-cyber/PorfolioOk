@@ -18,5 +18,6 @@ export const AI_VIDEOS = [
   video('partes-after-effects', 'Las partes de la pantalla', 'After Effects'),
   video('desenfoque-movimiento', 'Desenfoque de movimiento', 'After Effects'),
   video('numeros-que-cuentan', 'Números que cuentan solos', 'After Effects'),
+  video('simulador-hipotecario', 'Simulador hipotecario', 'Invesmar'),
   { src: '/media/obras/ia/invesmar/video-01.mp4', poster: '/media/obras/ia/invesmar/video-01.webp', title: 'Invesmar', tag: 'Campaña' },
 ]
