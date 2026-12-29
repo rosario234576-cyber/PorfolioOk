@@ -7,7 +7,7 @@ const V = '/media/videos'
 const list = (slug, n) => Array.from({ length: n }, (_, i) => `${V}/${slug}/${String(i + 1).padStart(2, '0')}.mp4`)
 
 export const VIDEO_BRANDS = [
-  { name: 'Invesmar', country: 'Chile', videos: list('invesmar', 7) },
+  { name: 'Invesmar', country: 'Chile', videos: list('invesmar', 8) },
   { name: 'Grupo Maximus', country: 'Argentina', videos: list('maximus-gaming', 5) },
   { name: 'Electronic Games', country: 'Ecuador', videos: list('electronic-games', 3) },
   { name: 'Tu Plan Futuro', country: 'Chile', videos: list('tu-plan-futuro', 6) },
