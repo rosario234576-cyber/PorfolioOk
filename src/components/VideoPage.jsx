@@ -170,7 +170,7 @@ export default function VideoPage({ category }) {
         </h1>
         <p className="project-page__lead">{category.lead}</p>
         <p className="project-page__count">
-          {VIDEO_COUNT} videos · {VIDEO_BRANDS.length - 1} marcas · editado con CapCut Pro
+          {VIDEO_COUNT} videos · {VIDEO_BRANDS.length - 1} marcas · editado con CapCut Pro y After Effects
         </p>
 
         <ul className="project-page__tabs">
@@ -250,6 +250,7 @@ export default function VideoPage({ category }) {
               ...factsFor(story),
             ]}
             story={story}
+            chips={story.tools}
           >
             <ul className={`video-grid${b.wide ? ' video-grid--wide' : ''}`}>
               {b.videos.map((src, i) => (

@@ -336,6 +336,143 @@
   background: #fff;
 }
 
+/* Editorial: dobles páginas de a dos */
+.case-gallery--spreads {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Editorial: revista para hojear, a todo el ancho del caso */
+/* Sin marco ni fondo: la revista queda apoyada sobre la página */
+.case-magazine {
+  margin-bottom: clamp(2.2rem, 6svh, 3.6rem);
+}
+
+.case-magazine iframe {
+  display: block;
+  width: 100%;
+  height: clamp(26rem, 82svh, 48rem);
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .case-magazine iframe {
+    height: min(150vw, 80svh);
+  }
+}
+
+/* Botón a un sitio navegable (Web) */
+.site-visit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  background: #eb5b30;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.site-visit:hover {
+  background: #d14a21;
+}
+
+.site-visit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Cartelería: filas de piezas de distinta proporción, todas a la misma altura */
+.case-rows + .case-rows {
+  margin-top: clamp(1rem, 3svh, 2rem);
+}
+
+.case-rows ul {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-rows li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.case-rows button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.case-rows button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.case-rows img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.case-rows p {
+  margin: 0.55rem 0 0;
+  color: rgba(244, 243, 247, 0.72);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .case-rows ul {
+    gap: 8px;
+  }
+
+  .case-rows p {
+    font-size: 0.75rem;
+  }
+}
+
+/* Monitor vertical con las historias pasando */
+.story-screen {
+  position: relative;
+  margin-bottom: 1.4rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.story-screen > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-rows .story-screen button {
+  position: absolute;
+  overflow: hidden;
+  background: #050506;
+}
+
+.story-screen span {
+  display: block;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.case-rows .story-screen span img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
 /* Botón "Ver las N piezas" (abre el visor) */
 .case-more {
   justify-self: start;

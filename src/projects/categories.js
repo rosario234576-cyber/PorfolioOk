@@ -13,6 +13,12 @@ import { PUBLISHED_CAMPAIGNS } from './campaigns.js'
 // Campañas oculta por ahora: poner en true para volver a mostrarla en menús y Proyectos
 const SHOW_CAMPAIGNS = false
 
+// Piezas de un bloque: las filas y las que pasan por la pantalla ("slides")
+export const blockItems = (b) => [...b.rows.flat(), ...(b.slides || [])]
+
+// Todas las piezas de una marca: sueltas y las que van en bloques
+export const piecesOf = (g) => [...(g.items || []), ...(g.blocks || []).flatMap(blockItems)]
+
 export const CATEGORIES = [
   {
     // Branding no usa obras.json: cada marca es un caso (src/projects/branding.js)
@@ -44,10 +50,22 @@ export const CATEGORIES = [
     lead: 'Fotografía de producto y de moda con edición propia: luz, encuadre y color al servicio de lo que se vende.',
   },
   {
-    // La URL sigue siendo /packaging-carteleria/ (no romper links). Cartelería e impresos no se muestran
+    // Bloques de piezas con su proporción real ("blocks" en obras.json: cada fila es una lista)
+    slug: 'carteleria',
+    title: 'Cartelería e impresos',
+    lead: 'Carteles, roll ups, pantallas, tarjetas y remeras: la marca en el local, en la mano y en la calle.',
+  },
+  {
+    // La URL sigue siendo /packaging-carteleria/ (no romper links)
     slug: 'packaging-carteleria',
     title: 'Packaging',
     lead: 'Cajas, etiquetas y envases: diseño que sale de la pantalla y se toca.',
+  },
+  {
+    // Revistas que se hojean en la página ("magazine" en obras.json; se arman con piezas/revista-water-oceane/armar.py)
+    slug: 'editorial',
+    title: 'Editorial',
+    lead: 'Revistas y publicaciones: grilla, jerarquía e imágenes que dan ganas de pasar la página.',
   },
   {
     // Piezas con imágenes y video generados con IA (piezas en obras.json → "ia"; videos en src/projects/aiVideos.js)
@@ -72,18 +90,19 @@ export const CATEGORIES = [
   if (c.slug === 'video') {
     return { ...c, href: '/proyectos/video/', groups: [], count: VIDEO_COUNT, cover: '/media/obras/fotografia/maximus-gaming/01.webp' }
   }
-  // Cartelería e impresos viven en obras.json dentro de packaging-carteleria: Packaging no los muestra
-  const isGraphic = (g) => /Cartelería|Impresos/.test(g.brand)
-  let data = OBRAS[c.slug] || []
-  if (c.slug === 'packaging-carteleria') data = data.filter((g) => !isGraphic(g))
-  const groups = c.slug === 'web' ? data : data.filter((g) => g.items.length)
-  const count = c.slug === 'web' ? groups.length : groups.reduce((n, g) => n + g.items.length, 0)
+  const data = OBRAS[c.slug] || []
+  const groups = c.slug === 'web' ? data : data.filter((g) => piecesOf(g).length)
+  const count = c.slug === 'web' ? groups.length : groups.reduce((n, g) => n + piecesOf(g).length, 0)
   // IA: las historias también cuentan como piezas, y los videos se cuentan aparte
   if (c.slug === 'ia') {
     const pieces = count + groups.reduce((n, g) => n + (g.stories?.length || 0), 0)
     return { ...c, href: '/proyectos/ia/', groups, count: pieces, videos: AI_VIDEOS.length, cover: groups[0]?.items[0]?.src }
   }
-  const cover = c.slug === 'web' ? groups[0]?.desktop.src : groups[0]?.items[0]?.src
+  // Editorial: se cuentan revistas, no las dobles páginas de la galería
+  if (c.slug === 'editorial') {
+    return { ...c, href: '/proyectos/editorial/', groups, count: groups.length, cover: groups[0]?.items[0]?.src }
+  }
+  const cover = c.slug === 'web' ? groups[0]?.desktop.src : groups[0] && piecesOf(groups[0])[0]?.src
   return { ...c, href: `/proyectos/${c.slug}/`, groups, count, cover }
 })
 

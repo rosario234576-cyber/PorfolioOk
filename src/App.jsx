@@ -35,6 +35,29 @@ export default function App({ path = '/' }) {
   const [heroGo, setHeroGo] = useState(!!category)
   const goHero = useCallback(() => setHeroGo(true), [])
 
+  // Llegar desde otra página a una sección (/#contacto, /#servicios): sin apertura
+  // y directo a la sección. Se corrige unos segundos porque la portada cambia de alto
+  // mientras carga; si la persona toca o scrollea, se deja de mover
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (category || !id || id === 'inicio' || !document.getElementById(id)) return
+    setIntroOn(false)
+    setHeroGo(true)
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    const every = setInterval(go, 200)
+    const end = setTimeout(() => clearInterval(every), 5000)
+    const stop = () => {
+      clearInterval(every)
+      clearTimeout(end)
+    }
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    events.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }))
+    return () => {
+      stop()
+      events.forEach((e) => window.removeEventListener(e, stop))
+    }
+  }, [category])
+
   // Ítem activo del menú: en la portada sigue a la sección que está en pantalla
   // (Inicio / Sobre mí / Servicios); en las páginas de proyectos queda en Proyectos.
   const [navIndex, setNavIndex] = useState(category ? 3 : 0)
@@ -112,7 +135,7 @@ export default function App({ path = '/' }) {
             baseColor="#ff8a66"
             className="site-nav__contact"
             onClick={() => {
-              window.location.hash = '#contacto'
+              window.location.href = '/#contacto'
             }}
           >
             Contacto
@@ -145,9 +168,10 @@ export default function App({ path = '/' }) {
             <ServicesAccordion />
             <Reviews />
             <BusinessCard />
+            {/* Redes y contacto: solo en la portada */}
+            <Connect />
           </>
         )}
-        <Connect />
       </main>
 
       {/* Pie de página: igual en todas las páginas */}

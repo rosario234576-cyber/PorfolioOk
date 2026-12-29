@@ -16,7 +16,7 @@ const NAV = [
   { label: 'Inicio', href: '/#inicio' },
   { label: 'Sobre mí', href: '/#sobre-mi' },
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Contacto', href: '/#contacto' },
 ]
 
 export default function Footer() {
@@ -86,7 +86,7 @@ export default function Footer() {
             <br />
             que <span>deje marca.</span>
           </p>
-          <a className="site-footer__button" href="#contacto">
+          <a className="site-footer__button" href="/#contacto">
             Hablemos <span aria-hidden="true">↗</span>
           </a>
         </div>

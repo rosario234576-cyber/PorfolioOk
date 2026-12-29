@@ -27,6 +27,40 @@ export const STORIES = {
   },
   'branding/IrazzTech': empty(),
 
+  // ---- Cartelería e impresos ----
+  'carteleria/Electronic Games': {
+    ...empty(),
+    year: '2023 – 2025',
+    role: 'Diseño gráfico',
+    challenge:
+      'Una tienda de videojuegos con locales en tres shoppings de Ecuador, donde cada lanzamiento tiene que verse en la vidriera, en el mostrador y en la pantalla, y cada pieza va en una medida distinta.',
+    approach: [
+      'Carteles, figuras troqueladas y pantallas verticales para los lanzamientos de Nintendo Switch 2, Donkey Kong Bananza y EA Sports FC 26, armados a la medida de cada espacio.',
+      'Tarjetas de sucursal con forma de consola: los Joy-Con a los costados y los datos del local en la pantalla. Se suman bonos, tarjeta de fidelización y remeras para el lanzamiento de FC 26.',
+    ],
+    results: [
+      { value: '3 locales', label: 'Condado, Plaza del Valle y Scala' },
+      { value: '5 formatos', label: 'Del cartel a la remera' },
+    ],
+  },
+  'carteleria/Tu Plan Futuro': {
+    ...empty(),
+    role: 'Diseño gráfico',
+    challenge: 'Una marca inmobiliaria que atiende en persona y necesitaba verse igual de cuidada en la oficina y en los eventos que en sus redes.',
+    approach: 'Roll up, fondo de prensa con el logo repetido para las fotos y un kit para el equipo con carpeta, credencial y tarjeta, todo en el celeste y rojo de la marca.',
+    results: [{ value: 'Roll up', label: 'Oficina y eventos' }],
+  },
+  'carteleria/Arvel Custom': {
+    ...empty(),
+    role: 'Diseño gráfico',
+    challenge: 'Llevar al papel el universo Y2K de la marca, para sumar gente al grupo de WhatsApp y cuidar el momento de abrir el paquete.',
+    approach: [
+      'Un flyer A4 de maquillaje importado en negro y rosa, con las marcas a la vista y el QR al grupo.',
+      'Una tarjeta de agradecimiento A6 en bordó, con trama de puntos, que invita a compartir la prenda en historias.',
+    ],
+    results: [{ value: 'A4 y A6', label: 'Flyer y tarjeta' }],
+  },
+
   // ---- Redes sociales ----
   'redes-sociales/Arvel Custom': {
     ...empty(),
@@ -313,6 +347,15 @@ export const STORIES = {
     approach: 'Videos cortos de producto para redes, con datos claros y contacto directo.',
     results: [{ value: 'Producto', label: 'Catálogo en video' }],
   },
+  'video/Todotrabajo.ar': {
+    ...empty(),
+    role: 'Animación de logo',
+    challenge: 'Darle movimiento al logo de la marca para abrir o cerrar sus videos.',
+    approach:
+      'Animación en After Effects: el isotipo aparece desde el centro y crece, un brillo lo recorre, se corre a la izquierda y entra el nombre. Con sonido y luces azules que se mueven en el fondo.',
+    results: [{ value: '4 segundos', label: 'Del isotipo al logo completo' }],
+    tools: ['After Effects'],
+  },
   'video/Newsline Report': {
     year: '2025 – 2026',
     role: 'Edición de video',
@@ -345,6 +388,32 @@ export const STORIES = {
   },
 
   // ---- Packaging ----
+  'editorial/Water Oceane': {
+    ...empty(),
+    eyebrow: 'Revista',
+    year: '2024',
+    role: 'Diseño editorial',
+    challenge:
+      'Una revista de 20 páginas sobre fauna marina, con notas largas, testimonios, citas, sumario y avisos que tenían que leerse como una sola publicación.',
+    approach: [
+      'Una grilla base de 12 puntos y 10 columnas para todas las notas, comprobada con un calco sobre la página.',
+      'Recursos que se repiten para dar unidad: titulares en mayúsculas pesadas con una bajada en cursiva, líneas negras gruesas, tramas diagonales y citas destacadas.',
+      'Animales y corales recortados que cruzan de una página a la otra, y aperturas a doble página donde la foto manda.',
+      'Archivo compaginado en pliegos para imprenta, con marcas de corte.',
+    ],
+    results: [
+      { value: '20 páginas', label: 'De la tapa a la contratapa' },
+      { value: '12 pt', label: 'Interlínea en toda la revista' },
+    ],
+  },
+  'packaging-carteleria/Electronic Games': {
+    ...empty(),
+    year: '2023 – 2025',
+    role: 'Diseño gráfico',
+    challenge: 'Una bolsa que se reconozca caminando por el shopping y que lleve a las redes y a la tienda online.',
+    approach: 'Seis versiones de bolsa de 30 × 40 cm sobre negro: el cable del joystick dibuja el logo o los símbolos de los botones. Abajo, los tres locales con su contacto; arriba, el QR.',
+    results: [{ value: '6 versiones', label: 'Bolsa de 30 × 40 cm' }],
+  },
   'packaging-carteleria/BMH · Despertador Amanecer': {
     ...empty(),
     role: 'Diseño de packaging',
@@ -416,6 +485,22 @@ export const STORIES = {
     ],
     tools: ['WordPress', 'WooCommerce', 'Divi', 'Claude', 'ChatGPT'],
   },
+  'web/Arvel Custom': {
+    ...empty(),
+    role: 'Diseño y desarrollo web',
+    challenge:
+      'Una marca argentina de ropa Y2K customizada, con piezas únicas que cuando se venden no vuelven. Vendía por Instagram y WhatsApp y necesitaba una tienda propia con la misma actitud que sus prendas.',
+    approach: [
+      'Una tienda en negro y rosa con cadenas, estrellas y stickers cromados, titulares en serif y una cursiva de neón: "Vestite como quieras".',
+      'Catálogo con buscador, filtros y favoritos, ficha con talle y color, carrito, y secciones propias de la marca: Custom by Arvel para pedir una prenda a medida, Arvel board y Elegí tu mood.',
+      'La versión que se abre desde el botón es una muestra: se navega entera, pero no toma pedidos ni pide datos.',
+    ],
+    results: [
+      { value: 'Navegable', label: 'Con catálogo y carrito' },
+      { value: 'Pieza única', label: 'Avisa cuando queda la última' },
+    ],
+    tools: ['HTML', 'CSS', 'JavaScript', 'Firebase', 'Vercel'],
+  },
   'web/IrazzTech': {
     ...empty(),
     role: 'Diseño web',
@@ -475,7 +560,7 @@ export const STORIES = {
     ],
     results: [
       { value: '14 posts', label: 'Con fotos generadas' },
-      { value: '10 historias', label: 'Y 1 video' },
+      { value: '12 historias', label: 'Y 1 video' },
     ],
     tools: ['Hecho con IA', 'Gemini', 'ChatGPT', 'Claude'],
   },

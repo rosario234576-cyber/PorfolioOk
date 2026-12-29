@@ -31,6 +31,7 @@ const COLORS = {
   Dielec: '#2e3192',
   'The Best': '#e5197e',
   ZUR: '#705b91',
+  'Water Oceane': '#0a9fe6',
 }
 
 export const brandColor = (name = '') => {

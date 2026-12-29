@@ -126,7 +126,7 @@ export default function MobileMenu({ current }) {
         </div>
 
         <div className="mnav__bottom" style={{ '--i': LINKS.length + 1 }}>
-          <a className="mnav__contact" href="#contacto" onClick={close}>
+          <a className="mnav__contact" href="/#contacto" onClick={close}>
             Contacto <span aria-hidden="true">↗</span>
           </a>
           <div className="mnav__social">

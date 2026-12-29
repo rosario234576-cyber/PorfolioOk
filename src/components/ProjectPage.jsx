@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CATEGORIES } from '../projects/categories.js'
+import { CATEGORIES, blockItems, piecesOf } from '../projects/categories.js'
 import { brandColor } from '../projects/brandColors.js'
 import AppList from './AppList.jsx'
 import CaseSplit from './CaseSplit.jsx'
 import { storyFor } from '../projects/stories.js'
 import { PACKAGING_CASES } from '../projects/packaging.js'
 import PackagingCase from './PackagingCase.jsx'
+import { MAGAZINES } from '../projects/editorial.js'
+import TracingGrid, { GridDetail } from './TracingGrid.jsx'
 import { ADS_ANALYZER } from '../projects/adsAnalyzer.js'
 import './ProjectPage.css'
 import './BrandingPage.css'
@@ -54,7 +56,7 @@ export default function ProjectPage({ category }) {
       category.slug === 'web'
         ? []
         : category.groups.flatMap((g) =>
-            [...g.items.filter((it) => !it.print), ...g.items.filter((it) => it.print), ...(g.stories || [])].map((it) => ({
+            [...g.items.filter((it) => !it.print), ...g.items.filter((it) => it.print), ...(g.stories || []), ...(g.blocks || []).flatMap(blockItems)].map((it) => ({
               ...it,
               brand: g.brand,
             }))
@@ -102,6 +104,8 @@ export default function ProjectPage({ category }) {
         <p className="project-page__count">
           {category.slug === 'web'
             ? `${category.count} sitios`
+            : category.slug === 'editorial'
+            ? `${category.count} ${category.count === 1 ? 'revista' : 'revistas'} para hojear`
             : `${category.count} piezas · ${category.groups.length} ${category.groups.length === 1 ? 'marca' : 'marcas'}`}
         </p>
 
@@ -131,7 +135,7 @@ export default function ProjectPage({ category }) {
                 <span className="brand-index__num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="brand-index__name">{g.brand}</span>
                 <span className="brand-index__sector">
-                  {category.slug === 'web' ? 'Sitio web' : `${g.items.length} ${g.items.length === 1 ? 'pieza' : 'piezas'}`}
+                  {category.slug === 'web' ? 'Sitio web' : g.magazine ? 'Revista' : `${piecesOf(g).length} ${piecesOf(g).length === 1 ? 'pieza' : 'piezas'}`}
                 </span>
               </a>
             </li>
@@ -187,6 +191,12 @@ export default function ProjectPage({ category }) {
                 </div>
               </div>
             </div>
+            {/* Sitio navegable ("demo" en obras.json): se abre en otra pestaña */}
+            {site.demo && (
+              <a className="site-visit" href={site.demo} target="_blank" rel="noopener">
+                Navegala por acá <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </CaseSplit>
         ))
       ) : (
@@ -212,6 +222,7 @@ export default function ProjectPage({ category }) {
               facts={factsFor(story)}
               story={story}
               chips={category.slug === 'ia' ? story.tools : undefined}
+              lead={g.magazine && <Magazine src={g.magazine} name={g.brand} />}
             >
               {/* Videos verticales (Piezas y videos con IA): se reproducen solos y sin sonido */}
               {g.videos?.length > 0 && (
@@ -238,7 +249,37 @@ export default function ProjectPage({ category }) {
                   Mockups <span>{pieces.length}</span>
                 </h3>
               )}
-              <ul className="case-gallery case-gallery--grid" style={{ '--ratio': ratioOf(pieces) }}>
+              {MAGAZINES[g.brand] && <MagazineNotes data={MAGAZINES[g.brand]} name={g.brand} />}
+              {g.magazine && (
+                <h3 className="brand-case__label">
+                  Dobles páginas <span>{pieces.length}</span>
+                </h3>
+              )}
+              {/* Cartelería: bloques con filas; en cada fila las piezas van a la misma altura */}
+              {g.blocks?.map((b) => (
+                <div key={b.title} className="case-rows">
+                  <h3 className="brand-case__label">
+                    {b.title} <span>{blockItems(b).length}</span>
+                  </h3>
+                  {b.screen && <StoryScreen screen={b.screen} slides={b.slides} onOpen={(it) => setOpen(indexOf(it.src))} />}
+                  {b.rows.map((row) => (
+                    <ul key={row[0].src}>
+                      {row.map((it) => (
+                        <li key={it.src} data-reveal style={{ flexGrow: it.w / it.h }}>
+                          <button type="button" onClick={() => setOpen(indexOf(it.src))} aria-label={`Ver en grande: ${g.brand}, ${it.label}`}>
+                            <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                          </button>
+                          <p>{it.label}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              ))}
+              {pieces.length > 0 && <ul
+                className={`case-gallery case-gallery--grid${g.magazine ? ' case-gallery--spreads' : ''}`}
+                style={{ '--ratio': ratioOf(pieces) }}
+              >
                 {shown.map((it, j) => (
                   <li key={it.src} data-reveal>
                     <button
@@ -250,7 +291,7 @@ export default function ProjectPage({ category }) {
                     </button>
                   </li>
                 ))}
-              </ul>
+              </ul>}
               {pieces.length > shown.length && (
                 <button type="button" className="case-more" onClick={() => setOpen(indexOf(pieces[shown.length].src))}>
                   Ver las {pieces.length} piezas <span aria-hidden="true">→</span>
@@ -377,6 +418,108 @@ function AdsAnalyzerCase({ index }) {
         ))}
       </ul>
     </CaseSplit>
+  )
+}
+
+// Cómo está hecha la revista: la grilla en un calco y las decisiones de diseño
+function MagazineNotes({ data, name }) {
+  return (
+    <>
+      <div className="mag-grid">
+        <h3 className="brand-case__label">La grilla</h3>
+        {data.intro.map((t) => (
+          <p key={t} className="brand-case__text">
+            {t}
+          </p>
+        ))}
+        <TracingGrid grid={data.grid} name={name} />
+        <dl className="calco-specs">
+          {data.specs.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>
+                <strong>{s.value}</strong>
+                <span>{s.note}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <GridDetail grid={data.grid} note={data.detailNote} />
+      </div>
+      <div>
+        <h3 className="brand-case__label">Cómo está pensada</h3>
+        <ul className="mag-details">
+          {data.details.map((d) => (
+            <li key={d.title} data-reveal>
+              <img src={d.src} alt="" width={900} height={600} loading="lazy" decoding="async" />
+              <h4>{d.title}</h4>
+              <p>{d.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
+
+// Revista que se hojea (página aparte dentro de un iframe, se carga al acercarse)
+function Magazine({ src, name }) {
+  return (
+    <div className="case-magazine" data-reveal>
+      <iframe src={src} title={`Revista ${name} para hojear`} loading="lazy" allow="fullscreen" />
+    </div>
+  )
+}
+
+// Monitor vertical (render 3D) donde las historias van pasando de abajo hacia
+// arriba. "screen" en obras.json dice dónde cae la pantalla dentro de la foto, en %.
+// Con el mouse o el foco encima se frena; al tocarla se abre la historia en grande.
+function StoryScreen({ screen, slides, onOpen }) {
+  const ref = useRef(null)
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const n = slides.length
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+
+  // Después de la última va una copia de la primera; al llegar ahí vuelve al principio sin que se note
+  useEffect(() => {
+    if (i === n) {
+      const t = setTimeout(() => setI(0), 900)
+      return () => clearTimeout(t)
+    }
+    if (paused || !visible) return
+    const t = setTimeout(() => setI(i + 1), 2600)
+    return () => clearTimeout(t)
+  }, [i, n, paused, visible])
+
+  const now = slides[i % n]
+  return (
+    <div ref={ref} className="story-screen">
+      <img src={screen.src} alt="" width={screen.w} height={screen.h} loading="lazy" decoding="async" />
+      <button
+        type="button"
+        style={{ left: `${screen.x}%`, top: `${screen.y}%`, width: `${screen.sw}%`, height: `${screen.sh}%` }}
+        onClick={() => onOpen(now)}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
+        onBlur={() => setPaused(false)}
+        aria-label={`Ver en grande: ${now.label}`}
+      >
+        <span style={{ transform: `translateY(-${i * 100}%)`, transition: i === 0 ? 'none' : undefined }}>
+          {[...slides, slides[0]].map((s, k) => (
+            <img key={k} src={s.full} alt="" loading="lazy" decoding="async" />
+          ))}
+        </span>
+      </button>
+    </div>
   )
 }
 

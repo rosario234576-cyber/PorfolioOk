@@ -11,6 +11,7 @@ const DEV = import.meta.env.DEV
   mientras a la derecha corren las piezas (children). En celular se apila.
 
   story: { challenge, approach, results: [{ value, label }] } (src/projects/stories.js)
+  lead: pieza a todo el ancho, entre la barra y las columnas (la revista de Editorial)
   metrics: resultados destacados en grande arriba (lo usa Campañas)
 */
 export default function CaseSplit({
@@ -24,6 +25,7 @@ export default function CaseSplit({
   story = {},
   chips,
   metrics,
+  lead,
   extra,
   className = '',
   todoFile = 'src/projects/stories.js',
@@ -69,6 +71,8 @@ export default function CaseSplit({
           ))}
         </ul>
       )}
+
+      {lead}
 
       <div className="case__split">
         <aside
