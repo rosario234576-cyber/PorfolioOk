@@ -144,9 +144,9 @@ export default function PackagingCase({ group, data: d, index }) {
       {d.parts && (
         <div className="brand-case__block">
           <h3 className="brand-case__label" data-reveal>
-            Piezas <span>{d.parts.length} piezas impresas</span>
+            Piezas <span>{d.parts.length} {d.parts.length === 1 ? 'pieza impresa' : 'piezas impresas'}</span>
           </h3>
-          <ul className="pack-parts">
+          <ul className={`pack-parts${d.partsWide ? ' pack-parts--wide' : ''}`}>
             {d.parts.map((p, j) => (
               <li key={p.piece} data-reveal style={{ '--d': `${j * 70}ms` }}>
                 <Thumb piece={p.piece} label={p.label} />

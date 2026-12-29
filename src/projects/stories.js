@@ -359,6 +359,32 @@ export const STORIES = {
       { value: '23,5 × 24,5 × 5,5', label: 'cm, sin cambiar medidas' },
     ],
   },
+  'packaging-carteleria/Vitae Charm': {
+    ...empty(),
+    role: 'Diseño de etiquetas',
+    challenge:
+      'Una marca argentina de maquillaje con varios productos y envases distintos. Cada etiqueta tenía que distinguir su producto y, a la vez, verse parte de la misma línea.',
+    approach: [
+      'Un color por producto y una estructura en común: nombre en letras finas y elegantes, textos en blanco y el isotipo ampliado que envuelve los sticks. Sobre las barras negras, el color de la etiqueta es lo que identifica cada producto.',
+      'Cada etiqueta está armada a la medida de su envase, desde los 8,5 × 3 cm del rubor hasta los 11,5 × 7 cm de la base.',
+    ],
+    results: [
+      { value: '5 etiquetas', label: 'De maquillaje' },
+      { value: '1 línea', label: 'Un color por producto' },
+    ],
+  },
+  'packaging-carteleria/Brillare': {
+    ...empty(),
+    role: 'Diseño de etiqueta',
+    challenge:
+      'Una base de maquillaje líquida en frasco con dosificador. La etiqueta tenía que verse elegante y dejar a la vista el tono del producto.',
+    approach:
+      'Fondo negro que se une con el dosificador, una franja dorada como único acento y los textos centrados en blanco. El frasco asoma arriba y abajo de la etiqueta, así se reconoce el tono de un vistazo.',
+    results: [
+      { value: '9,2 × 6,2', label: 'cm, etiqueta envolvente' },
+      { value: '2 colores', label: 'Negro y dorado' },
+    ],
+  },
   'packaging-carteleria/Limoncello casero': {
     ...empty(),
     role: 'Diseño de etiqueta y packaging',

@@ -223,6 +223,15 @@
   color: rgba(244, 243, 247, 0.72);
 }
 
+/* Etiquetas apaisadas: de a dos y a todo el ancho de la tarjeta */
+.pack-parts--wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.pack-parts--wide img {
+  aspect-ratio: 2 / 1;
+}
+
 /* Sin tipografías cargadas: la paleta ocupa todo el ancho */
 .pack-system--solo {
   grid-template-columns: 1fr;

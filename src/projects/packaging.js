@@ -122,6 +122,61 @@ export const PACKAGING_CASES = {
     ],
   },
 
+  // Etiquetas de la línea de maquillaje. Los mockups se renderizan con
+  // blender/vitae-charm/mockups.py a partir de los PDF de las etiquetas
+  'Vitae Charm': {
+    base: '/media/obras/packaging-carteleria/vitae-charm/',
+    tagline: 'Una línea de maquillaje que se reconoce por el color.',
+    hero: { piece: '01', bg: '#f0c3cf', tag: false },
+
+    partsWide: true,
+    parts: [
+      { piece: '05', label: 'Glow Stick', note: 'Brillo labial. Etiqueta de 8 × 4 cm en rosa intenso, para un roll-on translúcido que deja ver el producto.' },
+      { piece: '06', label: 'Highlighter Stick', note: 'Etiqueta de 8 × 3,5 cm en lila, con el nombre en vertical para aprovechar el alto de la barra.' },
+      { piece: '07', label: 'Contour Stick', note: 'Contorno facial. Etiqueta de 11 × 4 cm en rosa claro.' },
+      { piece: '10', label: 'Blush Stick', note: 'Rubor en barra. Etiqueta de 8,5 × 3 cm en rosa coral.' },
+      { piece: '08', label: 'Base 2 en 1', note: 'Base de maquillaje en barra. Etiqueta de 11,5 × 7 cm en marrón que envuelve la tapa, con el nombre en vertical.' },
+    ],
+
+    mockups: ['02', '03', '09', '04'],
+    mockupRatio: '1',
+
+    // Colores sacados de las etiquetas
+    palette: [
+      { name: 'Rosa glow', hex: '#EF5A8A' },
+      { name: 'Rosa contour', hex: '#F38DA8' },
+      { name: 'Coral blush', hex: '#ED7087' },
+      { name: 'Lila', hex: '#A876B3' },
+      { name: 'Marrón base', hex: '#7A3F10' },
+      { name: 'Blanco', hex: '#FFFFFF' },
+    ],
+  },
+
+  // Mockups: blender/vitae-charm/mockups.py (escenas brillare y brillare-sola)
+  Brillare: {
+    base: '/media/obras/packaging-carteleria/brillare/',
+    tagline: 'Negro, dorado y lo justo de texto.',
+    hero: { piece: '01', bg: '#d9c3ae', tag: false },
+
+    partsWide: true,
+    parts: [
+      { piece: '03', label: 'Etiqueta', note: 'Etiqueta envolvente de 9,2 × 6,2 cm: franja dorada arriba, isotipo y nombre centrados, y la información del producto en blanco sobre negro.' },
+    ],
+
+    mockups: ['01', '02'],
+    mockupRatio: '1',
+
+    // Colores sacados de la etiqueta y del tono de la base
+    palette: [
+      { name: 'Negro', hex: '#000000' },
+      { name: 'Dorado', hex: '#C3A038' },
+      { name: 'Oro claro', hex: '#D7C255' },
+      { name: 'Brillo', hex: '#ECEFB1' },
+      { name: 'Tono medio', hex: '#DDAE82' },
+      { name: 'Blanco', hex: '#FFFFFF' },
+    ],
+  },
+
   // Sin opciones ni troquel: se cuenta por piezas (frente, dorso, tapa, colgante)
   'Limoncello casero': {
     base: '/media/obras/packaging-carteleria/limoncello-casero/',

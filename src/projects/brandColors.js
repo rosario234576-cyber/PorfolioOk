@@ -22,6 +22,7 @@ const COLORS = {
   'Grupo Maximus': '#7a2bd6',
   'BMH': '#d98b2b',
   'Limoncello casero': '#c8b318',
+  Brillare: '#c3a038',
   Distribuidora: '#1f7a5c',
   'Nutrition Global': '#3b9a4f',
   'Inkk Studio': '#eb5b30',
