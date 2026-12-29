@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './HeroCursors.css'
 
 /*
   Punteros estilo "colaboración en vivo" alrededor del título, cada uno con un

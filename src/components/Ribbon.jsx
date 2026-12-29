@@ -1,5 +1,4 @@
 import TextLoop from './TextLoop.jsx'
-import './Ribbon.css'
 
 // Cinta naranja animada entre la portada y "Sobre mí"
 const SERVICES = ['Branding', 'Redes sociales', 'Gestión de redes', 'Edición de video', 'Packaging', 'Diseño gráfico']

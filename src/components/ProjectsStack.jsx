@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './ProjectsStack.css'
 
 /*
   Proyectos como láminas que caen sobre una mesa.

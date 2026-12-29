@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './TracingGrid.css'
 
 // Dónde queda el calco cuando está levantado (en % del ancho de la página)
 const LIFTED = { x: 30, y: -9, r: 6 }

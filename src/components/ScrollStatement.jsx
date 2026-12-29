@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import HandCircle from './HandCircle.jsx'
-import './ScrollStatement.css'
 
 /*
   Frase de presentación entre la portada y Sobre mí: arranca apagada y se

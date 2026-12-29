@@ -1,20 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import GooeyNav from './components/GooeyNav.jsx'
 import SpecularButton from './components/SpecularButton.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import AboutMore from './components/AboutMore.jsx'
-import ServicesAccordion from './components/ServicesAccordion.jsx'
-import Connect from './components/Connect.jsx'
 import Footer from './components/Footer.jsx'
-import Reviews from './components/Reviews.jsx'
-import ScrollStatement from './components/ScrollStatement.jsx'
-import BusinessCard from './components/BusinessCard.jsx'
-import ProjectPage from './components/ProjectPage.jsx'
-import BrandingPage from './components/BrandingPage.jsx'
-import VideoPage from './components/VideoPage.jsx'
-import AiPage from './components/AiPage.jsx'
-import CampaignPage from './components/CampaignPage.jsx'
 import ProjectsMenu from './components/ProjectsMenu.jsx'
 import MobileMenu from './components/MobileMenu.jsx'
 import Intro from './components/Intro.jsx'
@@ -22,9 +9,10 @@ import { categoryFromPath } from './projects/categories.js'
 
 /*
   path: ruta actual. "/" es la portada; "/proyectos/<categoría>/" es la página
-  de esa categoría. (En el navegador lo pasa main.jsx; en el build, el prerender.)
+  de esa categoría. Page: componente de esa página (src/pages.js).
+  (En el navegador los pasa main.jsx; en el build, el prerender.)
 */
-export default function App({ path = '/' }) {
+export default function App({ path = '/', Page }) {
   const category = categoryFromPath(path)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -117,9 +105,9 @@ export default function App({ path = '/' }) {
       {introOn && <Intro onDone={endIntro} onLeave={goHero} />}
       <header className={`site-nav${category ? ' site-nav--page' : ''}`}>
         <a className="site-nav__logo" href="/#inicio" aria-label="Inkk Studio — Inicio">
-          <img className="site-nav__logo-light" src="/media/images/inkkstudio-logo-nav.png" alt="Inkk Studio" />
+          <img className="site-nav__logo-light" src="/media/images/inkkstudio-logo-nav.webp" alt="Inkk Studio" />
           {/* Versión con letras negras para fondo claro */}
-          <img className="site-nav__logo-dark" src="/media/images/inkkstudio-logo-nav-dark.png" alt="" aria-hidden="true" />
+          <img className="site-nav__logo-dark" src="/media/images/inkkstudio-logo-nav-dark.webp" alt="" aria-hidden="true" />
         </a>
 
         <GooeyNav items={navItems} color="#cc4224" initialActiveIndex={category ? 3 : 0} activeIndex={navIndex} />
@@ -149,29 +137,7 @@ export default function App({ path = '/' }) {
       <ProjectsMenu open={menuOpen} onClose={closeMenu} current={category?.slug} />
 
       <main className="page">
-        {category?.slug === 'branding' ? (
-          <BrandingPage category={category} />
-        ) : category?.slug === 'campanas' ? (
-          <CampaignPage category={category} />
-        ) : category?.slug === 'video' ? (
-          <VideoPage category={category} />
-        ) : category?.slug === 'ia' ? (
-          <AiPage category={category} />
-        ) : category ? (
-          <ProjectPage key={category.slug} category={category} />
-        ) : (
-          <>
-            <Hero start={heroGo || !introOn} />
-            <ScrollStatement />
-            <About />
-            <AboutMore />
-            <ServicesAccordion />
-            <Reviews />
-            <BusinessCard />
-            {/* Redes y contacto: solo en la portada */}
-            <Connect />
-          </>
-        )}
+        {category ? <Page key={category.slug} category={category} /> : <Page start={heroGo || !introOn} />}
       </main>
 
       {/* Pie de página: igual en todas las páginas */}

@@ -4,7 +4,6 @@ import BeforeAfter from './BeforeAfter.jsx'
 import { Viewer, factsFor, slugify } from './ProjectPage.jsx'
 import { brandColor } from '../projects/brandColors.js'
 import { storyFor } from '../projects/stories.js'
-import './PackagingCase.css'
 
 /*
   Caso de Packaging contado como los de Branding (datos en src/projects/packaging.js):

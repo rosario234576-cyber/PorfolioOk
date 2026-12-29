@@ -4,8 +4,6 @@ import { PUBLISHED_CAMPAIGNS as CAMPAIGNS } from '../projects/campaigns.js'
 import { brandColor } from '../projects/brandColors.js'
 import CaseSplit from './CaseSplit.jsx'
 import { Viewer } from './ProjectPage.jsx'
-import './ProjectPage.css'
-import './BrandingPage.css'
 
 const pad = (n) => String(n).padStart(2, '0')
 

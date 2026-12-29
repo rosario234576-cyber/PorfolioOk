@@ -1,5 +1,4 @@
 import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 
 /*
   Scroll suave con la rueda del mouse / trackpad (Lenis). Mueve el scroll

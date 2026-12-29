@@ -1,6 +1,5 @@
 import FolderFloat from './FolderFloat.jsx'
 import { SERVICES } from './services.js'
-import './HeroFolders.css'
 
 /*
   Carpetas de servicios flotando a los costados del título de la portada.

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import DriftWall from './DriftWall.jsx'
 import { SOCIAL_POSTS } from './socialPosts.js'
-import './Connect.css'
 
 /*
   Seguinos y conectemos: links a redes sobre un muro de posteos que se desplaza

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './CaseSplit.css'
 
 const pad = (n) => String(n).padStart(2, '0')
 const DEV = import.meta.env.DEV

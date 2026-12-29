@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './BusinessCard.css'
 
 /*
   Tarjeta de presentación de Inkk Studio (frente y dorso reales).

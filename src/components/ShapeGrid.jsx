@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import './ShapeGrid.css';
 
 const SHAPES = ['square', 'tile', 'hexagon', 'triangle', 'diamond', 'circle', 'cross', 'dot'];
 const DIRECTIONS = {

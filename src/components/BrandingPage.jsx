@@ -6,8 +6,6 @@ import BeforeAfter from './BeforeAfter.jsx'
 import CaseSplit from './CaseSplit.jsx'
 import { storyFor } from '../projects/stories.js'
 import StickerBoard from './StickerBoard.jsx'
-import './ProjectPage.css'
-import './BrandingPage.css'
 
 /*
   Página de Branding (/proyectos/branding/). Cada marca es un caso (CaseSplit):

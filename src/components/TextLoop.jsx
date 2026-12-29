@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { gsap } from 'gsap';
 
-import './TextLoop.css';
 
 const VIEW_W = 1200;
 const VIEW_H = 520;
@@ -280,10 +278,21 @@ const TextLoop = ({
     let velocity = 0;
     let center = { x: 0, y: 0 };
     let running = false;
+    let raf = 0;
+    let last = 0;
+    let ease = null; // frenado o arranque en curso al pasar el mouse
 
-    const tick = (_, deltaMs) => {
+    const tick = now => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+      last = now;
+      if (ease) {
+        const k = Math.min(1, (now - ease.at) / ease.ms);
+        const e = ease.to ? (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2) : 1 - (1 - k) ** 2;
+        hover.scale = ease.from + (ease.to - ease.from) * e;
+        if (k === 1) ease = null;
+      }
       if (dragging) return;
-      const dt = Math.min(0.05, deltaMs / 1000);
       fling *= Math.exp(-dt / 0.55);
       if (boosting) {
         if (performance.now() - scrollAt > 90) scrollVelocity *= Math.exp(-dt / 0.12);
@@ -299,21 +308,18 @@ const TextLoop = ({
     const start = () => {
       if (running || reduced) return;
       running = true;
-      gsap.ticker.add(tick);
+      last = 0;
+      raf = requestAnimationFrame(tick);
     };
     const stop = () => {
       if (!running) return;
       running = false;
-      gsap.ticker.remove(tick);
+      cancelAnimationFrame(raf);
     };
 
-    const glide = hovered =>
-      gsap.to(hover, {
-        scale: hovered ? 0 : 1,
-        duration: hovered ? 0.6 : 0.9,
-        ease: hovered ? 'power2.out' : 'power2.inOut',
-        overwrite: true
-      });
+    const glide = hovered => {
+      ease = { from: hover.scale, to: hovered ? 0 : 1, ms: hovered ? 600 : 900, at: performance.now() };
+    };
     const onEnter = event => {
       if (event.pointerType !== 'touch') glide(true);
     };
@@ -408,7 +414,6 @@ const TextLoop = ({
     return () => {
       observer?.disconnect();
       stop();
-      gsap.killTweensOf(hover);
       root.style.cursor = '';
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointerleave', onLeave);

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import BlurText from './BlurText.jsx'
 import ProfileCard from './ProfileCard.jsx'
-import './About.css'
 
 const TITLE = 'Hola, soy Rosario.'
 const TEXT =
@@ -13,13 +12,13 @@ const TOOL_GROUPS = [
   {
     label: 'Diseño',
     tools: [
-      { name: 'Photoshop', src: `${ICONS}/Iconos1-27.png` },
-      { name: 'Illustrator', src: `${ICONS}/Iconos1-28.png` },
-      { name: 'InDesign', src: `${ICONS}/Iconos1-29.png` },
+      { name: 'Photoshop', src: `${ICONS}/Iconos1-27.webp` },
+      { name: 'Illustrator', src: `${ICONS}/Iconos1-28.webp` },
+      { name: 'InDesign', src: `${ICONS}/Iconos1-29.webp` },
       { name: 'After Effects', src: `${ICONS}/after-effects.svg` },
-      { name: 'Canva', src: `${ICONS}/Iconos1-33.png` },
-      { name: 'CapCut', src: `${ICONS}/Iconos1-32.png` },
-      { name: 'Meta Ads', src: `${ICONS}/Iconos1-31.png` },
+      { name: 'Canva', src: `${ICONS}/Iconos1-33.webp` },
+      { name: 'CapCut', src: `${ICONS}/Iconos1-32.webp` },
+      { name: 'Meta Ads', src: `${ICONS}/Iconos1-31.webp` },
     ],
   },
   {
@@ -151,7 +150,7 @@ export default function About() {
               <div className="about__photo">
                 <ProfileCard
                   avatarUrl="/media/images/rosario-fernandez@2x.jpg"
-                  iconUrl="/media/Recursos/favicon-gato.png"
+                  iconUrl="/media/Recursos/gato-chico.webp"
                   name="Rosario Fernández"
                   title="Diseñadora gráfica"
                   showName={false}

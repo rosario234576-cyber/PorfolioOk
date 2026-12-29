@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './StickerBoard.css'
 
 /*
   Stickers de IrazzTech en los bordes del caso: a medida que se baja, cada uno

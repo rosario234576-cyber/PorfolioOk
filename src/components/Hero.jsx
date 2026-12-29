@@ -1,7 +1,6 @@
 import Brands from './Brands.jsx'
 import HeroTitle from './HeroTitle.jsx'
 import ShapeGrid from './ShapeGrid.jsx'
-import './Hero.css'
 
 // Portada sin intro: el título arma su animación de entrada al cargar la página.
 // La grilla de fondo (con estela naranja al pasar el mouse) es solo de la portada;

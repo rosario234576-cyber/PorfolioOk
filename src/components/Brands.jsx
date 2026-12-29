@@ -1,5 +1,4 @@
 import { LogoLoop } from './LogoLoop.jsx'
-import './Brands.css'
 
 /*
   Marcas con las que trabajó Inkk Studio.

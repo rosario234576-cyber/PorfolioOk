@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import './Intro.css'
 
-const CAT_SRC = '/media/icons/inkkstudio-cat.png'
+const CAT_SRC = '/media/icons/inkkstudio-cat.webp'
 // Silueta lisa del gato (sin detalles internos) para la máscara del relleno
-const CAT_MASK = '/media/icons/inkkstudio-cat-silueta.png'
+const CAT_MASK = '/media/icons/inkkstudio-cat-silueta.webp'
 
 // Tiempo en ms antes de que la intro empiece a salir (el gatito golpea a ~0,95 s)
 const HOLD = 1650
@@ -124,15 +123,15 @@ export default function Intro({ onDone, onLeave }) {
             {/* Base invisible que da el tamaño; INKK y STUDIO suben por separado */}
             <img
               className="intro__word intro__word--base"
-              src="/media/images/inkkstudio-wordmark-white.png"
+              src="/media/images/inkkstudio-wordmark-white.webp"
               alt="Inkkstudio"
               draggable="false"
             />
             <span className="intro__line intro__line--top" aria-hidden="true">
-              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
+              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.webp" alt="" draggable="false" />
             </span>
             <span className="intro__line intro__line--bottom" aria-hidden="true">
-              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.png" alt="" draggable="false" />
+              <img className="intro__word" src="/media/images/inkkstudio-wordmark-white.webp" alt="" draggable="false" />
             </span>
             <img ref={catRef} className="intro__cat" src={CAT_SRC} alt="" draggable="false" />
           </div>

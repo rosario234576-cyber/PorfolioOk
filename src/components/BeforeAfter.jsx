@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './BeforeAfter.css'
 
 /*
   Comparador antes / después: las dos imágenes encimadas y una barra que se

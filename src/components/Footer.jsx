@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import TextLoop from './TextLoop.jsx'
 import { NETWORKS } from './Connect.jsx'
 import { CATEGORIES } from '../projects/categories.js'
-import './Footer.css'
 
 /*
   Pie de página de todas las páginas (portada y Proyectos):
@@ -129,7 +128,7 @@ export default function Footer() {
       </div>
 
       <div className="site-footer__bottom">
-        <img src="/media/images/inkkstudio-logo-nav.png" alt="Inkk Studio" height="34" loading="lazy" decoding="async" />
+        <img src="/media/images/inkkstudio-logo-nav.webp" alt="Inkk Studio" height="34" loading="lazy" decoding="async" />
         <p>© {new Date().getFullYear()} Inkk Studio · Diseño gráfico, branding y contenido</p>
         <button type="button" className="site-footer__top" onClick={toTop}>
           Volver arriba <span aria-hidden="true">↑</span>

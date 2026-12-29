@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react'
 // Bricolage Grotesque variable (peso + tamaño óptico): ExtraBold en tamaño display
-import '@fontsource-variable/bricolage-grotesque/opsz.css'
-import './HeroTitle.css'
 import { burstConfetti, preloadConfetti } from './catConfetti.js'
 
 const LINES = ['Portfolio', 'Creativo']
@@ -399,7 +397,7 @@ export default function HeroTitle({ start = false, onDone, animate = true }) {
               </svg>
               <img
                 className="hero-title__cat"
-                src="/media/Recursos/favicon-gato.png"
+                src="/media/Recursos/gato-chico.webp"
                 alt=""
                 aria-hidden="true"
                 draggable="false"

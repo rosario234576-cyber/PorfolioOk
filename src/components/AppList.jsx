@@ -1,15 +1,14 @@
-import './AppList.css'
 
 // Apps con las que se hizo el trabajo de una categoría: logo + nombre.
 // Qué apps lleva cada página: campo "apps" en src/projects/categories.js
 const ICONS = '/media/Programas iconos'
 const LOGOS = {
-  Photoshop: 'Iconos1-27.png',
-  Illustrator: 'Iconos1-28.png',
-  InDesign: 'Iconos1-29.png',
+  Photoshop: 'Iconos1-27.webp',
+  Illustrator: 'Iconos1-28.webp',
+  InDesign: 'Iconos1-29.webp',
   'After Effects': 'after-effects.svg',
-  Canva: 'Iconos1-33.png',
-  CapCut: 'Iconos1-32.png',
+  Canva: 'Iconos1-33.webp',
+  CapCut: 'Iconos1-32.webp',
   Gemini: 'gemini.svg',
   ChatGPT: 'chatgpt.svg',
   Claude: 'claude.svg',

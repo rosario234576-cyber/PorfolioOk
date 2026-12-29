@@ -5,9 +5,6 @@ import { brandColor } from '../projects/brandColors.js'
 import CaseSplit from './CaseSplit.jsx'
 import { storyFor } from '../projects/stories.js'
 import { factsFor, slugify } from './ProjectPage.jsx'
-import './ProjectPage.css'
-import './BrandingPage.css'
-import './VideoPage.css'
 
 /*
   Página de Edición de video (/proyectos/video/).
@@ -18,12 +15,14 @@ import './VideoPage.css'
 */
 const pad = (n) => String(n).padStart(2, '0')
 
-// Reproduce el video solo mientras se ve (ahorra datos y batería)
+// Reproduce el video solo mientras se ve (ahorra datos y batería).
+// Con ahorro de datos o señal muy lenta queda la portada quieta
 function useAutoplayInView(ref) {
   useEffect(() => {
     const v = ref.current
     if (!v || !('IntersectionObserver' in window)) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const net = navigator.connection
+    if (net?.saveData || /2g/.test(net?.effectiveType || '')) return
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) v.play().catch(() => {})
@@ -51,8 +50,9 @@ export function Phone({ src, poster, onOpen, label, className = '', style, hidde
       tabIndex={hidden ? -1 : undefined}
     >
       <span className="vphone__screen">
-        {/* poster: primer cuadro (mismo nombre .jpg), así nunca se ve en negro mientras carga */}
-        <video ref={ref} src={src} poster={poster || src.replace(/\.mp4$/, '.jpg')} muted loop playsInline preload="none" />
+        {/* Acá corre la versión liviana sin sonido (-mini, scripts/livianas.py); el visor abre el original.
+            poster: primer cuadro (mismo nombre .jpg), así nunca se ve en negro mientras carga */}
+        <video ref={ref} src={src.replace(/\.mp4$/, '-mini.mp4')} poster={poster || src.replace(/\.mp4$/, '.jpg')} muted loop playsInline preload="none" />
         <span className="vphone__play" aria-hidden="true">
           ▶
         </span>

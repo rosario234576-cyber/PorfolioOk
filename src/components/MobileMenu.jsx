@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { NETWORKS } from './Connect.jsx'
 import { SERVICES } from './ServicesAccordion.jsx'
-import './MobileMenu.css'
 
 /*
   Menú de celular: en pantallas angostas reemplaza al menú de píldora y al

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import HandCircle from './HandCircle.jsx'
-import './ServicesAccordion.css'
 
 /*
   Servicios en grilla de recuadros (3 x 3): uno por cada categoría de Proyectos
@@ -49,11 +48,11 @@ export const SERVICES = [
     href: page('redes-sociales'),
     includes: ['Calendario', 'Publicación', 'Métricas', 'Meta Ads'],
     images: [
-      '/media/Screet de cuenta de redes/CuentasManejadas/ElectronicGames.jpeg',
-      '/media/Screet de cuenta de redes/CuentasManejadas/TuplanFuturo.jpeg',
-      '/media/Screet de cuenta de redes/CuentasManejadas/Invesmar.jpeg',
-      '/media/Screet de cuenta de redes/CuentasManejadas/PiramideDtf.jpeg',
-      '/media/Screet de cuenta de redes/CuentasManejadas/Omnitech.jpeg',
+      '/media/Screet de cuenta de redes/CuentasManejadas/ElectronicGames.webp',
+      '/media/Screet de cuenta de redes/CuentasManejadas/TuplanFuturo.webp',
+      '/media/Screet de cuenta de redes/CuentasManejadas/Invesmar.webp',
+      '/media/Screet de cuenta de redes/CuentasManejadas/PiramideDtf.webp',
+      '/media/Screet de cuenta de redes/CuentasManejadas/Omnitech.webp',
     ],
   },
   {

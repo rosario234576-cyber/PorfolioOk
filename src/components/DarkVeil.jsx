@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import './DarkVeil.css';
 
 const QUAD_VERTEX = `#version 300 es
 in vec2 aPosition;

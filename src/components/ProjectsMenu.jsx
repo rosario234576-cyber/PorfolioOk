@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
-import './ProjectsMenu.css'
 
 /*
   Panel del menú hamburguesa de Proyectos: lista las páginas por categoría.

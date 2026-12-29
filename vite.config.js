@@ -18,5 +18,8 @@ const ignoreReducedMotion = {
 
 export default defineConfig({
   plugins: [react()],
+  // El manifiesto le dice al prerender qué archivos adelantar en cada página
+  // Un solo .css para todas las páginas: conserva el orden de src/styles.js
+  build: { manifest: true, cssCodeSplit: false },
   css: { postcss: { plugins: [ignoreReducedMotion] } },
 })

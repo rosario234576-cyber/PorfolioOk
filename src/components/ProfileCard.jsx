@@ -2,7 +2,6 @@
 
 import { memo, useEffect, useRef } from 'react';
 
-import './ProfileCard.css';
 
 const THEMES = {
   dark: {

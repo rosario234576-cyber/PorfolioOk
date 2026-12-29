@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES, blockItems, piecesOf } from '../projects/categories.js'
+import { pic, rowSizes, GRID, SPREADS } from '../pic.js'
 import { brandColor } from '../projects/brandColors.js'
 import AppList from './AppList.jsx'
 import CaseSplit from './CaseSplit.jsx'
@@ -9,8 +10,6 @@ import PackagingCase from './PackagingCase.jsx'
 import { MAGAZINES } from '../projects/editorial.js'
 import TracingGrid, { GridDetail } from './TracingGrid.jsx'
 import { ADS_ANALYZER } from '../projects/adsAnalyzer.js'
-import './ProjectPage.css'
-import './BrandingPage.css'
 
 // Piezas que se ven en cada caso: hasta 3 filas de 3, siempre filas completas
 // (con 7 piezas se ven 6). El resto se recorre con el visor.
@@ -166,7 +165,7 @@ export default function ProjectPage({ category }) {
                 </span>
                 <div className="site-card__viewport">
                   <img
-                    src={site.desktop.src}
+                    {...pic(site.desktop, '(max-width: 760px) 80vw, 570px')}
                     alt={`Sitio web de ${site.brand} en escritorio`}
                     width={site.desktop.w}
                     height={site.desktop.h}
@@ -267,7 +266,7 @@ export default function ProjectPage({ category }) {
                       {row.map((it) => (
                         <li key={it.src} data-reveal style={{ flexGrow: it.w / it.h }}>
                           <button type="button" onClick={() => setOpen(indexOf(it.src))} aria-label={`Ver en grande: ${g.brand}, ${it.label}`}>
-                            <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                            <img {...pic(it, rowSizes(it, row))} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
                           </button>
                           <p>{it.label}</p>
                         </li>
@@ -287,7 +286,7 @@ export default function ProjectPage({ category }) {
                       onClick={() => setOpen(indexOf(it.src))}
                       aria-label={`Ver en grande: ${g.brand}, pieza ${j + 1}`}
                     >
-                      <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                      <img {...pic(it, g.magazine ? SPREADS : GRID)} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
                     </button>
                   </li>
                 ))}
@@ -311,7 +310,7 @@ export default function ProjectPage({ category }) {
                           onClick={() => setOpen(indexOf(it.src))}
                           aria-label={`Ver en grande: ${g.brand}, historia ${j + 1}`}
                         >
-                          <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                          <img {...pic(it, GRID)} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
                         </button>
                       </li>
                     ))}
@@ -336,7 +335,7 @@ export default function ProjectPage({ category }) {
                           onClick={() => setOpen(indexOf(it.src))}
                           aria-label={`Ver en grande: ${g.brand}, archivo para imprenta ${j + 1}`}
                         >
-                          <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                          <img {...pic(it, GRID)} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
                         </button>
                       </li>
                     ))}
@@ -515,7 +514,7 @@ function StoryScreen({ screen, slides, onOpen }) {
       >
         <span style={{ transform: `translateY(-${i * 100}%)`, transition: i === 0 ? 'none' : undefined }}>
           {[...slides, slides[0]].map((s, k) => (
-            <img key={k} src={s.full} alt="" loading="lazy" decoding="async" />
+            <img key={k} src={s.src} alt="" loading="lazy" decoding="async" />
           ))}
         </span>
       </button>

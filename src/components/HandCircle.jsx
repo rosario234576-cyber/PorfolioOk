@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './HandCircle.css'
 
 /*
   Círculo naranja a mano alzada alrededor de una palabra: se escribe como con

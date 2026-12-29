@@ -1,13 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+import './styles.js'
 import App from './App.jsx'
-import './index.css'
+import { loadPage } from './pages.js'
 import { startSmoothScroll } from './smoothScroll.js'
+
+const path = window.location.pathname
+const Page = await loadPage(path)
 
 const container = document.getElementById('root')
 const app = (
   <StrictMode>
-    <App path={window.location.pathname} />
+    <App path={path} Page={Page} />
   </StrictMode>
 )
 

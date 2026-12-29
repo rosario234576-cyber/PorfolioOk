@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import './AboutMore.css'
 
 /*
   Debajo de Sobre mí: una frase con los datos y mi experiencia, marca por marca.

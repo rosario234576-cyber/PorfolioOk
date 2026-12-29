@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import './SpecularButton.css';
 
 const PAD = 24;
 const TAU = Math.PI * 2;

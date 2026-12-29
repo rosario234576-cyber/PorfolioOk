@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import './FolderFloat.css'
 
 /*
   Carpeta cuyas notas salen disparadas a una nube flotante al abrirse

@@ -1,14 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../projects/categories.js'
 import { AI_VIDEOS, AI_VIDEO_GROUPS } from '../projects/aiVideos.js'
+import { pic, GRID } from '../pic.js'
 import AppList from './AppList.jsx'
 import { Viewer } from './ProjectPage.jsx'
 import { Phone, VideoViewer } from './VideoPage.jsx'
-import './ProjectPage.css'
-import './BrandingPage.css'
-import './CaseSplit.css'
-import './VideoPage.css'
-import './AiPage.css'
 
 /*
   Página de Piezas y videos con IA (/proyectos/ia/).
@@ -143,7 +139,7 @@ export default function AiPage({ category }) {
           {shown.map((it, i) => (
             <li key={it.src} data-reveal>
               <button type="button" onClick={() => setPiece(i)} aria-label={`Ver en grande: ${it.brand}, pieza ${i + 1}`}>
-                <img src={it.src} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
+                <img {...pic(it, GRID)} alt="" width={it.w} height={it.h} loading="lazy" decoding="async" />
               </button>
             </li>
           ))}

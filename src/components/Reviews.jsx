@@ -1,5 +1,4 @@
 import { LINKEDIN_URL, REVIEWS } from '../projects/reviews.js'
-import './Reviews.css'
 
 /*
   Reseñas: recomendaciones de LinkedIn en una cinta de tarjetas que se
