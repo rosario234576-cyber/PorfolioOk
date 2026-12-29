@@ -6,8 +6,8 @@ import { SERVICES } from './ServicesAccordion.jsx'
 /*
   Menú de celular: en pantallas angostas reemplaza al menú de píldora y al
   botón de Contacto. Un botón redondo abre una pantalla completa con los
-  links grandes (entran en cascada), las categorías de Proyectos en una fila
-  que se desliza con el dedo, y Contacto + redes abajo.
+  links grandes (entran en cascada), todas las categorías
+  de Proyectos a la vista, y Contacto + redes abajo.
   Se cierra con la X, con Esc o al tocar un link.
 */
 const LINKS = [

@@ -440,7 +440,8 @@ body:has(.viewer) .site-nav {
   /* Categorías más calladas: texto con subrayado, sin píldora,
      para que no compitan con las marcas de abajo */
   .project-page__tabs {
-    gap: 1.3rem;
+    gap: 0 1.3rem;
+    padding-bottom: 0.6rem;
     border-bottom: 1px solid rgba(244, 243, 247, 0.1);
   }
 
@@ -458,32 +459,5 @@ body:has(.viewer) .site-nav {
   .project-page__tabs a.is-current {
     border-bottom-color: #eb5b30;
     color: #fff;
-  }
-}
-
-/* Celular: las categorías en una fila que se desliza con el dedo */
-@media (max-width: 700px) {
-  .project-page__tabs {
-    flex-wrap: nowrap;
-    margin-left: -1rem;
-    margin-right: -1rem;
-    padding: 0 1rem 0.4rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .project-page__tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project-page__tabs li {
-    flex: none;
-    scroll-snap-align: start;
-  }
-
-  .project-page__tabs a {
-    white-space: nowrap;
   }
 }
