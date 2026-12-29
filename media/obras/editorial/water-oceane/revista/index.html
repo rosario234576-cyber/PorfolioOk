@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Water Oceane, revista interactiva</title>
+<style>
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800}
+:root{--fondo:#0b0a10;--tinta:#f4f3f7;--papel:#17151e}
+/* Dentro de la web el fondo es transparente: la revista queda apoyada sobre la página */
+html.web:not(:fullscreen){background:none}html.web body{background:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(closest-side,#6db7dc2e,#6db7dc14 45%,transparent)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--fondo);color:var(--tinta);font:500 15px/1.3 Bricolage,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas.agarra{cursor:grabbing}canvas.enlace{cursor:pointer}
+canvas:focus-visible{outline:3px solid var(--tinta);outline-offset:-6px}
+.barra{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.barra>*{pointer-events:auto}
+.barra.cerca{background:var(--fondo)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:8px}
+button:focus-visible{outline:3px solid var(--tinta);outline-offset:1px}
+.barra button{min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;transition:background .15s}
+.barra button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.barra button:not(:disabled):hover{background:#f4f3f71a}}
+.barra button:not(:disabled):active{background:#f4f3f72e}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#donde{width:250px;text-align:center;font-variant-numeric:tabular-nums;height:44px}
+#donde b{font-weight:700}
+.tira{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:18px;overflow-x:auto;padding:16px 24px;background:var(--papel);transform:translateY(calc(100% + 80px));visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s;scrollbar-width:thin;scrollbar-color:#f4f3f74d transparent}
+.tira.si{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.tira button{flex:none;padding:4px;border-radius:4px}
+.tira button:first-child{margin-left:auto}.tira button:last-child{margin-right:auto}
+.tira span{display:flex}.tira img{height:88px;width:auto;display:block}
+.tira button[aria-current=true]{box-shadow:0 0 0 3px var(--tinta)}
+#carga{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .3s}
+@media(max-width:560px){#donde{width:auto;flex:1;font-size:14px;padding:0 2px}.barra{padding-left:6px;padding-right:6px;gap:0}.barra button{padding:0 9px}#completa{display:none}}
+@media(prefers-reduced-motion:reduce){.tira,.tira.si{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="Revista Water Oceane. Flechas izquierda y derecha para pasar las páginas, más y menos para acercar."></canvas>
+<div id="carga">Abriendo la revista…</div>
+<nav class="tira" id="tira" aria-label="Páginas"></nav>
+<div class="barra">
+<button id="ver" aria-label="Ver todas las páginas" aria-expanded="false" title="Todas las páginas"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></button>
+<button id="ant" aria-label="Página anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="donde" aria-live="polite" style="display:grid;place-items:center"></div>
+<button id="sig" aria-label="Página siguiente" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="lupa" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path id="mas" d="M11 8.5v5M8.5 11h5"/></svg></button>
+<button id="completa" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<script>
+const PAG=["paginas/01.webp", "paginas/02.webp", "paginas/03.webp", "paginas/04.webp", "paginas/05.webp", "paginas/06.webp", "paginas/07.webp", "paginas/08.webp", "paginas/09.webp", "paginas/10.webp", "paginas/11.webp", "paginas/12.webp", "paginas/13.webp", "paginas/14.webp", "paginas/15.webp", "paginas/16.webp", "paginas/17.webp", "paginas/18.webp", "paginas/19.webp", "paginas/20.webp"], MIN=["paginas/t01.webp", "paginas/t02.webp", "paginas/t03.webp", "paginas/t04.webp", "paginas/t05.webp", "paginas/t06.webp", "paginas/t07.webp", "paginas/t08.webp", "paginas/t09.webp", "paginas/t10.webp", "paginas/t11.webp", "paginas/t12.webp", "paginas/t13.webp", "paginas/t14.webp", "paginas/t15.webp", "paginas/t16.webp", "paginas/t17.webp", "paginas/t18.webp", "paginas/t19.webp", "paginas/t20.webp"];
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), cv=$('c');
+const N=10, H=1.34974, D=.0032, LAZO=.55, SEG=48, FIL=10;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+// Dentro de la web (iframe): la rueda y el dedo siguen moviendo la página, y se anima siempre como el resto del sitio
+const WEB=self!==top;document.documentElement.classList.toggle('web',WEB);
+const quieto=!WEB&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NOMBRES=['Tapa','Editorial','Sumario','Fauna marina','Descubriendo, Explorando','La vida secreta','Peces','Orcas','Osos polares','Alimentación marina','Contratapa'];
+// zonas del sumario: [x0,y0,x1,y1] en ancho de doble página y alto 0..1, y pliego de destino
+const ZONAS=[[0,0,.403,.555,3],[.403,.055,.645,.785,4],[.645,.055,1,.3,4,1],[.645,.3,1,.548,5],[.645,.55,.834,.787,5],[.834,.55,1,.787,6]];
+
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true});
+if(!gl) $('carga').textContent='Este navegador no tiene WebGL activado. Probá con Chrome, Edge o Firefox.';
+
+/* ---------- shaders ---------- */
+const VS=`#version 300 es
+precision highp float;
+in vec2 a; // s 0..1, v 0..1
+uniform mat4 M; uniform float t,z0,ox,abierto,izq,H;
+out vec2 uv; out vec3 P,Nn; out float S;
+const float PI=3.14159265, LAZO=${LAZO};
+float ang(float s,float tt){float k=clamp(tt*(1.+LAZO)-LAZO*(1.-s),0.,1.);return PI*mix(k,k*k*(3.-2.*k),.5);}
+void main(){
+  float s=a.x, y=(.5-a.y)*H;
+  float tt=clamp(t+(.5-a.y)*.16*t*(1.-t)*4.*.5,0.,1.);
+  vec2 p=vec2(0.); const int K=24; float ds=s/float(K);
+  for(int i=0;i<K;i++){float th=ang((float(i)+.5)*ds,tt);p+=vec2(cos(th),sin(th))*ds;}
+  float th=ang(s,tt), A=.05*abierto;
+  float b=(1.-exp(-s/.07))*exp(-s*2.4);
+  float db=exp(-s/.07)/.07*exp(-s*2.4)-2.4*b;
+  P=vec3(p.x+ox,y,p.y+z0+A*b);
+  vec2 T=vec2(cos(th),sin(th)+A*db);
+  Nn=normalize(vec3(-T.y,0.,T.x));
+  S=s; uv=vec2(s,a.y);
+  gl_Position=M*vec4(P,1.);
+}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 uv; in vec3 P,Nn; in float S; out vec4 o;
+uniform sampler2D F,B; uniform vec3 ojo; uniform float abierto,mueve,grapa,H,ox;
+uniform vec4 zona; uniform vec4 som[4];
+void main(){
+  bool f=gl_FrontFacing;
+  vec2 q=f?uv:vec2(1.-uv.x,uv.y);
+  vec3 c=f?texture(F,q).rgb:texture(B,q).rgb;
+  vec3 n=f?Nn:-Nn;
+  // enlace del sumario bajo el cursor
+  float X=(P.x-ox)*.5+.5, Y=.5-P.y/H;
+  if(zona.z>zona.x && mueve<.01){
+    vec2 dentro=min(vec2(X,Y)-zona.xy,zona.zw-vec2(X,Y)); float d=min(dentro.x*2.,dentro.y*H);
+    if(d>0.) c=mix(c,vec3(1.),d<.009?.95:.13);
+  }
+  vec3 L=normalize(vec3(-.38,.3,.9));
+  float luz=dot(n,L)/L.z;
+  float sh=mix(.62,1.,smoothstep(-.2,1.,luz))+max(0.,luz-1.)*.06;
+  sh*=1.-.42*abierto*exp(-S/.022)-.12*abierto*exp(-S/.12);
+  // sombra de las hojas en el aire
+  for(int i=0;i<4;i++){ vec4 k=som[i]; if(k.w<=0.||mueve>.01) continue;
+    float bl=.03+k.z*.3;
+    float m=smoothstep(k.x-bl,k.x+bl*.4,P.x)*(1.-smoothstep(k.y-bl*.4,k.y+bl,P.x));
+    sh*=1.-k.w*m; }
+  c*=sh;
+  vec3 V=normalize(ojo-P), R=normalize(L+V);
+  c+=vec3(1.)*pow(max(dot(n,R),0.),46.)*.16*mix(.15,1.,mueve);
+  if(grapa!=0. && ((grapa>0.)==f)){
+    float y=abs(abs(P.y)-H*.27);
+    if(S<.0045&&y<.034) c=mix(vec3(.42),vec3(.92),smoothstep(.0045,.0,S));
+    else if(S<.010&&y<.038) c*=.78;
+  }
+  o=vec4(c,1.);
+}`;
+const VS2=`#version 300 es
+in vec2 a; uniform mat4 M; out vec2 p; void main(){p=(a-.5)*8.;gl_Position=M*vec4(p,-.004,1.);}`;
+const FS2=`#version 300 es
+precision highp float; in vec2 p; out vec4 o; uniform vec2 ext; uniform float H; uniform vec4 som[4];
+float caja(vec2 q,vec2 c,vec2 h){vec2 d=abs(q-c)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+void main(){
+  vec2 c=vec2((ext.x+ext.y)*.5,0.),h=vec2(max((ext.y-ext.x)*.5,.0),H*.5);
+  float on=smoothstep(.0,.25,h.x);
+  float s=1.-(.34*exp(-max(caja(p,c+vec2(.008,-.01),h),0.)/.018)+.2*exp(-max(caja(p,c+vec2(.03,-.045),h),0.)/.05))*on;
+  for(int i=0;i<4;i++){vec4 k=som[i]; if(k.w<=0.)continue; float bl=.05+k.z*.35;
+    float d=caja(p,vec2((k.x+k.y)*.5+k.z*.1,-k.z*.1),vec2((k.y-k.x)*.5,H*.5));
+    s*=1.-k.w*.7*(1.-smoothstep(-bl*.4,bl,d));}
+  o=vec4(0.,0.,0.,1.-s);
+}`;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}
+  gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name.replace('[0]','');u[k]=gl.getUniformLocation(p,k);}return{p,u};}
+const hoja=prog(VS,FS), mesa=prog(VS2,FS2);
+function malla(nx,ny){const v=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const s=i/nx;v.push(s*s*.35+s*.65,j/ny);}
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,a+1,b,b+1);}
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);return{vao,n:ix.length};}
+const mH=malla(SEG,FIL), mM=malla(1,1);
+
+/* ---------- texturas: miniatura siempre, alta sólo cerca de donde se lee ---------- */
+const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+const baja=[],alta=[],pide=[];
+const blob=b=>fetch(b).then(r=>r.blob()).catch(()=>{const s=atob(b.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:'image/webp'});});
+async function textura(b){const im=await createImageBitmap(await blob(b));const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  im.close();return t;}
+const cerca=p=>Math.abs(Math.floor((p+1)/2)-meta)<=2;
+function carga(){for(let p=0;p<20;p++){
+  if(cerca(p)){if(!alta[p]&&!pide[p]){pide[p]=1;textura(PAG[p]).then(t=>{pide[p]=0;if(cerca(p)){alta[p]=t;pinta();}else gl.deleteTexture(t);});}}
+  else if(alta[p]){gl.deleteTexture(alta[p]);alta[p]=null;}}}
+
+/* ---------- estado ---------- */
+const T=Array(N).fill(0), anim=Array(N).fill(null);
+let meta=0, lado=1, drag=null, zoom=1, zoomV=1, pan=[0,0], panV=[0,0], mx=0,my=0,mxV=0,myV=0, foco=0, zonaOn=null, usado=false;
+const angosto=()=>innerWidth/innerHeight<.95;
+const ang=(s,t)=>{const k=clamp(t*(1+LAZO)-LAZO*(1-s));return Math.PI*mix(k,k*k*(3-2*k),.5);};
+function borde(t){let x=0,z=0;for(let i=0;i<24;i++){const a=ang((i+.5)/24,t);x+=Math.cos(a)/24;z+=Math.sin(a)/24;}return[x,z];}
+function tDeBorde(x){let a=0,b=1;for(let i=0;i<22;i++){const m=(a+b)/2;borde(m)[0]>x?a=m:b=m;}return(a+b)/2;}
+function mueveHoja(i,a,ret=0,dur){const d=Math.abs(a-T[i]);if(!d){anim[i]=null;return;}
+  anim[i]={de:T[i],a,t0:performance.now()+ret,dur:quieto?1:(dur||mix(420,980,d)),libre:T[i]>0&&T[i]<1};}
+function ir(n,dur){n=clamp(n,0,N);const ant=meta;meta=n;let r=0;
+  const paso=Math.min(110,520/Math.max(1,Math.abs(n-ant)));
+  if(n>=ant){for(let i=0;i<N;i++)if(i<n&&T[i]<1&&!(anim[i]&&anim[i].a===1)){mueveHoja(i,1,r,dur);r+=paso;}else if(i>=n&&T[i]>0)mueveHoja(i,0);}
+  else for(let i=N-1;i>=0;i--)if(i>=n&&T[i]>0&&!(anim[i]&&anim[i].a===0)){mueveHoja(i,0,r,dur);r+=paso;}else if(i<n&&T[i]<1)mueveHoja(i,1);
+  if(n!==ant)usado=true;zonaOn=null;carga();rotulo();pinta();}
+function sigue(){if(angosto()&&meta>0&&meta<N&&lado<0){lado=1;usado=true;rotulo();pinta();return;}if(meta<N){lado=-1;ir(meta+1);}}
+function vuelve(){if(angosto()&&meta>0&&meta<N&&lado>0){lado=-1;rotulo();pinta();return;}if(meta>0){lado=1;ir(meta-1);}}
+function folio(n){return n===1?'':n>=3&&n<=9?`${n*2-2}–${n*2-1}`:'';}
+function rotulo(){const f=folio(meta);$('donde').innerHTML=!usado&&meta===0?'<span>Arrastrá la tapa para abrirla</span>':`<span><b>${NOMBRES[meta]}</b>${f?' &nbsp;'+f:''}</span>`;
+  $('ant').disabled=meta===0;$('sig').disabled=meta===N;
+  document.querySelectorAll('.tira button').forEach((b,i)=>{b.setAttribute('aria-current',i===meta);if(i===meta&&tira.classList.contains('si'))b.scrollIntoView({block:'nearest',inline:'center',behavior:quieto?'auto':'smooth'});});}
+
+/* ---------- cámara ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o;};
+const FOV=26*Math.PI/180;let M=null,ojo=[0,0,5],ox=0;
+function camara(tx,tz,cx,cy,dist,asp){const f=1/Math.tan(FOV/2),n=Math.max(.1,dist-3),fr=dist+6;
+  const Pm=new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);
+  const c=Math.cos(tx),s=Math.sin(tx),cz=Math.cos(tz),sz=Math.sin(tz);
+  // Rx(-tx) * Rz(tz)
+  const R=[cz,sz*c,-sz*s,0, -sz,cz*c,-cz*s,0, 0,s,c,0, 0,0,0,1];
+  const V=new Float32Array(R);for(let r=0;r<3;r++)V[12+r]=-(R[r]*cx+R[4+r]*cy);V[14]-=dist;
+  ojo=[0,1,2].map(i=>-(V[12]*V[i*4]+V[13]*V[i*4+1]+V[14]*V[i*4+2]));
+  return mul(Pm,V);}
+const proy=(m,x,y,z=0)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w];};
+function aMesa(px,py){ // pantalla a plano z=0
+  const X=px/innerWidth*2-1,Y=1-py/innerHeight*2,m=M;
+  const a=m[0]-X*m[3],b=m[4]-X*m[7],c=X*m[15]-m[12],d=m[1]-Y*m[3],e=m[5]-Y*m[7],f=Y*m[15]-m[13],q=a*e-b*d;
+  return[(c*e-b*f)/q,(a*f-c*d)/q];}
+
+/* ---------- cuadro ---------- */
+let pend=0,previo=0;
+function pinta(){if(!pend)pend=requestAnimationFrame(cuadro);}
+function cuadro(ah){pend=0;const dt=Math.min(.05,(ah-previo)/1000||.016);previo=ah;let vivo=false;
+  for(let i=0;i<N;i++){const a=anim[i];if(!a)continue;const k=clamp((ah-a.t0)/a.dur);if(k<1)vivo=true;
+    const e=a.libre?1-Math.pow(1-k,3):(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);T[i]=mix(a.de,a.a,e);if(k>=1){T[i]=a.a;anim[i]=null;}}
+  for(let i=1;i<N;i++)if(T[i]>T[i-1])T[i]=T[i-1]; // nunca se cruzan
+  const sig=(v,o,k)=>{const n=quieto?o:mix(v,o,1-Math.exp(-dt*k));if(Math.abs(n-o)>.0004)vivo=true;else return o;return n;};
+  const vueltas=T.reduce((a,b)=>a+b,0), abre=clamp(vueltas), cierra=clamp(vueltas-(N-1)), abierto=abre*(1-cierra);
+  const asp=innerWidth/innerHeight, ang1=angosto();
+  zoomV=sig(zoomV,zoom,11);panV[0]=sig(panV[0],pan[0],14);panV[1]=sig(panV[1],pan[1],14);
+  mxV=sig(mxV,quieto?0:mx,5);myV=sig(myV,quieto?0:my,5);
+  ox=-.5*(1-abre)+.5*cierra;
+  foco=sig(foco,ang1&&meta>0&&meta<N&&!drag?lado*.5:0,8);
+  const cerr=1-abierto, leer=clamp((zoomV-1)/.8);
+  const tx=mix(mix(.27,.56,cerr)+myV*.06,0,leer), tz=mix(mix(0,.16*(cierra>.5?-1:1),cerr)+mxV*.035,0,leer);
+  // distancia que encuadra el ejemplar
+  const w=ang1?.5:mix(1,.5,cerr), mxg=ang1?.94:.9, arriba=.93, abajo=1-2*78/innerHeight;
+  let a=1,b=40;for(let i=0;i<20;i++){const m=(a+b)/2,mm=camara(tx,tz,0,0,m,asp);let ok=true;
+    for(const sx of[-w,w])for(const sy of[-H/2,H/2]){const p=proy(mm,sx,sy,.04);if(Math.abs(p[0])>mxg||p[1]>arriba||p[1]<-abajo)ok=false;}ok?b=m:a=m;}
+  const dist=b/zoomV;
+  M=camara(tx,tz,foco+panV[0],panV[1],dist,asp);
+  const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),A=Math.round(innerHeight*dpr);
+  if(cv.width!==W||cv.height!==A){cv.width=W;cv.height=A;}
+  gl.viewport(0,0,W,A);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  // sombras: la hoja más adelantada y la más atrasada de cada lado bastan
+  const som=new Float32Array(16);let k=0;const vol=[];for(let i=0;i<N;i++)if(T[i]>.001&&T[i]<.999)vol.push(i);
+  const eleg=vol.length>4?[vol[0],vol[1],vol[vol.length-2],vol[vol.length-1]]:vol;
+  for(const i of eleg){const[x,z]=borde(T[i]);const lev=Math.sin(Math.PI*T[i]);som.set([Math.min(0,x)+ox,Math.max(0,x)+ox,z,.42*Math.min(1,lev*2.2)*(1-z*.45)/Math.sqrt(eleg.length)],k++*4);}
+  gl.useProgram(mesa.p);gl.uniformMatrix4fv(mesa.u.M,false,M);gl.uniform1f(mesa.u.H,H);gl.uniform4fv(mesa.u.som,som);
+  gl.uniform2f(mesa.u.ext,ox-(T[0]>.97?1:0)*clamp((T[0]-.97)/.03),ox+clamp((1-T[N-1]-.0)/.03));
+  gl.bindVertexArray(mM.vao);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,mM.n,gl.UNSIGNED_SHORT,0);gl.depthMask(true);
+  const u=hoja.u;gl.useProgram(hoja.p);gl.uniformMatrix4fv(u.M,false,M);gl.uniform1f(u.H,H);gl.uniform1f(u.ox,ox);gl.uniform1f(u.abierto,abierto);gl.uniform3fv(u.ojo,ojo);gl.uniform4fv(u.som,som);gl.uniform1i(u.F,0);gl.uniform1i(u.B,1);
+  gl.bindVertexArray(mH.vao);
+  for(let i=0;i<N;i++){const t=T[i];
+    if(t===0&&i>0&&T[i-1]===0&&i>meta+9)continue;
+    gl.uniform1f(u.t,t);gl.uniform1f(u.z0,mix((N-1-i)*D,i*D,t));gl.uniform1f(u.mueve,Math.sin(Math.PI*t));
+    gl.uniform1f(u.grapa,i===0||i===5?1:i===4||i===9?-1:0);
+    const z=zonaOn&&(i===1||i===2)?zonaOn:[0,0,0,0];gl.uniform4f(u.zona,z[0],z[1],z[2],z[3]);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,alta[i*2]||baja[i*2]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,alta[i*2+1]||baja[i*2+1]);
+    gl.drawElements(gl.TRIANGLES,mH.n,gl.UNSIGNED_SHORT,0);}
+  gl.activeTexture(gl.TEXTURE0);
+  if(vivo)pinta();}
+
+/* ---------- zoom ---------- */
+function limita(){const mx0=angosto()?.5:1;pan[0]=clamp(pan[0],-mx0*(1-1/zoom)-.05*(zoom>1),mx0*(1-1/zoom)+.05*(zoom>1));const l=H/2*(1-1/zoom)+(zoom>1?.12:0);pan[1]=clamp(pan[1],-l,l);if(zoom<=1.001)pan=[0,0];}
+function acerca(z,px=innerWidth/2,py=innerHeight/2){z=clamp(z,1,5);const[bx,by]=aMesa(px,py),cx=foco+pan[0],cy=pan[1],r=zoom/z;
+  pan=[bx+(cx-bx)*r-foco,by+(cy-by)*r];zoom=z;limita();
+  const on=zoom>1.01;document.querySelector('.barra').classList.toggle('cerca',on);cv.style.touchAction=WEB&&!on?'pan-y':'none';$('lupa').setAttribute('aria-label',on?'Alejar':'Acercar');$('lupa').title=on?'Alejar':'Acercar';$('mas').setAttribute('d',on?'M8.5 11h5':'M11 8.5v5M8.5 11h5');pinta();}
+
+/* ---------- puntero ---------- */
+if(WEB)cv.style.touchAction='pan-y';
+const dedos=new Map();let toque=null,pinza=0,ultimo=0;
+function zonaEn(px,py){if(meta!==2||drag||T[1]!==1||T[2]!==0)return null;const[x,y]=aMesa(px,py),X=(x-ox)/2+.5,Y=.5-y/H;return ZONAS.find(z=>X>z[0]&&X<z[2]&&Y>z[1]&&Y<z[3])||null;}
+cv.addEventListener('pointerdown',e=>{if(!M||e.button)return;cv.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.clientX,e.clientY]);
+  if(dedos.size===2){suelta(true);const[p,q]=[...dedos.values()];pinza=Math.hypot(p[0]-q[0],p[1]-q[1]);toque=null;return;}
+  toque={x:e.clientX,y:e.clientY,pan:[...pan],mov:false,b:aMesa(e.clientX,e.clientY),t:performance.now(),lx:e.clientX,lt:e.timeStamp,v:0};});
+cv.addEventListener('pointermove',e=>{if(!M)return;
+  if(dedos.has(e.pointerId))dedos.set(e.pointerId,[e.clientX,e.clientY]);
+  if(dedos.size===2){const[p,q]=[...dedos.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);acerca(zoom*d/pinza,(p[0]+q[0])/2,(p[1]+q[1])/2);pinza=d;return;}
+  if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(!toque){const z=zonaEn(e.clientX,e.clientY);if(z!==zonaOn)zonaOn=z;cv.classList.toggle('enlace',!!z);}pinta();}
+  if(!toque)return;const dx=e.clientX-toque.x,dy=e.clientY-toque.y;
+  if(!toque.mov){if(Math.hypot(dx,dy)<6)return;toque.mov=true;zonaOn=null;cv.classList.add('agarra');
+    if(zoom<=1.01&&Math.abs(dx)>=Math.abs(dy)*.6){const der=dx<0;const i=der?meta:meta-1;
+      if(i>=0&&i<N&&!(der&&T[i]>0&&!anim[i])){anim[i]=null;drag={i,der,x:toque.b[0]};}}}
+  if(e.timeStamp>toque.lt){toque.v=mix(toque.v,(e.clientX-toque.lx)/(e.timeStamp-toque.lt),.5);toque.lx=e.clientX;toque.lt=e.timeStamp;}
+  if(zoom>1.01){const a=aMesa(toque.x,toque.y),b=aMesa(e.clientX,e.clientY);pan=[toque.pan[0]-(b[0]-a[0]),toque.pan[1]-(b[1]-a[1])];limita();panV=[...pan];pinta();}
+  else if(drag){const p=(aMesa(e.clientX,e.clientY)[0]-aMesa(toque.x,toque.y)[0]);const r=Math.max(.45,Math.min(1,Math.abs(drag.x-0)||1));
+    T[drag.i]=clamp(tDeBorde(clamp((drag.der?1:-1)+p/r,-1,1)),.002,.998);pinta();}});
+function suelta(cancela){if(drag){const{i,der}=drag,t=T[i],v=toque?toque.v:0;drag=null;
+    const va=cancela?!der:Math.abs(v)>.35?v<0:t>.5; // ¿termina a la izquierda?
+    const n=va?i+1:i;if(n!==meta)lado=va?-1:1;ir(n);if(anim[i])anim[i].libre=true;}
+  cv.classList.remove('agarra');}
+function fin(e){if(!dedos.delete(e.pointerId))return;if(!toque)return;const q=toque;
+  if(e.type==='pointercancel'){suelta(true);toque=null;return;}
+  if(q.mov){suelta();toque=null;return;}
+  toque=null;if(tira.classList.contains('si')){muestra(false);return;}
+  const z=zonaEn(e.clientX,e.clientY);if(z&&zoom<=1.01){lado=z[5]||-1;ir(z[4]);return;}
+  if(zoom>1.01){const ah=performance.now();if(ah-ultimo<320){acerca(1);}ultimo=ah;return;}
+  if(angosto()){e.clientX>innerWidth*.4?sigue():vuelve();return;}
+  const x=aMesa(e.clientX,e.clientY)[0],y=aMesa(e.clientX,e.clientY)[1];if(Math.abs(y)>H/2+.05)return;
+  if(meta===0)sigue();else if(meta===N)vuelve();else x>0?sigue():vuelve();}
+cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+cv.addEventListener('wheel',e=>{if(WEB&&!e.ctrlKey&&zoom<=1.01)return;e.preventDefault();if(M)acerca(zoom*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY);},{passive:false});
+
+/* ---------- controles ---------- */
+const tira=$('tira');
+function muestra(s){tira.classList.toggle('si',s);$('ver').setAttribute('aria-expanded',s);if(s)rotulo();}
+for(let n=0;n<=N;n++){const b=document.createElement('button');b.title=NOMBRES[n];b.setAttribute('aria-label',NOMBRES[n]);const s=document.createElement('span');
+  for(const p of n===0?[0]:n===N?[19]:[n*2-1,n*2]){const i=new Image();i.src=MIN[p];i.alt='';i.draggable=false;s.append(i);}
+  b.append(s);b.onclick=()=>{lado=-1;if(zoom>1)acerca(1);ir(n);};tira.append(b);}
+$('ver').onclick=()=>muestra(!tira.classList.contains('si'));
+$('ant').onclick=vuelve;$('sig').onclick=sigue;$('lupa').onclick=()=>acerca(zoom>1.01?1:2.2);
+if(!document.fullscreenEnabled)$('completa').remove();else $('completa').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{const k=e.key;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(k==='ArrowRight'||k==='PageDown')sigue();else if(k==='ArrowLeft'||k==='PageUp')vuelve();else if(k==='Home')ir(0);else if(k==='End')ir(N);
+  else if(k==='+'||k==='=')acerca(zoom*1.4);else if(k==='-')acerca(zoom/1.4);else if(k==='Escape'){acerca(1);muestra(false);}else return;e.preventDefault();});
+addEventListener('resize',()=>{limita();pinta();});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();});cv.addEventListener('webglcontextrestored',()=>location.reload());
+Promise.all(MIN.map((b,i)=>textura(b).then(t=>baja[i]=t))).then(async()=>{alta[0]=await textura(PAG[0]);carga();$('carga').style.opacity=0;rotulo();pinta();});
+</script>
+</body>
+</html>
