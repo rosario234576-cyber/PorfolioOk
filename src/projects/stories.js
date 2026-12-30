@@ -132,6 +132,21 @@ export const STORIES = {
       { value: '9 ciudades', label: 'Una plantilla por ciudad' },
     ],
   },
+  'redes-sociales/AM Games': {
+    year: '2026',
+    role: 'Diseño gráfico para redes',
+    challenge:
+      'Una tienda de juegos digitales de PS3, PS4 y PS5 que necesitaba un feed para conversar con su comunidad, además de mostrar qué vende.',
+    approach: [
+      'Un sistema con dos fondos: violeta pleno para los carruseles de juegos, rankings y novedades, y azul degradado para las preguntas, los memes y las trivias.',
+      'Titulares grandes en mayúsculas, el logo siempre a la vista y los personajes recortados saliendo del borde, para que cada posteo se reconozca en el feed.',
+      'Portadas fijadas del perfil: productos físicos, juegos digitales y referencias de clientes.',
+    ],
+    results: [
+      { value: '34 posteos', label: 'De enero a mayo' },
+      { value: '19 carruseles', label: 'Rankings, juegos y novedades' },
+    ],
+  },
   'redes-sociales/Invesmar': {
     year: '2025 – hoy',
     role: 'Diseñadora gráfica & Community Manager',
